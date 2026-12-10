@@ -324,6 +324,21 @@ section{padding:clamp(80px,11vw,140px) 0}
 .proof{display:flex;gap:18px;align-items:center;padding:14px;border-radius:var(--r-sm);background:#fff;box-shadow:var(--shadow);margin-bottom:14px}
 .proof img{width:96px;height:118px;object-fit:cover;object-position:50% 20%;border-radius:14px;flex:0 0 96px}
 .proof b{display:block;font-size:17px}.proof span{display:block;color:var(--muted);font-size:15px;margin:2px 0 8px}.proof a{color:var(--acc);font-weight:600;font-size:14px}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000 center/cover;cursor:pointer;border:0;padding:0}
+.yt:after{content:"";position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:#ff0000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23fff'/%3E%3C/svg%3E") center/28px no-repeat;box-shadow:0 6px 24px rgba(0,0,0,.5);transition:transform .2s}
+.yt:hover:after{transform:scale(1.08)}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid{display:flex;gap:18px;align-items:center;padding:14px;border-radius:var(--r-sm);background:#111;border:1px solid rgba(255,255,255,.1);margin-bottom:14px}
+.vid .yt{flex:0 0 200px;width:200px;border-radius:14px}.vid .yt:after{width:52px;height:36px;margin:-18px 0 0 -26px;border-radius:10px;background-size:22px}
+.vid.on{display:block}.vid.on .yt{width:100%}.vid.on .yt:after{display:none}
+@media(max-width:560px){.vid{display:block}.vid .yt{width:100%}}
+.vid b{display:block;font-size:17px}.vid.on>div{margin-top:12px}
+@media(max-width:560px){.vid>div{margin-top:12px}}.vid span{display:block;color:rgba(255,255,255,.6);font-size:15px;margin-top:2px}
+.review{position:relative;padding:18px 20px 16px;border-radius:20px 20px 20px 6px;background:#1c2733;border:1px solid rgba(255,255,255,.08);margin-bottom:14px}
+.review p{font-size:16px;line-height:1.5;color:#fff}
+.review .rm{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:rgba(255,255,255,.5)}
+.review .rm a{color:#6ab3f3;font-weight:600}
+.review .st{color:#ffb000;letter-spacing:2px;font-size:14px;margin-bottom:6px}
 .fact{display:flex;gap:16px;padding:18px 20px;border-radius:var(--r-sm);background:#fff;box-shadow:var(--shadow)}
 .fact .e{font-size:26px}
 .fact b{display:block;font-size:16px}
@@ -795,6 +810,16 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
           <div><b>Гитарист Марины Шок</b><span>Сергей и певица Марина Шок. Он был её гитаристом.</span>
           <a href="https://instagram.com/gitara_serj" target="_blank" rel="noopener">Instagram @gitara_serj ↗</a></div>
         </div>
+        <div class="vid">
+          <button class="yt" type="button" data-yt="4g9GXQlrd0c" style="background-image:url(https://i.ytimg.com/vi/4g9GXQlrd0c/hqdefault.jpg)" aria-label="Смотреть клип Fozil guruhi — Qarg'alar"></button>
+          <div><b>Гитарная партия в клипе Fozil guruhi</b>
+          <span>Сергей написал гитарную партию к песне «Qarg'alar».</span></div>
+        </div>
+        <div class="review">
+          <div class="st">★★★★★</div>
+          <p>«Спасибо Сержу (учителю) за такой опыт в моей жизни. Это было очень интересно — участвовать, так сказать, на живой сцене среди 70 человек вокруг. Хочу так же с ним продолжать учиться играть на гитаре 🎸»</p>
+          <div class="rm"><span>Отзыв ученика · Telegram</span><a href="img/review-1.jpg" target="_blank" rel="noopener">скриншот ↗</a></div>
+        </div>
         <div class="facts">
           <div class="fact"><span class="e">🧓</span><div><b>Гитара как реабилитация</b><span>Опыт занятий с людьми старше 70 лет после операций.</span></div></div>
           <div class="fact"><span class="e">🧩</span><div><b>Особенные дети</b><span>Опыт работы с детьми с расстройством аутистического спектра.</span></div></div>
@@ -1147,5 +1172,6 @@ form.addEventListener("submit",async e=>{e.preventDefault();
 function track(ev){try{window.gtag&&gtag("event",ev);window.ym&&window.YM_ID&&ym(window.YM_ID,"reachGoal",ev)}catch(_){}}
 $$("[data-goal]").forEach(a=>a.addEventListener("click",()=>track(a.dataset.goal)));
 </script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".yt");if(!b||b.querySelector("iframe"))return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label");b.appendChild(f);b.parentNode.classList.add("on");});</script>
 </body>
 </html>
