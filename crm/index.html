@@ -228,6 +228,7 @@ button.row:active,.row.tap:active{background:var(--bg3)}
     <input type="password" id="pw" placeholder="Пароль" autocomplete="current-password" autofocus>
     <div class="err" id="lerr"></div>
     <button class="big-btn" type="submit">Войти</button>
+    <a href="help.html" style="display:block;margin-top:18px;color:var(--acc);font-weight:600;text-decoration:none">📖 Как пользоваться CRM</a>
   </form>
 </div>
 
@@ -303,7 +304,7 @@ async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncod
 async function demoApi(action,body){
   let st=demoLoad();if(!st){st=seed();demoSave(st)}
   if(action==="me")return{ok:true,auth:sessionStorage.getItem("gcrm_demo_auth")==="1"};
-  if(action==="login"){const ok=(await sha(body.password||""))==="9632a01404336953f1c74daa1321c1bc868750c6214695fac5c47621ae59f194";if(ok)sessionStorage.setItem("gcrm_demo_auth","1");return ok?{ok:true}:{ok:false,error:"password",status:401}}
+  if(action==="login"){const ok=(await sha(body.password||""))==="2968dc61e2a6ff6a4d45cd387d4115006371145c47b45760f9702fc04c8177e6";if(ok)sessionStorage.setItem("gcrm_demo_auth","1");return ok?{ok:true}:{ok:false,error:"password",status:401}}
   if(action==="logout"){sessionStorage.removeItem("gcrm_demo_auth");return{ok:true}}
   if(action==="load")return{ok:true,db:st.db,leads:st.leads};
   if(action==="save"){st.db=body.db;st.db.version=(st.db.version||0)+1;demoSave(st);return{ok:true,version:st.db.version}}
@@ -413,7 +414,7 @@ function vToday(){
   const nm=needMark().filter(l=>l.date<t),low=lowBalance(),due=rentalsDue(),nl=LEADS.filter(l=>l.status==="new");
   const ms=monthStats(),act=DB.clients.filter(c=>c.status!=="archive").length;
   const d=new Date();
-  let h=topBar("Сегодня",`<button class="ibtn acc desk" data-new-lesson>＋ Записать</button>`);
+  let h=topBar("Сегодня",`<a class="ibtn" href="help.html" style="text-decoration:none" title="Инструкция">?</a><button class="ibtn acc desk" data-new-lesson>＋ Записать</button>`);
   h=h.replace('<h1 class="big">Сегодня</h1>',`<h1 class="big">Сегодня</h1><div class="sub">${DNF[d.getDay()]}, ${d.getDate()} ${MN[d.getMonth()]}</div>`);
   if(next){const c=client(next.clientId);h+=`<div class="hero-next tap" data-lesson="${next.id}"><div><div class="k">Следующее занятие</div><div class="v">${esc(c?.name)}</div><div class="k">${TYPE[next.type]}</div></div><div class="when">${next.time}<small>${rel(next.date)}</small></div></div>`}
   h+=`<div class="tiles"><div class="tile"><div class="k">Сегодня</div><div class="v">${tl.length} <small>${plural(tl.length,"урок","урока","уроков")}</small></div></div>
@@ -492,7 +493,8 @@ function vMore(){
     <div class="tile"><div class="k">Уроки в этом месяце</div><div class="v">${m0.done} <small>проведено</small></div><div class="k" style="margin-top:4px">ещё запланировано: ${m0.planned}</div></div></div>`;
   if(debt.length)h+=`<div class="sec">Долги (часы без оплаты)</div><div class="list">${debt.map(({c,b})=>`<button class="row" data-client="${c.id}"><div class="main"><div class="ti">${esc(c.name)}</div></div><span class="pill r">${-b.left} ч · ${money(-b.left*s.price)}</span></button>`).join("")}</div>`;
   h+=`<div class="sec">Последние оплаты</div><div class="list">${DB.payments.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).map(p=>`<button class="row" data-client="${p.clientId}"><div class="main"><div class="ti">${esc(client(p.clientId)?.name||"—")}</div><div class="st">${fdate(p.date)} · ${hrs(p.hours)}${p.note?" · "+esc(p.note):""}</div></div><span class="rt">${money(p.amount)}</span></button>`).join("")||`<div class="empty">Пока нет</div>`}</div>`;
-  h+=`<div class="sec">Настройки</div><div class="list">
+  h+=`<div class="sec">Помощь</div><div class="list"><a class="row" href="help.html" style="text-decoration:none;color:inherit"><div class="main"><div class="ti">📖 Инструкция по CRM</div><div class="st">Пошагово, с анимацией</div></div><span class="chev">›</span></a></div>
+    <div class="sec">Настройки</div><div class="list">
     <button class="row" data-settings><div class="main"><div class="ti">Цены, пакеты, слоты, гитары</div><div class="st">${money(s.price)} / час · вечер ×${s.eveningMultiplier}</div></div><span class="chev">›</span></button>
     <button class="row" data-export><div class="main"><div class="ti">Скачать резервную копию</div><div class="st">JSON со всеми учениками и уроками</div></div><span class="chev">›</span></button>
     <label class="row tap"><div class="main"><div class="ti">Восстановить из копии</div><div class="st">Заменит текущие данные</div></div><input type="file" accept=".json" id="imp" hidden><span class="chev">›</span></label>

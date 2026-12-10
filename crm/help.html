@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Как пользоваться CRM · gitar.uz</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6a00'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E🎸%3C/text%3E%3C/svg%3E">
+<style>
+/* VOICE: дружелюбная инструкция для преподавателя · IDEA: живые макеты экранов iPhone, где «палец» сам нажимает нужное · COLOUR: белый/чёрный + оранжевый gitar.uz · TYPE: системный SF · LAYOUT: шаг = текст слева, анимированный телефон справа */
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--muted:light-dark(#6e6e73,#a1a1a6);--line:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));--acc:#ff6a00;--acc2:#ffb000;--ok:#34c759;--red:#ff3b30;--blue:#007aff;--sh:0 1px 2px rgba(0,0,0,.04),0 18px 50px rgba(0,0,0,.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;background:linear-gradient(92deg,var(--acc),#ff8a00);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 12px 30px rgba(255,106,0,.35);transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--card);color:var(--acc);box-shadow:var(--sh)}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<style>
+.top{position:sticky;top:0;z-index:20;background:light-dark(rgba(245,245,247,.82),rgba(0,0,0,.75));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:10px}
+.top b{font-size:17px}.top .btn{height:38px;padding:0 16px;font-size:14px;box-shadow:none}
+.hero{padding:64px 0 40px;text-align:center}
+.hero .ic{width:84px;height:84px;border-radius:22px;margin:0 auto 22px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 14px 34px rgba(255,106,0,.35);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.hero h1{font-size:clamp(36px,6vw,58px);margin-bottom:14px}
+.hero p{color:var(--muted);font-size:19px;max-width:640px;margin:0 auto 26px}
+.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.toc{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.toc a{padding:8px 14px;border-radius:12px;background:var(--card);box-shadow:var(--sh);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+</style>
+<div class="top"><div class="wrap"><b>🎸 gitar CRM · инструкция</b><a class="btn" href="./">Открыть CRM →</a></div></div>
+<header class="hero wrap">
+  <div class="ic">🎸</div>
+  <h1>CRM за 5 минут.</h1>
+  <p>Расписание, ученики, оплаты и заявки с сайта — в одном приложении. Работает на телефоне и компьютере, всё сохраняется само.</p>
+  <div class="row"><a class="btn" href="./">Войти и начать работу</a><a class="btn ghost" href="#flow">Как всё устроено ↓</a></div>
+  <nav class="toc">
+    <a href="#login">1. Вход</a><a href="#today">2. Сегодня</a><a href="#book">3. Записать</a><a href="#mark">4. Отметить урок</a><a href="#pay">5. Оплата</a><a href="#client">6. Ученик</a><a href="#leads">7. Заявки</a><a href="#spots">8. Места на сайте</a><a href="#tips">Советы</a>
+  </nav>
+</header>
+
+<!-- FLOW INFOGRAPHIC -->
+<style>
+.flow{padding:30px 0 70px}
+.flow h2{font-size:clamp(28px,4vw,40px);text-align:center;margin-bottom:8px}
+.flow .sub{text-align:center;color:var(--muted);margin-bottom:34px}
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.node{position:relative;text-align:center;padding:0 8px}
+.node .c{width:76px;height:76px;margin:0 auto 14px;border-radius:24px;background:var(--card);box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;font-size:34px;position:relative;z-index:2;animation:pop 6s infinite}
+.node:nth-child(2) .c{animation-delay:1.2s}.node:nth-child(3) .c{animation-delay:2.4s}.node:nth-child(4) .c{animation-delay:3.6s}.node:nth-child(5) .c{animation-delay:4.8s}
+@keyframes pop{0%,12%{transform:scale(1);box-shadow:var(--sh)}5%{transform:scale(1.14);box-shadow:0 0 0 8px rgba(255,106,0,.18),var(--sh)}}
+.node b{display:block;font-size:16px}
+.node span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.chain:before{content:"";position:absolute;left:10%;right:10%;top:38px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--acc) 0 50%,var(--line) 50% 100%);background-size:200% 100%;animation:run 6s linear infinite}
+@keyframes run{from{background-position:100% 0}to{background-position:0 0}}
+@media(max-width:700px){.chain{grid-template-columns:1fr;gap:18px}.chain:before{left:37px;right:auto;top:20px;bottom:20px;width:3px;height:auto;background:linear-gradient(180deg,var(--acc),var(--acc2))}.node{display:grid;grid-template-columns:76px 1fr;gap:16px;text-align:left;align-items:center}.node .c{margin:0}}
+</style>
+<section class="flow wrap" id="flow">
+  <h2>Путь ученика в CRM</h2>
+  <p class="sub">Каждый шаг делается в 1–2 касания. Часы списываются автоматически.</p>
+  <div class="chain">
+    <div class="node"><div class="c">📥</div><div><b>Заявка</b><span>приходит с сайта и в Telegram</span></div></div>
+    <div class="node"><div class="c">👤</div><div><b>Ученик</b><span>одна кнопка «Сделать учеником»</span></div></div>
+    <div class="node"><div class="c">🗓</div><div><b>Запись</b><span>разово или каждую неделю</span></div></div>
+    <div class="node"><div class="c">✅</div><div><b>Урок</b><span>✓ — проведён, час списан</span></div></div>
+    <div class="node"><div class="c">💳</div><div><b>Оплата</b><span>пакет пополняет баланс</span></div></div>
+  </div>
+</section>
+
+<!-- STEP TEMPLATE / PHONE -->
+<style>
+.step{padding:56px 0;border-top:1px solid var(--line)}
+.step .g{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.step:nth-of-type(even) .g{grid-template-columns:.9fr 1.1fr}.step:nth-of-type(even) .phone{order:-1}
+.n{display:inline-flex;width:38px;height:38px;border-radius:12px;background:var(--acc);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:14px}
+.step h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.step p{color:var(--muted);margin-bottom:14px;max-width:560px}
+.li{list-style:none;display:grid;gap:10px;margin:16px 0}
+.li li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.li li i{font-style:normal;width:28px;height:28px;border-radius:9px;background:light-dark(#fff3e8,#2b1a0c);color:var(--acc);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.tip{padding:14px 16px;border-radius:14px;background:light-dark(#fff8e1,#2a2410);color:light-dark(#6b5300,#ffd60a);font-size:15px;margin-top:10px}
+kbd{font:inherit;font-weight:700;padding:1px 8px;border-radius:7px;background:var(--card);box-shadow:inset 0 -1px 0 var(--line),0 1px 3px rgba(0,0,0,.08);color:var(--ink);white-space:nowrap}
+/* phone */
+.phone{width:290px;max-width:100%;margin:0 auto;aspect-ratio:9/18.5;border-radius:46px;background:#111;padding:11px;box-shadow:0 40px 90px rgba(0,0,0,.25),inset 0 0 0 2px #333;position:relative}
+.scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#f2f2f7;color:#000;font-size:12px;line-height:1.3}
+.scr:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:14px;background:#111;z-index:9}
+.sb{height:44px}
+.ttl{font-size:22px;font-weight:800;padding:0 14px 8px;letter-spacing:-.02em}
+.lst{margin:6px 10px;background:#fff;border-radius:12px;overflow:hidden}
+.r{display:flex;align-items:center;gap:8px;padding:9px 10px;border-top:.5px solid rgba(60,60,67,.15)}
+.r:first-child{border-top:0}
+.r .t{font-weight:700;width:38px}
+.r .m{flex:1}.r .m small{display:block;color:#8e8e93;font-size:10px}
+.av{width:28px;height:28px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;flex:0 0 28px}
+.pl{font-size:10px;font-weight:700;padding:3px 7px;border-radius:8px;flex:0 0 auto;white-space:nowrap}
+.pl.g{background:rgba(52,199,89,.15);color:#1f9d45}.pl.y{background:rgba(255,204,0,.25);color:#8a6d00}.pl.o{background:rgba(255,106,0,.13);color:#ff6a00}.pl.r{background:rgba(255,59,48,.13);color:#ff3b30}
+.qb{width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.qb.ok{background:rgba(52,199,89,.15);color:#34c759}.qb.no{background:rgba(255,59,48,.12);color:#ff3b30}
+.tab{position:absolute;left:0;right:0;bottom:0;height:56px;background:rgba(249,249,249,.95);border-top:.5px solid rgba(0,0,0,.12);display:flex;justify-content:space-around;align-items:flex-start;padding-top:7px;font-size:9px;color:#8e8e93}
+.tab div{text-align:center}.tab div b{display:block;font-size:17px;font-weight:400;filter:grayscale(1);opacity:.7}.tab .on{color:#ff6a00}.tab .on b{filter:none;opacity:1}
+.fab{position:absolute;right:14px;bottom:68px;width:42px;height:42px;border-radius:21px;background:#ff6a00;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(255,106,0,.45)}
+.hero-n{margin:4px 10px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#ff6a00,#ff9f0a);color:#fff;display:flex;justify-content:space-between;align-items:center}
+.hero-n b{font-size:15px}.hero-n .w{font-size:20px;font-weight:800;text-align:right}.hero-n small{display:block;font-size:10px;opacity:.85;font-weight:500}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 10px}
+.tiles div{background:#fff;border-radius:10px;padding:8px}.tiles small{color:#8e8e93;font-size:9px;display:block}.tiles b{font-size:16px}
+.sec{font-size:9px;color:#8e8e93;text-transform:uppercase;padding:8px 18px 2px}
+/* finger */
+.finger{position:absolute;z-index:8;width:34px;height:34px;border-radius:50%;background:rgba(255,106,0,.25);border:2px solid rgba(255,106,0,.8);pointer-events:none;opacity:0}
+.finger:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,106,0,.6);opacity:0}
+@keyframes tap{0%,100%{opacity:0;transform:scale(1.4)}8%{opacity:1;transform:scale(1)}14%{transform:scale(.82)}22%{opacity:1;transform:scale(1)}30%{opacity:0}}
+@keyframes ring{0%,8%{opacity:0;transform:scale(.6)}14%{opacity:1}30%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
+.finger{animation:tap var(--d,5s) var(--s,0s) infinite}.finger:after{animation:ring var(--d,5s) var(--s,0s) infinite}
+/* sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#f2f2f7;border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.18);padding:10px 10px 14px;z-index:6}
+.grab{width:30px;height:4px;border-radius:2px;background:#c7c7cc;margin:0 auto 8px}
+.sht{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;color:#ff6a00}.sht b{color:#000}
+.chips{display:flex;flex-wrap:wrap;gap:5px;padding:8px;background:#fff;border-radius:12px}
+.chips span{padding:5px 8px;border-radius:9px;background:#f2f2f7;font-size:10px;font-weight:600}
+.chips span.on{background:#ff6a00;color:#fff}.chips span.busy{opacity:.35;text-decoration:line-through}
+.sw{width:32px;height:19px;border-radius:10px;background:#34c759;position:relative;margin-left:auto}.sw:after{content:"";position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:#fff}
+.toast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);background:rgba(30,30,30,.92);color:#fff;font-size:10px;padding:7px 10px;border-radius:10px;white-space:nowrap;z-index:7;opacity:0}
+@media(max-width:860px){.step .g,.step:nth-of-type(even) .g{grid-template-columns:1fr;gap:30px}.step:nth-of-type(even) .phone{order:0}}
+</style>
+
+<!-- 1 LOGIN -->
+<style>
+.s1 .lg{position:absolute;inset:44px 0 0;display:flex;flex-direction:column;align-items:center;padding:40px 22px}
+.s1 .lg .i{width:56px;height:56px;border-radius:15px;background:linear-gradient(135deg,#ff6a00,#ffb000);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:10px}
+.s1 .pw{width:100%;height:36px;border-radius:9px;background:#fff;margin:18px 0 8px;display:flex;align-items:center;justify-content:center;letter-spacing:.3em;font-size:14px;color:#000;overflow:hidden}
+.s1 .pw span{display:inline-block;width:0;overflow:hidden;white-space:nowrap;animation:typ 5s steps(9) infinite}
+@keyframes typ{0%,10%{width:0}45%,100%{width:9ch}}
+.s1 .go{width:100%;height:36px;border-radius:9px;background:#ff6a00;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+</style>
+<section class="step" id="login"><div class="wrap g">
+  <div>
+    <div class="n">1</div>
+    <h2>Вход</h2>
+    <p>Откройте <b>gitar.uz/crm</b> и введите пароль. Пароль вам передаст Алекс лично — никому его не пересылайте.</p>
+    <ul class="li">
+      <li><i>1</i><span>Вход запоминается на 30 дней — каждый раз вводить не нужно.</span></li>
+      <li><i>2</i><span><b>Сделайте как приложение:</b> на iPhone в Safari нажмите <kbd>Поделиться</kbd> → <kbd>На экран «Домой»</kbd>. На Android в Chrome: <kbd>⋮</kbd> → <kbd>Добавить на главный экран</kbd>.</span></li>
+      <li><i>3</i><span>Внизу слева на компьютере (или после сохранения на телефоне) видно «Сохранено» — значит, данные уже на сервере.</span></li>
+    </ul>
+    <a class="btn" href="./">Открыть CRM</a>
+  </div>
+  <div class="phone s1"><div class="scr"><div class="sb"></div>
+    <div class="lg"><div class="i">🎸</div><b style="font-size:18px">gitar.uz</b><small style="color:#8e8e93">Расписание и ученики</small>
+      <div class="pw"><span>•••••••••</span></div><div class="go">Войти</div></div>
+    <div class="finger" style="left:50%;top:268px;margin-left:-17px;--s:2.6s"></div>
+  </div></div>
+</div></section>
+
+<!-- 2 TODAY -->
+<section class="step" id="today"><div class="wrap g">
+  <div>
+    <div class="n">2</div>
+    <h2>Экран «Сегодня»</h2>
+    <p>Главный экран. Открывайте его утром — тут всё, что важно на день.</p>
+    <ul class="li">
+      <li><i>🟧</i><span><b>Следующее занятие</b> — кто и во сколько придёт.</span></li>
+      <li><i>📊</i><span><b>Цифры:</b> уроков сегодня, доход за месяц, проведено, активных учеников.</span></li>
+      <li><i>⏰</i><span><b>Отметьте прошедшие</b> — уроки, которые прошли, но вы не отметили. Красная цифра на вкладке напоминает о них.</span></li>
+      <li><i>🔔</i><span><b>Завтра — напомнить:</b> кнопка-колокольчик копирует готовый текст напоминания и открывает Telegram ученика.</span></li>
+      <li><i>⚠️</i><span><b>Заканчивается пакет</b> и <b>Возврат гитары</b> — кому предложить продление и у кого забрать инструмент.</span></li>
+    </ul>
+  </div>
+  <div class="phone"><div class="scr"><div class="sb"></div>
+    <div class="ttl">Сегодня</div>
+    <div class="hero-n"><div><small>Следующее занятие</small><b>Азиз Каримов</b><small>Студия</small></div><div class="w">18:00<small>сегодня</small></div></div>
+    <div class="tiles"><div><small>Сегодня</small><b>3 урока</b></div><div><small>Доход за месяц</small><b>9,6 млн</b></div></div>
+    <div class="sec">Отметьте прошедшие · 1</div>
+    <div class="lst"><div class="r"><span class="t">12:00</span><div class="m">Владимир П.<small>Студия · ост. 0 ч</small></div><span class="qb ok">✓</span><span class="qb no">✕</span></div></div>
+    <div class="sec">Заканчивается пакет</div>
+    <div class="lst"><div class="r"><span class="av" style="background:#007aff">МЛ</span><div class="m">Мария Ли<small>Осталось 2 часа</small></div><span class="pl y">2 ч</span></div></div>
+    <div class="fab">+</div>
+    <div class="tab"><div class="on"><b>☀️</b>Сегодня</div><div><b>🗓</b>Расписание</div><div><b>👥</b>Ученики</div><div><b>📥</b>Заявки</div><div><b>⚙️</b>Ещё</div></div>
+    <div class="finger" style="left:207px;top:208px;--s:1s"></div>
+  </div></div>
+</div></section>
+
+<!-- 3 BOOK -->
+<style>
+.s3 .sheet{animation:up 7s infinite}
+@keyframes up{0%,14%{transform:translateY(105%)}22%,88%{transform:none}96%,100%{transform:translateY(105%)}}
+.s3 .chips span.tt{animation:sel 7s infinite}
+@keyframes sel{0%,40%{background:#f2f2f7;color:#000}46%,100%{background:#ff6a00;color:#fff}}
+.s3 .rep{animation:rep 7s infinite}.s3 .rep .sw{animation:swc 7s infinite}
+@keyframes swc{0%,58%{background:#e5e5ea}62%,100%{background:#34c759}}
+.s3 .toast{animation:tst 7s infinite}
+@keyframes tst{0%,88%{opacity:0}90%,98%{opacity:1}100%{opacity:0}}
+</style>
+<section class="step" id="book"><div class="wrap g">
+  <div>
+    <div class="n">3</div>
+    <h2>Записать ученика</h2>
+    <p>Оранжевая кнопка <kbd>+</kbd> внизу справа (на компьютере — <kbd>＋ Записать</kbd>), или нажмите на свободное время в «Расписании».</p>
+    <ul class="li">
+      <li><i>1</i><span>Выберите ученика из списка — или впишите имя и телефон нового прямо здесь.</span></li>
+      <li><i>2</i><span>Дата и время. Занятые слоты зачёркнуты — двойной записи не будет.</span></li>
+      <li><i>3</i><span>Формат и цена ставятся сами: до 11:00 — утренний выезд, после 21:00 — вечерний выезд ×1,5.</span></li>
+      <li><i>4</i><span><b>Каждую неделю</b> — включите переключатель, выберите дни (например Вт и Чт) и количество. Кнопка «поставить ровно N» запишет столько уроков, сколько оплачено.</span></li>
+    </ul>
+    <div class="tip">💡 Если какое-то время в серии уже занято, CRM пропустит его и напишет, какие даты не поставила.</div>
+  </div>
+  <div class="phone s3"><div class="scr"><div class="sb"></div>
+    <div class="ttl">Расписание</div>
+    <div class="lst"><div class="r"><span class="t">11:00</span><div class="m" style="color:#c7c7cc">Свободно<small>Студия</small></div><span style="color:#ff6a00;font-size:16px">＋</span></div><div class="r"><span class="t">12:00</span><div class="m">Мария Ли<small>Студия</small></div></div></div>
+    <div class="fab">+</div>
+    <div class="finger" style="left:233px;top:403px;--d:7s;--s:0s"></div>
+    <div class="sheet"><div class="grab"></div><div class="sht"><span>Отмена</span><b>Новая запись</b><span>Записать</span></div>
+      <div class="lst" style="margin:0 0 6px"><div class="r"><span class="av" style="background:#ff6a00">АК</span><div class="m">Азиз Каримов<small>Оплачено 6 ч</small></div></div></div>
+      <div class="chips"><span class="busy">11:00</span><span>12:00</span><span>17:00</span><span class="tt">18:00</span><span>19:00</span></div>
+      <div class="lst rep" style="margin:6px 0 0"><div class="r">Каждую неделю<span class="sw"></span></div><div class="r" style="font-size:10px">Вт · Чт &nbsp;·&nbsp; 6 занятий</div></div>
+    </div>
+    <div class="toast">Записано: 6 занятий</div>
+  </div></div>
+</div></section>
+
+<!-- 4 MARK -->
+<style>
+.s4 .ok2{animation:okp 6s infinite}
+@keyframes okp{0%,30%{transform:none}36%{transform:scale(1.3)}42%,100%{transform:none}}
+.s4 .rowa .m small:after{content:"ост. 6 ч";animation:bal 6s infinite}
+@keyframes bal{0%,36%{content:"ост. 6 ч"}38%,100%{content:"ост. 5 ч"}}
+.s4 .stat{animation:st 6s infinite}
+@keyframes st{0%,36%{opacity:0}40%,100%{opacity:1}}
+.s4 .qa{animation:qa 6s infinite}
+@keyframes qa{0%,36%{opacity:1}40%,100%{opacity:0}}
+.s4 .toast{animation:tst4 6s infinite}
+@keyframes tst4{0%,38%{opacity:0}42%,80%{opacity:1}84%,100%{opacity:0}}
+</style>
+<section class="step" id="mark"><div class="wrap g">
+  <div>
+    <div class="n">4</div>
+    <h2>Отметить урок</h2>
+    <p>После занятия нажмите <kbd style="color:#34c759">✓</kbd> — урок проведён, с баланса ученика сам списался 1 час. <kbd style="color:#ff3b30">✕</kbd> — неявка (тоже списывает час, это можно выключить в настройках).</p>
+    <ul class="li">
+      <li><i>↩︎</i><span>Ошиблись? Внизу появится <b>«Отменить»</b> — нажмите в течение 5 секунд.</span></li>
+      <li><i>✎</i><span>Нажмите на сам урок — откроется карточка: перенести дату и время, поменять статус («Отмена» — час не списывается), записать <b>что прошли</b> на уроке.</span></li>
+    </ul>
+    <div class="tip">💡 Записывайте «что прошли» — через месяц видно весь путь ученика, и легко продать следующий пакет.</div>
+  </div>
+  <div class="phone s4"><div class="scr"><div class="sb"></div>
+    <div class="ttl">Сегодня</div>
+    <div class="sec">Расписание на сегодня</div>
+    <div class="lst">
+      <div class="r rowa"><span class="t">18:00</span><div class="m">Азиз Каримов<small>Студия · </small></div><span style="position:relative;width:62px;height:24px;flex:0 0 62px"><span class="qa" style="position:absolute;right:0;top:0;display:flex;gap:4px"><span class="qb ok ok2">✓</span><span class="qb no">✕</span></span><span class="pl g stat" style="position:absolute;right:0;top:4px">Проведено</span></span></div>
+      <div class="r"><span class="t">19:00</span><div class="m">Мария Ли<small>Студия · ост. 3 ч</small></div><span class="qb">🔔</span></div>
+    </div>
+    <div class="finger" style="left:196px;top:122px;--d:6s;--s:0s"></div>
+    <div class="toast">Проведено · осталось 5 ч &nbsp;<b style="color:#ffb35c">Отменить</b></div>
+    <div class="tab"><div class="on"><b>☀️</b>Сегодня</div><div><b>🗓</b>Расписание</div><div><b>👥</b>Ученики</div><div><b>📥</b>Заявки</div><div><b>⚙️</b>Ещё</div></div>
+  </div></div>
+</div></section>
+
+<!-- 5 PAY -->
+<style>
+.s5 .bal b{animation:bb 6s infinite}
+@keyframes bb{0%,50%{color:#ff3b30}56%,100%{color:#34c759}}
+.s5 .bal b:after{content:"0";animation:bn 6s infinite}
+@keyframes bn{0%,50%{content:"0"}54%,100%{content:"10"}}
+.s5 .chips span.p10{animation:sel 6s infinite}
+</style>
+<section class="step" id="pay"><div class="wrap g">
+  <div>
+    <div class="n">5</div>
+    <h2>Оплата и пакеты</h2>
+    <p>В карточке ученика нажмите <kbd>💳 Оплата</kbd> и выберите: <b>Пробный</b> · <b>1 час</b> · <b>10 часов</b> · <b>30 часов</b>. Часы сразу добавятся на баланс.</p>
+    <ul class="li">
+      <li><i>½</i><span><b>Рассрочка:</b> выберите пакет и нажмите «1-й из 2» или «1-й из 3» — сумма разделится сама, часы начислятся сразу. Следующие части — кнопка <b>«Доплата по рассрочке»</b> (0 часов, только сумма).</span></li>
+      <li><i>🎸</i><span>При пакете от 10 часов можно сразу включить <b>«Выдать гитару на месяц»</b> — CRM запишет, какую гитару и до какого числа. За 3 дня до срока ученик появится в «Возврат гитары».</span></li>
+      <li><i>🔴</i><span>Если ученик ходит без оплаты, баланс уходит в минус — он появится в разделе «Ещё → Долги».</span></li>
+    </ul>
+  </div>
+  <div class="phone s5"><div class="scr"><div class="sb"></div>
+    <div style="text-align:center;padding-top:14px"><div class="av" style="width:56px;height:56px;margin:0 auto 6px;font-size:20px;background:#34c759">ТМ</div><b style="font-size:16px">Тимур</b></div>
+    <div class="tiles" style="grid-template-columns:1fr 1fr 1fr;margin-top:10px"><div class="bal" style="text-align:center"><small>Осталось</small><b></b></div><div style="text-align:center"><small>Пройдено</small><b>0</b></div><div style="text-align:center"><small>В плане</small><b>0</b></div></div>
+    <div class="sheet" style="top:230px"><div class="sht"><span>Отмена</span><b>Оплата</b><span>Добавить</span></div>
+      <div class="chips"><span>Пробный · 200 тыс</span><span>1 час</span><span class="p10">10 часов · 3,2 млн</span><span>30 часов · 8 млн</span></div>
+      <div class="lst" style="margin:6px 0 0"><div class="r">Выдать гитару на месяц<span class="sw"></span></div></div>
+      <div style="font-size:10px;color:#8e8e93;padding:6px 4px">= 320 000 сум за урок</div>
+    </div>
+    <div class="finger" style="left:180px;top:286px;--d:6s;--s:1.4s"></div>
+  </div></div>
+</div></section>
+
+<!-- 6 CLIENT -->
+<style>
+.s6 .song .ck{animation:ck 5s infinite}
+@keyframes ck{0%,35%{background:#fff;border-color:#c7c7cc;color:transparent}40%,100%{background:#34c759;border-color:#34c759;color:#fff}}
+.s6 .song .tx{animation:strike 5s infinite}
+@keyframes strike{0%,35%{text-decoration:none;color:#000}40%,100%{text-decoration:line-through;color:#8e8e93}}
+</style>
+<section class="step" id="client"><div class="wrap g">
+  <div>
+    <div class="n">6</div>
+    <h2>Карточка ученика</h2>
+    <p>Вкладка <kbd>👥 Ученики</kbd> → нажмите на имя. Поиск по имени и телефону, фильтры: <b>Активные · Мало часов · Все · Архив</b>.</p>
+    <ul class="li">
+      <li><i>📞</i><span><b>Позвонить / Telegram / Записать / Оплата</b> — четыре кнопки сверху.</span></li>
+      <li><i>🎵</i><span><b>Песни ученика</b> — его список «хочу сыграть». Отмечайте галочкой выученные — это ваш маршрут от простой к сложной.</span></li>
+      <li><i>🗓</i><span><b>Постоянное расписание</b> — запишет серию уроков сразу на весь пакет.</span></li>
+      <li><i>✎</i><span><b>Изменить</b> (справа сверху): возраст, цель, своя гитара, заметки, «Привёл» — для акции «Приведи друга». Ушёл ученик — включите «В архиве», история сохранится.</span></li>
+    </ul>
+  </div>
+  <div class="phone s6"><div class="scr"><div class="sb"></div>
+    <div style="text-align:center;padding-top:8px"><div class="av" style="width:52px;height:52px;margin:0 auto 6px;font-size:19px;background:#ff6a00">АК</div><b style="font-size:16px">Азиз Каримов</b><div style="color:#8e8e93;font-size:10px">16 лет · рок на электрогитаре</div></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px">
+      <div style="background:#fff;border-radius:9px;padding:6px 0;text-align:center;color:#ff6a00;font-size:9px">📞<br>Позвонить</div><div style="background:#fff;border-radius:9px;padding:6px 0;text-align:center;color:#ff6a00;font-size:9px">✈️<br>Telegram</div><div style="background:#fff;border-radius:9px;padding:6px 0;text-align:center;color:#ff6a00;font-size:9px">🗓<br>Записать</div><div style="background:#fff;border-radius:9px;padding:6px 0;text-align:center;color:#ff6a00;font-size:9px">💳<br>Оплата</div></div>
+    <div class="tiles" style="grid-template-columns:1fr 1fr 1fr"><div style="text-align:center"><small>Осталось</small><b style="color:#34c759">5</b></div><div style="text-align:center"><small>Пройдено</small><b>5</b></div><div style="text-align:center"><small>В плане</small><b>4</b></div></div>
+    <div class="sec">Песни ученика</div>
+    <div class="lst">
+      <div class="r"><span style="width:16px;height:16px;border-radius:50%;background:#34c759;color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px">✓</span><div class="m" style="color:#8e8e93;text-decoration:line-through">Кино — Группа крови</div></div>
+      <div class="r song"><span class="ck" style="width:16px;height:16px;border-radius:50%;border:2px solid #c7c7cc;display:flex;align-items:center;justify-content:center;font-size:9px">✓</span><div class="m tx">Nirvana — Smells Like Teen Spirit</div></div>
+      <div class="r"><span style="width:16px;height:16px;border-radius:50%;border:2px solid #c7c7cc"></span><div class="m">Metallica — Nothing Else Matters</div></div>
+    </div>
+    <div class="finger" style="left:13px;top:351px;--d:5s;--s:.6s"></div>
+  </div></div>
+</div></section>
+
+<!-- 7 LEADS -->
+<style>
+.s7 .new{animation:drop 6s infinite}
+@keyframes drop{0%,10%{transform:translateY(-30px);opacity:0}18%,100%{transform:none;opacity:1}}
+.s7 .tg{position:absolute;left:10px;right:10px;top:46px;background:rgba(255,255,255,.96);border-radius:14px;padding:9px;box-shadow:0 10px 26px rgba(0,0,0,.18);z-index:7;animation:notif 6s infinite;font-size:10px}
+@keyframes notif{0%{transform:translateY(-120%)}8%,30%{transform:none}38%,100%{transform:translateY(-140%)}}
+</style>
+<section class="step" id="leads"><div class="wrap g">
+  <div>
+    <div class="n">7</div>
+    <h2>Заявки с сайта</h2>
+    <p>Человек оставил заявку на gitar.uz — она <b>сразу приходит в Telegram-группу</b> «Заявки gitar.uz» и появляется во вкладке <kbd>📥 Заявки</kbd> (обновляется сама раз в минуту).</p>
+    <ul class="li">
+      <li><i>1</i><span>Видно: имя, телефон, что хочет играть, уровень, формат и выбранный пакет или сертификат.</span></li>
+      <li><i>2</i><span>Позвоните или напишите в Telegram прямо из заявки. Отметьте <b>«Связались»</b> или <b>«Отказ»</b>, добавьте заметку.</span></li>
+      <li><i>3</i><span>Договорились — <b>«Сделать учеником и записать»</b>: карточка создастся сама, и сразу откроется запись на урок.</span></li>
+    </ul>
+    <div class="tip">⚡ Чем быстрее ответ на заявку, тем выше шанс записи. Лучше всего — в первые 15 минут.</div>
+  </div>
+  <div class="phone s7"><div class="scr"><div class="sb"></div>
+    <div class="tg"><b>📢 Заявки 🎸 gitar.uz</b><br>🎸 Новая заявка с сайта · Тимур · +998 90 …</div>
+    <div class="ttl">Заявки</div>
+    <div class="sec">Новые · 1</div>
+    <div class="lst new"><div class="r"><span class="av" style="background:#ff6a00">Т</span><div class="m">Тимур · +998 90 123 45 67<small>Песни у костра · Пробный урок</small></div><span class="pl o">Новая</span></div></div>
+    <div class="sec">Стали учениками</div>
+    <div class="lst"><div class="r"><span class="av" style="background:#8e8e93">МЛ</span><div class="m">Мария Ли<small>10 занятий</small></div><span class="pl g">Ученик</span></div></div>
+    <div class="tab"><div><b>☀️</b>Сегодня</div><div><b>🗓</b>Расписание</div><div><b>👥</b>Ученики</div><div class="on"><b>📥</b>Заявки</div><div><b>⚙️</b>Ещё</div></div>
+  </div></div>
+</div></section>
+
+<!-- 8 SPOTS -->
+<style>
+.s8 .site{margin:10px;border-radius:12px;background:#000;color:#fff;padding:12px;font-size:11px}
+.s8 .site b span{color:#ffb000}
+.s8 .num:after{content:"7";animation:nm 6s infinite}
+@keyframes nm{0%,45%{content:"7"}50%,100%{content:"5"}}
+</style>
+<section class="step" id="spots"><div class="wrap g">
+  <div>
+    <div class="n">8</div>
+    <h2>Свободные места на сайте</h2>
+    <p>На сайте горит «🔥 Осталось N мест». Это число берётся из CRM — меняйте его сами, когда набираете учеников.</p>
+    <ul class="li">
+      <li><i>1</i><span><kbd>⚙️ Ещё</kbd> → <kbd>Цены, пакеты, слоты, гитары</kbd>.</span></li>
+      <li><i>2</i><span>Поле <b>«Свободных мест»</b> — впишите реальное число. <b>0</b> — плашка на сайте скроется.</span></li>
+      <li><i>3</i><span>Там же: цена часа, цена пробного урока, пакеты, время слотов, список гитар и текст напоминания.</span></li>
+    </ul>
+    <div class="tip">✋ Пишите честное число — клиенты это чувствуют, и доверие дороже.</div>
+  </div>
+  <div class="phone s8"><div class="scr"><div class="sb"></div>
+    <div class="ttl">Настройки</div>
+    <div class="sec">Сайт</div>
+    <div class="lst"><div class="r">Свободных мест<b class="num" style="margin-left:auto;color:#ff6a00"></b></div><div class="r">На месяц<span style="margin-left:auto;color:#8e8e93">авто</span></div><div class="r">Пробный урок<span style="margin-left:auto">200 000</span></div></div>
+    <div class="sec">На сайте gitar.uz</div>
+    <div class="site"><b>🔥 На январь осталось <span class="num"></span> мест для новых учеников.</b></div>
+    <div class="finger" style="left:226px;top:96px;--d:6s;--s:2s"></div>
+  </div></div>
+</div></section>
+
+<!-- TIPS -->
+<style>
+.tips{padding:60px 0;border-top:1px solid var(--line)}
+.tips h2{font-size:clamp(28px,4vw,40px);text-align:center;margin-bottom:30px}
+.tg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tc{background:var(--card);border-radius:22px;padding:22px;box-shadow:var(--sh)}
+.tc .e{font-size:30px}.tc b{display:block;font-size:18px;margin:8px 0 4px}.tc p{color:var(--muted);font-size:15px}
+@media(max-width:860px){.tg2{grid-template-columns:1fr}}
+.end{text-align:center;padding:60px 0 90px}
+.end h2{font-size:clamp(30px,5vw,48px);margin-bottom:18px}
+</style>
+<section class="tips wrap" id="tips">
+  <h2>Советы, чтобы CRM работала на вас</h2>
+  <div class="tg2">
+    <div class="tc"><div class="e">☀️</div><b>Утро — 1 минута</b><p>Откройте «Сегодня»: отметьте вчерашние уроки и нажмите 🔔 у завтрашних учеников.</p></div>
+    <div class="tc"><div class="e">💳</div><b>Продление вовремя</b><p>Ученик попал в «Заканчивается пакет» — предложите следующий пакет на ближайшем уроке.</p></div>
+    <div class="tc"><div class="e">🗓</div><b>Постоянные дни</b><p>Ставьте ученикам серию «каждый Вт и Чт» на весь пакет — меньше переписки и пропусков.</p></div>
+    <div class="tc"><div class="e">📶</div><b>Пропал интернет?</b><p>Ничего не потеряется: внизу будет «Нет связи — повторим», и CRM сохранит всё сама, когда связь вернётся.</p></div>
+    <div class="tc"><div class="e">📱💻</div><b>Телефон и компьютер</b><p>Работайте с любого устройства — данные общие. Если открыто в двух местах, CRM сама подтянет свежую версию.</p></div>
+    <div class="tc"><div class="e">🗄</div><b>Копия данных</b><p>Сервер каждый день сам сохраняет копию. Можно и вручную: «Ещё» → «Скачать резервную копию».</p></div>
+  </div>
+</section>
+<section class="end wrap">
+  <h2>Готовы? Поехали 🎸</h2>
+  <a class="btn" href="./">Войти в CRM и начать работу</a>
+</section>
+
+</body>
+</html>
