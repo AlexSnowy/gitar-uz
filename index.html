@@ -308,7 +308,14 @@ section{padding:clamp(80px,11vw,140px) 0}
 /* stage gallery */
 .gig{background:#000;color:#fff;padding-top:0}
 .gig .lead{color:rgba(255,255,255,.65);max-width:680px}
-.gig .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:34px;padding-bottom:8px;scrollbar-width:thin}
+.gig .gh{display:flex;justify-content:space-between;align-items:flex-end;margin-top:38px}
+.gig .gh h3{font-size:22px}
+.gig .ar{display:flex;gap:8px}
+.gig .ar button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:#111;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.gig .ar button:hover{background:#ff6a00;border-color:#ff6a00}
+.gig .strip.sm a{height:300px}
+@media(max-width:700px){.gig .ar{display:none}.gig .strip.sm a{height:240px}}
+.gig .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:16px;padding-bottom:8px;scrollbar-width:thin}
 .gig .strip a{flex:0 0 auto;height:420px;border-radius:22px;overflow:hidden;scroll-snap-align:start;position:relative;border:1px solid rgba(255,255,255,.08)}
 .gig .strip img{height:100%;width:auto;display:block;transition:transform .5s}
 .gig .strip a:hover img{transform:scale(1.04)}
@@ -849,11 +856,33 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
       <p class="lead">Квартирники, открытые микрофоны, живые вечера. Ученики выходят на сцену рядом с Сергеем: с гитарой, голосом или перкуссией. Первое выступление — когда будете готовы, без давления.</p>
       <div class="tagl"><span>🎤 Квартирники «Забыли рифму»</span><span>🎸 Открытые микрофоны</span><span>🥁 Совместные джемы</span></div>
     </div>
-    <div class="strip rv">
-      <a href="img/stage-1.jpg" target="_blank" rel="noopener"><img src="img/stage-1.jpg" alt="Сергей Костюк выступает с учеником на живом вечере" loading="lazy" width="1100" height="828"></a>
-      <a href="img/stage-2.jpg" target="_blank" rel="noopener"><img src="img/stage-2.jpg" alt="Квартирник «Забыли рифму»: Сергей с учениками" loading="lazy" width="825" height="1100"></a>
-      <a href="img/stage-3.jpg" target="_blank" rel="noopener"><img src="img/stage-3.jpg" alt="Совместное выступление на квартирнике" loading="lazy" width="619" height="1100"></a>
-      <a href="img/stage-4.jpg" target="_blank" rel="noopener"><img src="img/stage-4.jpg" alt="Сергей Костюк играет на акустической гитаре" loading="lazy" width="825" height="1100"></a>
+    <div class="gh rv"><h3>С учениками</h3><div class="ar"><button type="button" data-d="-1" aria-label="Назад">‹</button><button type="button" data-d="1" aria-label="Вперёд">›</button></div></div>
+    <div class="strip">
+      <a href="img/gig/g01.jpg" target="_blank" rel="noopener"><img src="img/gig/g01.jpg" alt="Сергей Костюк выступает вместе с учениками" loading="lazy" width="1000" height="554"></a>
+      <a href="img/gig/g02.jpg" target="_blank" rel="noopener"><img src="img/gig/g02.jpg" alt="Совместное выступление с учениками на квартирнике" loading="lazy" width="1000" height="905"></a>
+      <a href="img/gig/g03.jpg" target="_blank" rel="noopener"><img src="img/gig/g03.jpg" alt="Ученики играют на сцене вместе с Сергеем" loading="lazy" width="661" height="718"></a>
+      <a href="img/gig/g04.jpg" target="_blank" rel="noopener"><img src="img/gig/g04.jpg" alt="Сергей Костюк выступает вместе с учениками" loading="lazy" width="741" height="748"></a>
+      <a href="img/gig/g05.jpg" target="_blank" rel="noopener"><img src="img/gig/g05.jpg" alt="Совместное выступление с учениками на квартирнике" loading="lazy" width="750" height="1000"></a>
+      <a href="img/gig/g06.jpg" target="_blank" rel="noopener"><img src="img/gig/g06.jpg" alt="Ученики играют на сцене вместе с Сергеем" loading="lazy" width="799" height="868"></a>
+      <a href="img/gig/g07.jpg" target="_blank" rel="noopener"><img src="img/gig/g07.jpg" alt="Сергей Костюк выступает вместе с учениками" loading="lazy" width="663" height="813"></a>
+      <a href="img/gig/g08.jpg" target="_blank" rel="noopener"><img src="img/gig/g08.jpg" alt="Совместное выступление с учениками на квартирнике" loading="lazy" width="984" height="737"></a>
+      <a href="img/gig/g09.jpg" target="_blank" rel="noopener"><img src="img/gig/g09.jpg" alt="Ученики играют на сцене вместе с Сергеем" loading="lazy" width="642" height="861"></a>
+      <a href="img/gig/g10.jpg" target="_blank" rel="noopener"><img src="img/gig/g10.jpg" alt="Сергей Костюк выступает вместе с учениками" loading="lazy" width="659" height="749"></a>
+      <a href="img/gig/g11.jpg" target="_blank" rel="noopener"><img src="img/gig/g11.jpg" alt="Совместное выступление с учениками на квартирнике" loading="lazy" width="547" height="1000"></a>
+      <a href="img/gig/g12.jpg" target="_blank" rel="noopener"><img src="img/gig/g12.jpg" alt="Ученики играют на сцене вместе с Сергеем" loading="lazy" width="657" height="774"></a>
+      <a href="img/gig/g13.jpg" target="_blank" rel="noopener"><img src="img/gig/g13.jpg" alt="Сергей Костюк выступает вместе с учениками" loading="lazy" width="1000" height="753"></a>
+      <a href="img/gig/g14.jpg" target="_blank" rel="noopener"><img src="img/gig/g14.jpg" alt="Совместное выступление с учениками на квартирнике" loading="lazy" width="741" height="735"></a>
+      <a href="img/gig/g15.jpg" target="_blank" rel="noopener"><img src="img/gig/g15.jpg" alt="Ученики играют на сцене вместе с Сергеем" loading="lazy" width="1000" height="873"></a>
+      <a href="img/gig/g16.jpg" target="_blank" rel="noopener"><img src="img/gig/g16.jpg" alt="Сергей Костюк выступает вместе с учениками" loading="lazy" width="560" height="1000"></a>
+      <a href="img/gig/g17.jpg" target="_blank" rel="noopener"><img src="img/gig/g17.jpg" alt="Совместное выступление с учениками на квартирнике" loading="lazy" width="562" height="1000"></a>
+      <a href="img/gig/g18.jpg" target="_blank" rel="noopener"><img src="img/gig/g18.jpg" alt="Ученики играют на сцене вместе с Сергеем" loading="lazy" width="657" height="671"></a>
+    </div>
+    <div class="gh rv"><h3>Сергей на сцене</h3><div class="ar"><button type="button" data-d="-1" aria-label="Назад">‹</button><button type="button" data-d="1" aria-label="Вперёд">›</button></div></div>
+    <div class="strip sm">
+      <a href="img/gig/s01.jpg" target="_blank" rel="noopener"><img src="img/gig/s01.jpg" alt="Сергей Костюк на сцене с гитарой" loading="lazy" width="950" height="854"></a>
+      <a href="img/gig/s02.jpg" target="_blank" rel="noopener"><img src="img/gig/s02.jpg" alt="Сергей Костюк поёт и играет на акустической гитаре" loading="lazy" width="1000" height="603"></a>
+      <a href="img/gig/s03.jpg" target="_blank" rel="noopener"><img src="img/gig/s03.jpg" alt="Сергей Костюк на сцене с гитарой" loading="lazy" width="1000" height="788"></a>
+      <a href="img/gig/s04.jpg" target="_blank" rel="noopener"><img src="img/gig/s04.jpg" alt="Сергей Костюк поёт и играет на акустической гитаре" loading="lazy" width="750" height="1000"></a>
     </div>
   </div>
 </section>
@@ -1201,5 +1230,6 @@ function track(ev){try{window.gtag&&gtag("event",ev);window.ym&&window.YM_ID&&ym
 $$("[data-goal]").forEach(a=>a.addEventListener("click",()=>track(a.dataset.goal)));
 </script>
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".yt");if(!b||b.querySelector("iframe"))return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label");b.appendChild(f);b.parentNode.classList.add("on");});</script>
+<script>document.querySelectorAll(".gig .ar button").forEach(function(b){b.addEventListener("click",function(){var st=b.closest(".gh").nextElementSibling;st.scrollBy({left:+b.dataset.d*st.clientWidth*.8,behavior:"smooth"})})});</script>
 </body>
 </html>
