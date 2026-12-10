@@ -305,6 +305,16 @@ section{padding:clamp(80px,11vw,140px) 0}
 .ex p{color:rgba(255,255,255,.6);font-size:15px}
 @media(max-width:900px){.plans,.extra{grid-template-columns:1fr}.plan.hit{order:-1}}
 
+/* stage gallery */
+.gig{background:#000;color:#fff;padding-top:0}
+.gig .lead{color:rgba(255,255,255,.65);max-width:680px}
+.gig .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:34px;padding-bottom:8px;scrollbar-width:thin}
+.gig .strip a{flex:0 0 auto;height:420px;border-radius:22px;overflow:hidden;scroll-snap-align:start;position:relative;border:1px solid rgba(255,255,255,.08)}
+.gig .strip img{height:100%;width:auto;display:block;transition:transform .5s}
+.gig .strip a:hover img{transform:scale(1.04)}
+.gig .tagl{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.gig .tagl span{padding:8px 14px;border-radius:12px;background:#111;border:1px solid rgba(255,255,255,.1);font-size:14px;font-weight:600}
+@media(max-width:700px){.gig .strip a{height:320px}}
 /* teacher */
 .teacher{background:radial-gradient(900px 700px at 18% 35%,rgba(255,106,0,.28),transparent 62%),radial-gradient(700px 500px at 95% 100%,rgba(255,176,0,.14),transparent 60%),radial-gradient(600px 400px at 85% 0,rgba(255,106,0,.1),transparent 60%),#000;color:#fff}
 .teacher .lead{color:rgba(255,255,255,.65)}
@@ -826,6 +836,24 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
           <div class="fact"><span class="e">🎤</span><div><b>Вокал — основа</b><span>Голос не ставим, но дадим основу или подкорректируем, если вы уже поёте.</span></div></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE -->
+<section class="gig" id="stage">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Сцена</div>
+      <h2>Регулярно выступаем<br>вместе с учениками.</h2>
+      <p class="lead">Квартирники, открытые микрофоны, живые вечера. Ученики выходят на сцену рядом с Сергеем: с гитарой, голосом или перкуссией. Первое выступление — когда будете готовы, без давления.</p>
+      <div class="tagl"><span>🎤 Квартирники «Забыли рифму»</span><span>🎸 Открытые микрофоны</span><span>🥁 Совместные джемы</span></div>
+    </div>
+    <div class="strip rv">
+      <a href="img/stage-1.jpg" target="_blank" rel="noopener"><img src="img/stage-1.jpg" alt="Сергей Костюк выступает с учеником на живом вечере" loading="lazy" width="1100" height="828"></a>
+      <a href="img/stage-2.jpg" target="_blank" rel="noopener"><img src="img/stage-2.jpg" alt="Квартирник «Забыли рифму»: Сергей с учениками" loading="lazy" width="825" height="1100"></a>
+      <a href="img/stage-3.jpg" target="_blank" rel="noopener"><img src="img/stage-3.jpg" alt="Совместное выступление на квартирнике" loading="lazy" width="619" height="1100"></a>
+      <a href="img/stage-4.jpg" target="_blank" rel="noopener"><img src="img/stage-4.jpg" alt="Сергей Костюк играет на акустической гитаре" loading="lazy" width="825" height="1100"></a>
     </div>
   </div>
 </section>
