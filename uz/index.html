@@ -305,6 +305,16 @@ section{padding:clamp(80px,11vw,140px) 0}
 .ex p{color:rgba(255,255,255,.6);font-size:15px}
 @media(max-width:900px){.plans,.extra{grid-template-columns:1fr}.plan.hit{order:-1}}
 
+/* stage gallery */
+.gig{background:#000;color:#fff;padding-top:0}
+.gig .lead{color:rgba(255,255,255,.65);max-width:680px}
+.gig .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:34px;padding-bottom:8px;scrollbar-width:thin}
+.gig .strip a{flex:0 0 auto;height:420px;border-radius:22px;overflow:hidden;scroll-snap-align:start;position:relative;border:1px solid rgba(255,255,255,.08)}
+.gig .strip img{height:100%;width:auto;display:block;transition:transform .5s}
+.gig .strip a:hover img{transform:scale(1.04)}
+.gig .tagl{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.gig .tagl span{padding:8px 14px;border-radius:12px;background:#111;border:1px solid rgba(255,255,255,.1);font-size:14px;font-weight:600}
+@media(max-width:700px){.gig .strip a{height:320px}}
 /* teacher */
 .teacher{background:radial-gradient(900px 700px at 18% 35%,rgba(255,106,0,.28),transparent 62%),radial-gradient(700px 500px at 95% 100%,rgba(255,176,0,.14),transparent 60%),radial-gradient(600px 400px at 85% 0,rgba(255,106,0,.1),transparent 60%),#000;color:#fff}
 .teacher .lead{color:rgba(255,255,255,.65)}
@@ -826,6 +836,24 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
           <div class="fact"><span class="e">🎤</span><div><b>Vokal — asoslari</b><span>Vokal qoʻymaymiz, lekin asosini beramiz yoki agar allaqachon kuylasangiz, xatolarni tuzatib beramiz.</span></div></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE -->
+<section class="gig" id="stage">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Sahna</div>
+      <h2>Shogirdlar bilan birga<br>muntazam chiqish qilamiz.</h2>
+      <p class="lead">Kvartirniklar, ochiq mikrofonlar, jonli kechalar. Shogirdlar Sergey bilan birga sahnaga chiqadi: gitara, vokal yoki perkussiya bilan. Ilk chiqish — oʻzingiz tayyor boʻlganingizda, hech qanday bosimsiz.</p>
+      <div class="tagl"><span>🎤 «Zabyli rifmu» kvartirniklari</span><span>🎸 Ochiq mikrofonlar</span><span>🥁 Birgalikdagi jemlar</span></div>
+    </div>
+    <div class="strip rv">
+      <a href="img/stage-1.jpg" target="_blank" rel="noopener"><img src="../img/stage-1.jpg" alt="Sergey Kostyuk jonli kechada shogirdi bilan chiqish qilmoqda" loading="lazy" width="1100" height="828"></a>
+      <a href="img/stage-2.jpg" target="_blank" rel="noopener"><img src="../img/stage-2.jpg" alt="«Zabyli rifmu» kvartirnigi: Sergey shogirdlari bilan" loading="lazy" width="825" height="1100"></a>
+      <a href="img/stage-3.jpg" target="_blank" rel="noopener"><img src="../img/stage-3.jpg" alt="Kvartirnikda birga chiqish" loading="lazy" width="619" height="1100"></a>
+      <a href="img/stage-4.jpg" target="_blank" rel="noopener"><img src="../img/stage-4.jpg" alt="Sergey Kostyuk akustik gitara chalmoqda" loading="lazy" width="825" height="1100"></a>
     </div>
   </div>
 </section>
