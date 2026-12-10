@@ -278,7 +278,7 @@ const tgLink=c=>c.tg?"https://t.me/"+c.tg.replace(/^@/,""):(c.phone?"https://t.m
 let DB=null,LEADS=[],DEMO=false,view="today",selDay=today(),weekStart=monday(new Date()),clientFilter="active",clientQ="";
 function monday(d){const x=new Date(d);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);x.setHours(0,0,0,0);return x}
 const API="../api.php";
-const GAS_URL=""; // адрес сервера (Google Apps Script). Пусто — используется api.php
+const GAS_URL="https://script.google.com/macros/s/AKfycbxhVEJUINcXr6M3rVPDdVmJBQ0_jjOw45M9SLagyTTzQu9C8r7zqSmUE1SuZwE7U6J9/exec"; // адрес сервера (Google Apps Script). Пусто — используется api.php
 const tok={get(){try{return localStorage.getItem("gcrm_t")||""}catch(_){return""}},set(v){try{v?localStorage.setItem("gcrm_t",v):localStorage.removeItem("gcrm_t")}catch(_){}}};
 async function api(action,body){
   if(DEMO)return demoApi(action,body);
@@ -303,7 +303,7 @@ async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncod
 async function demoApi(action,body){
   let st=demoLoad();if(!st){st=seed();demoSave(st)}
   if(action==="me")return{ok:true,auth:sessionStorage.getItem("gcrm_demo_auth")==="1"};
-  if(action==="login"){const ok=(await sha(body.password||""))==="c08fe64ca0561fb53e9ec3579a22dc3f703f11e21b55a4b886b6ac2fc605d6c6";if(ok)sessionStorage.setItem("gcrm_demo_auth","1");return ok?{ok:true}:{ok:false,error:"password",status:401}}
+  if(action==="login"){const ok=(await sha(body.password||""))==="9632a01404336953f1c74daa1321c1bc868750c6214695fac5c47621ae59f194";if(ok)sessionStorage.setItem("gcrm_demo_auth","1");return ok?{ok:true}:{ok:false,error:"password",status:401}}
   if(action==="logout"){sessionStorage.removeItem("gcrm_demo_auth");return{ok:true}}
   if(action==="load")return{ok:true,db:st.db,leads:st.leads};
   if(action==="save"){st.db=body.db;st.db.version=(st.db.version||0)+1;demoSave(st);return{ok:true,version:st.db.version}}
