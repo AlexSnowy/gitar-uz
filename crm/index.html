@@ -304,7 +304,7 @@ async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncod
 async function demoApi(action,body){
   let st=demoLoad();if(!st){st=seed();demoSave(st)}
   if(action==="me")return{ok:true,auth:sessionStorage.getItem("gcrm_demo_auth")==="1"};
-  if(action==="login"){const ok=(await sha(body.password||""))==="2968dc61e2a6ff6a4d45cd387d4115006371145c47b45760f9702fc04c8177e6";if(ok)sessionStorage.setItem("gcrm_demo_auth","1");return ok?{ok:true}:{ok:false,error:"password",status:401}}
+  if(action==="login"){const ok=(await sha(body.password||""))==="94b7ee6972e2dda22df8217e553e366bd1e9979a618c7a86d3461922ee4445fe";if(ok)sessionStorage.setItem("gcrm_demo_auth","1");return ok?{ok:true}:{ok:false,error:"password",status:401}}
   if(action==="logout"){sessionStorage.removeItem("gcrm_demo_auth");return{ok:true}}
   if(action==="load")return{ok:true,db:st.db,leads:st.leads};
   if(action==="save"){st.db=body.db;st.db.version=(st.db.version||0)+1;demoSave(st);return{ok:true,version:st.db.version}}
@@ -415,19 +415,25 @@ function vToday(){
   const ms=monthStats(),act=DB.clients.filter(c=>c.status!=="archive").length;
   const d=new Date();
   let h=topBar("Сегодня",`<a class="ibtn" href="help.html" style="text-decoration:none" title="Инструкция">?</a><button class="ibtn acc desk" data-new-lesson>＋ Записать</button>`);
-  h=h.replace('<h1 class="big">Сегодня</h1>',`<h1 class="big">Сегодня</h1><div class="sub">${DNF[d.getDay()]}, ${d.getDate()} ${MN[d.getMonth()]}</div>`);
+  h=h.replace('<h1 class="big">Сегодня</h1>',`<h1 class="big">Сегодня</h1><div class="sub">${DNF[d.getDay()]}, ${d.getDate()} ${MN[d.getMonth()]} · ${tl.length?tl.length+" "+plural(tl.length,"занятие","занятия","занятий"):"занятий нет"}</div>`);
   if(next){const c=client(next.clientId);h+=`<div class="hero-next tap" data-lesson="${next.id}"><div><div class="k">Следующее занятие</div><div class="v">${esc(c?.name)}</div><div class="k">${TYPE[next.type]}</div></div><div class="when">${next.time}<small>${rel(next.date)}</small></div></div>`}
-  h+=`<div class="tiles"><div class="tile"><div class="k">Сегодня</div><div class="v">${tl.length} <small>${plural(tl.length,"урок","урока","уроков")}</small></div></div>
-    <div class="tile"><div class="k">Доход за месяц</div><div class="v">${moneyK(ms.pay)}</div></div>
-    <div class="tile"><div class="k">Проведено в мес.</div><div class="v">${ms.done}</div></div>
-    <div class="tile"><div class="k">Активных учеников</div><div class="v">${act}</div></div></div>`;
+  // 1. мои занятия сегодня — главное
+  h+=`<div class="sec">Мои занятия сегодня<button data-new-lesson>＋ Записать</button></div><div class="list">${tl.length?tl.map(l=>lessonRow(l,{mark:isPast(l)})).join(""):`<div class="empty">Свободный день 🎸</div>`}</div>`;
+  // 2. задачи, только если есть
   if(nm.length)h+=`<div class="sec">Отметьте прошедшие · ${nm.length}</div><div class="list">${nm.map(l=>lessonRow(l,{date:true,mark:true})).join("")}</div>`;
-  h+=`<div class="sec">Расписание на сегодня<button data-new-lesson>Записать</button></div><div class="list">${tl.length?tl.map(l=>lessonRow(l)).join(""):`<div class="empty">Свободный день 🎸</div>`}</div>`;
-  if(nl.length)h+=`<div class="sec">Новые заявки</div><div class="list">${nl.map(leadRow).join("")}</div>`;
+  if(nl.length)h+=`<div class="sec">Новые заявки · ${nl.length}</div><div class="list">${nl.map(leadRow).join("")}</div>`;
+  // 3. неделя вперёд по дням
+  let wk="";for(let i=1;i<=7;i++){const ds=ymd(addDays(d,i));const ls=DB.lessons.filter(l=>l.date===ds&&l.status==="planned").sort(byDT);
+    if(ls.length)wk+=`<div class="sec">${rel(ds)} · ${ls.length}</div><div class="list">${ls.map(l=>lessonRow(l)).join("")}</div>`}
+  h+=wk?`<h2 style="font-size:22px;font-weight:700;letter-spacing:-.02em;margin:28px 0 -6px">Мои занятия на неделю</h2>`+wk:`<div class="sec">Неделя вперёд</div><div class="list"><div class="empty">На неделю занятий пока нет — запишите учеников через «＋»</div></div>`;
+  // 4. напоминания по ученикам
   if(low.length)h+=`<div class="sec">Заканчивается пакет</div><div class="list">${low.map(({c,b})=>`<button class="row ind" data-client="${c.id}"><div class="av" style="background:${color(c.id)}">${initials(c.name)}</div><div class="main"><div class="ti">${esc(c.name)}</div><div class="st">Осталось ${hrs(b.left)} — предложите продление</div></div><span class="pill ${b.left<=0?"r":"y"}">${b.left} ч</span></button>`).join("")}</div>`;
   if(due.length)h+=`<div class="sec">Возврат гитары</div><div class="list">${due.map(c=>`<button class="row ind" data-client="${c.id}"><div class="av" style="background:${color(c.id)}">🎸</div><div class="main"><div class="ti">${esc(c.name)}</div><div class="st">${esc(c.rental.guitar)} · до ${fdate(c.rental.to)}</div></div><span class="pill ${c.rental.to<today()?"r":"y"}">${c.rental.to<today()?"просрочено":"скоро"}</span></button>`).join("")}</div>`;
-  const tm=DB.lessons.filter(l=>l.date===ymd(addDays(new Date(),1))&&l.status==="planned").sort(byDT);
-  if(tm.length)h+=`<div class="sec">Завтра — напомнить</div><div class="list">${tm.map(l=>lessonRow(l)).join("")}</div>`;
+  // 5. цифры — внизу
+  h+=`<div class="sec">Месяц</div><div class="tiles"><div class="tile"><div class="k">Проведено</div><div class="v">${ms.done}</div></div>
+    <div class="tile"><div class="k">Запланировано</div><div class="v">${ms.planned}</div></div>
+    <div class="tile"><div class="k">Оплаты</div><div class="v">${moneyK(ms.pay)}</div></div>
+    <div class="tile"><div class="k">Активных учеников</div><div class="v">${act}</div></div></div>`;
   return h;
 }
 
@@ -744,7 +750,7 @@ async function reload(manual){const j=await api("load");if(!j.ok){if(j.status===
 function showLogin(){$("#login").classList.remove("hidden");$("#app").classList.add("hidden");$("#tabbar").style.visibility="hidden";$("#fab").style.visibility="hidden";$("#pw").focus()}
 async function enter(){$("#login").classList.add("hidden");$("#app").classList.remove("hidden");$("#tabbar").style.visibility="";$("#fab").style.visibility="";await reload();
   setInterval(()=>{if(!dirty&&!saving&&document.visibilityState==="visible")reload()},60000)} // заявки подтягиваются сами раз в минуту
-$("#lform").onsubmit=async e=>{e.preventDefault();const j=await api("login",{password:$("#pw").value});
+$("#lform").onsubmit=async e=>{e.preventDefault();let j;try{j=await api("login",{password:$("#pw").value})}catch(_){$("#lerr").textContent="Нет связи с сервером, попробуйте ещё раз";return}
   if(j.ok)return enter();$("#lerr").textContent=j.error==="locked"?"Слишком много попыток, подождите 10 минут":"Неверный пароль";const b=$(".lbox");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");$("#pw").select()};
 (async()=>{
   try{const j=await api("me");if(j.auth)return enter();showLogin()}
