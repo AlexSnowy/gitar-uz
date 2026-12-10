@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /crm/
+Disallow: /api.php
+Disallow: /data/
+
+Sitemap: https://gitar.uz/sitemap.xml
