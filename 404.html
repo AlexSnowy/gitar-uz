@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>404 — струна порвалась | gitar.uz</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C18 4 8 12 8 26c0 16 14 30 24 34 10-4 24-18 24-34C56 12 46 4 32 4z' fill='%23ff6a00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#ff6a00;--acc2:#ffb000;--ok:#30d158}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#000;color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100svh;display:flex;flex-direction:column}
+body:before{content:"";position:fixed;inset:-20%;background:radial-gradient(600px 420px at 70% 20%,rgba(255,106,0,.35),transparent 60%),radial-gradient(500px 400px at 10% 90%,rgba(255,176,0,.16),transparent 70%);pointer-events:none;transition:opacity 1s}
+body.fixed:before{opacity:.6}
+a{color:inherit;text-decoration:none}
+.nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;max-width:1100px;width:100%;margin:0 auto;padding:18px 22px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.03em;white-space:nowrap}
+.logo i{width:26px;height:26px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:inline-block;transform:rotate(180deg)}
+.logo b{color:var(--acc)}
+.lang{display:flex;gap:2px;font-size:13px;font-weight:600}
+.lang a{padding:6px 8px;border-radius:8px;color:rgba(255,255,255,.55)}
+.lang a.on{background:rgba(255,255,255,.12);color:#fff}
+main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 22px 40px;max-width:900px;margin:0 auto;width:100%}
+.code{font-size:clamp(84px,20vw,170px);font-weight:800;letter-spacing:-.06em;line-height:.9;background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.25));-webkit-background-clip:text;color:transparent;position:relative}
+.code span{display:inline-block;transition:transform .6s cubic-bezier(.2,1.4,.4,1),color .4s}
+.code .z{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;color:transparent}
+body:not(.fixed) .code .z{animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-8deg) translateY(2px)}50%{transform:rotate(8deg) translateY(-4px)}}
+h1{font-size:clamp(24px,4.4vw,38px);letter-spacing:-.025em;line-height:1.15;margin-top:14px}
+.sub{color:rgba(255,255,255,.66);font-size:clamp(16px,2.4vw,19px);margin-top:10px;max-width:560px;line-height:1.5}
+.neck{position:relative;width:100%;max-width:760px;height:260px;margin:30px 0 8px;border-radius:26px;background:linear-gradient(180deg,#3a1f0e,#24130a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 30px 80px rgba(0,0,0,.6);overflow:hidden;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.neck .fret{position:absolute;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#d9d9d9,#8a8a8a);opacity:.55}
+.neck .dot{position:absolute;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.22);top:50%;transform:translate(-50%,-50%)}
+.str{position:absolute;left:0;right:0;height:22px;transform:translateY(-50%)}
+.str i{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:linear-gradient(180deg,#fff7e6,#bfa77a 60%,#7d6a46);box-shadow:0 2px 4px rgba(0,0,0,.6);border-radius:2px;transform-origin:center}
+.str.vib i{animation:vib .5s ease-out}
+@keyframes vib{0%{transform:translateY(-50%) scaleY(1)}10%{transform:translateY(calc(-50% - 3px))}20%{transform:translateY(calc(-50% + 3px))}30%{transform:translateY(calc(-50% - 2px))}45%{transform:translateY(calc(-50% + 1.5px))}60%{transform:translateY(calc(-50% - 1px))}100%{transform:translateY(-50%)}}
+.str.broken i{right:auto;width:44%;transform:translateY(-50%) rotate(7deg);transform-origin:left center;background:linear-gradient(180deg,#ffd0a8,#ff8a3d);box-shadow:0 0 14px rgba(255,106,0,.7)}
+.str.broken i+i{left:auto;right:0;width:40%;transform:translateY(-50%) rotate(-9deg);transform-origin:right center}
+.str.broken{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{filter:none}50%{filter:drop-shadow(0 0 10px rgba(255,106,0,.9))}}
+.str.fixing i{transition:transform .55s cubic-bezier(.2,1.6,.4,1),width .55s cubic-bezier(.2,1.6,.4,1)}
+.hint{position:absolute;right:14px;top:12px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(6px);pointer-events:none;transition:opacity .4s}
+.ring{position:absolute;width:20px;height:20px;border-radius:50%;border:2px solid var(--acc2);transform:translate(-50%,-50%);pointer-events:none;animation:ring .7s ease-out forwards}
+@keyframes ring{to{width:90px;height:90px;opacity:0}}
+.status{margin-top:12px;font-size:15px;color:rgba(255,255,255,.6);min-height:22px}
+.status b{color:var(--acc2)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px;opacity:.35;transform:translateY(8px);transition:opacity .6s,transform .6s}
+body.fixed .acts{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-acc{background:linear-gradient(92deg,var(--acc),#ff8a00);color:#fff;box-shadow:0 10px 30px rgba(255,106,0,.35)}
+.btn-ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.done{display:none;margin-top:18px;font-size:15px;color:var(--ok);font-weight:600}
+body.fixed .done{display:block}
+.confetti{position:fixed;top:-20px;font-size:22px;pointer-events:none;z-index:5;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+@media(max-width:560px){.neck{height:220px;border-radius:20px}.btn{width:100%}.acts{width:100%}.hint{font-size:12px;right:10px;top:10px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/" aria-label="gitar.uz"><i></i><span>gitar<b>.uz</b></span></a>
+  <div class="lang"><a data-l="ru" href="#">RU</a><a data-l="uz" href="#">UZ</a><a data-l="en" href="#">EN</a></div>
+</nav>
+<main>
+  <div class="code" aria-hidden="true"><span>4</span><span class="z">0</span><span>4</span></div>
+  <h1 data-t="h1"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="neck" id="neck" aria-label="">
+    <div class="hint" id="hint" data-t="hint"></div>
+  </div>
+  <div class="status" id="status"></div>
+  <div class="acts">
+    <a class="btn btn-acc" id="aHome" href="/" data-t="home"></a>
+    <a class="btn btn-ghost" id="aSign" href="/#signup" data-t="sign"></a>
+    <a class="btn btn-ghost" href="/blog/" data-t="blog"></a>
+  </div>
+  <div class="done" data-t="done"></div>
+</main>
+<script>
+(function(){
+var T={
+ ru:{h1:"Струна порвалась — такой страницы нет",sub:"Проведите пальцем по струнам, а потом нажмите на порванную, чтобы её натянуть.",hint:"👉 Нажмите на оранжевую струну",home:"На главную",sign:"Пробный урок",blog:"Журнал",done:"✓ Гитара настроена. Теперь можно идти дальше",st0:"Порвана <b>1</b> струна из 6",st1:"Натягиваем…",lbl:"Гитарный гриф: проведите по струнам"},
+ uz:{h1:"Tor uzildi — bunday sahifa yo‘q",sub:"Torlarni chertib ko‘ring, so‘ng uzilgan torni bosib, qayta torting.",hint:"👉 To‘q sariq torni bosing",home:"Bosh sahifa",sign:"Sinov darsi",blog:"Blog",done:"✓ Gitara sozlandi. Endi davom etishingiz mumkin",st0:"6 ta tordan <b>1</b> tasi uzilgan",st1:"Sozlayapmiz…",lbl:"Gitara grifi: torlar ustidan barmoq yurgizing"},
+ en:{h1:"A string snapped — this page doesn’t exist",sub:"Swipe across the strings, then tap the broken one to tighten it.",hint:"👉 Tap the orange string",home:"Home",sign:"Trial lesson",blog:"Blog",done:"✓ Guitar tuned. You’re good to go",st0:"<b>1</b> of 6 strings is broken",st1:"Tightening…",lbl:"Guitar neck: swipe across the strings"}
+};
+var p=location.pathname, L=/^\/uz(\/|$)/.test(p)?"uz":/^\/en(\/|$)/.test(p)?"en":"ru";
+try{var q=new URLSearchParams(location.search).get("lang");if(T[q])L=q}catch(_){}
+var base=L==="ru"?"/":"/"+L+"/";
+function apply(){
+  document.documentElement.lang=L;var t=T[L];
+  document.querySelectorAll("[data-t]").forEach(function(e){e.innerHTML=t[e.dataset.t]});
+  document.querySelectorAll(".lang a").forEach(function(a){a.classList.toggle("on",a.dataset.l===L)});
+  document.getElementById("aHome").href=base;document.getElementById("aSign").href=base+"#signup";
+  document.getElementById("neck").setAttribute("aria-label",t.lbl);
+  setStatus();
+}
+document.querySelectorAll(".lang a").forEach(function(a){a.onclick=function(e){e.preventDefault();L=a.dataset.l;base=L==="ru"?"/":"/"+L+"/";apply()}});
+
+/* гриф */
+var neck=document.getElementById("neck"),hint=document.getElementById("hint"),status=document.getElementById("status");
+[18,40,60,78].forEach(function(x){var f=document.createElement("div");f.className="fret";f.style.left=x+"%";neck.appendChild(f)});
+[29,50,69].forEach(function(x){var d=document.createElement("div");d.className="dot";d.style.left=x+"%";neck.appendChild(d)});
+var BROKEN=3,fixed=false,strs=[];
+// E2 A2 D3 G3 B3 E4 (сверху тонкая)
+var FREQ=[329.63,246.94,196.00,146.83,110.00,82.41];
+for(var i=0;i<6;i++){
+  var s=document.createElement("div");s.className="str";s.style.top=(14+i*14.4)+"%";
+  var th=1.2+i*.75;var a=document.createElement("i");a.style.height=th+"px";s.appendChild(a);
+  if(i===BROKEN){var b=document.createElement("i");b.style.height=th+"px";s.appendChild(b);s.classList.add("broken")}
+  neck.appendChild(s);strs.push(s);
+}
+function setStatus(){status.innerHTML=fixed?"":(T[L][busy?"st1":"st0"])}
+var busy=false;
+
+/* звук: Karplus–Strong */
+var ac=null;
+function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}if(ac&&ac.state==="suspended")ac.resume();return ac}
+function pluck(f,vol,delay,dead){
+  var c=ctx();if(!c)return;var sr=c.sampleRate,dur=dead?.35:2.2,n=Math.floor(sr*dur),buf=c.createBuffer(1,n,sr),d=buf.getChannelData(0);
+  var N=Math.max(2,Math.round(sr/f)),ring=new Float32Array(N);for(var k=0;k<N;k++)ring[k]=Math.random()*2-1;
+  var idx=0,decay=dead?.92:.996;
+  for(var j=0;j<n;j++){var nx=(idx+1)%N;var v=(ring[idx]+ring[nx])*.5*decay;d[j]=ring[idx];ring[idx]=v;idx=nx}
+  var src=c.createBufferSource();src.buffer=buf;var g=c.createGain();g.gain.value=vol||.35;
+  var lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=dead?900:3800;
+  src.connect(lp);lp.connect(g);g.connect(c.destination);src.start(c.currentTime+(delay||0));
+}
+function vib(s){s.classList.remove("vib");void s.offsetWidth;s.classList.add("vib")}
+function hit(i,x,y){
+  var s=strs[i];
+  if(i===BROKEN&&!fixed){pluck(FREQ[i]*1.06,.25,0,true);ringAt(x,y);return}
+  vib(s);pluck(FREQ[i],.32);
+}
+function ringAt(x,y){var r=document.createElement("div");r.className="ring";r.style.left=x+"px";r.style.top=y+"px";neck.appendChild(r);setTimeout(function(){r.remove()},700)}
+
+/* свайп по струнам */
+var last=null,down=false;
+function strAt(y){var rc=neck.getBoundingClientRect(),best=-1,bd=1e9;strs.forEach(function(s,i){var sy=rc.top+rc.height*parseFloat(s.style.top)/100;var dd=Math.abs(sy-y);if(dd<bd){bd=dd;best=i}});return bd<rc.height*.075?best:-1}
+function rel(e){var rc=neck.getBoundingClientRect();return[e.clientX-rc.left,e.clientY-rc.top]}
+neck.addEventListener("pointerdown",function(e){down=true;neck.setPointerCapture&&neck.setPointerCapture(e.pointerId);last=e.clientY;var i=strAt(e.clientY);var r=rel(e);
+  if(i===BROKEN&&!fixed){fix(r[0],r[1]);return}
+  if(i>=0)hit(i,r[0],r[1])});
+neck.addEventListener("pointermove",function(e){if(!down||last==null)return;var y=e.clientY,rc=neck.getBoundingClientRect();
+  strs.forEach(function(s,i){var sy=rc.top+rc.height*parseFloat(s.style.top)/100;if((last-sy)*(y-sy)<0){var r=rel(e);hit(i,r[0],r[1])}});last=y});
+["pointerup","pointercancel","pointerleave"].forEach(function(ev){neck.addEventListener(ev,function(){down=false;last=null})});
+
+/* починка */
+function fix(x,y){
+  if(busy||fixed)return;busy=true;setStatus();hint.style.opacity=0;ringAt(x,y);
+  var s=strs[BROKEN],parts=s.querySelectorAll("i");
+  // звук натяжения: глиссандо вверх
+  var c=ctx();if(c){var o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.setValueAtTime(70,c.currentTime);o.frequency.exponentialRampToValueAtTime(FREQ[BROKEN],c.currentTime+.6);g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.12,c.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.7);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.75)}
+  s.classList.add("fixing");
+  setTimeout(function(){parts[0].style.transform="translateY(-50%) rotate(0deg)";parts[0].style.width="100%";parts[1].style.transform="translateY(-50%) rotate(0deg)";parts[1].style.width="0%"},60);
+  setTimeout(function(){
+    s.classList.remove("broken","fixing");parts[1].remove();parts[0].removeAttribute("style");parts[0].style.height=(1.2+BROKEN*.75)+"px";
+    fixed=true;busy=false;document.body.classList.add("fixed");setStatus();
+    // аккорд Am, бой вниз
+    var am=[329.63,261.63,220.00,164.81,110.00];
+    [5,4,3,2,1,0].forEach(function(si,k){setTimeout(function(){vib(strs[si])},k*28)});
+    am.slice().reverse().forEach(function(f,k){pluck(f,.26,k*.028)});
+    setTimeout(function(){var c2=[329.63,261.63,196.00,164.81,130.81];c2.slice().reverse().forEach(function(f,k){pluck(f,.24,k*.028)});[5,4,3,2,1,0].forEach(function(si,k){setTimeout(function(){vib(strs[si])},k*28)})},520);
+    confetti();
+  },620);
+}
+function confetti(){var em=["🎵","🎶","🎸","✨"];for(var i=0;i<18;i++){(function(i){setTimeout(function(){var c=document.createElement("div");c.className="confetti";c.textContent=em[i%em.length];c.style.left=Math.random()*100+"vw";c.style.animationDuration=(2+Math.random()*1.6)+"s";document.body.appendChild(c);setTimeout(function(){c.remove()},4000)},i*60)})(i)}}
+apply();
+})();
+</script>
+</body>
+</html>
