@@ -138,8 +138,9 @@ section{padding:clamp(80px,11vw,140px) 0}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .hero h1{font-size:clamp(44px,7.4vw,92px);font-weight:800;margin:14px 0 24px}
 .hero .lead{color:rgba(255,255,255,.72)}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:14px;color:rgba(255,255,255,.85)}
-.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(48,209,88,.2);animation:pulse 2s infinite}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:14px;color:rgba(255,255,255,.85)}
+.pill{max-width:100%;text-align:left}@media(max-width:560px){.pill{border-radius:18px;font-size:13px;padding:9px 14px}}.pill .pt{line-height:1.35;min-width:0}
+.pill .dot{flex:0 0 8px;width:8px;height:8px;align-self:center;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(48,209,88,.2);animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(48,209,88,0)}}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 34px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
@@ -489,7 +490,7 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="pill"><span class="dot"></span>Уроки гитары в Ташкенте · 🔥 на <span data-month>январь</span> осталось <b data-spots>7</b> мест</span>
+      <span class="pill"><span class="dot"></span><span class="pt">Уроки гитары в Ташкенте · 🔥 на <span data-month>январь</span> осталось <b data-spots>7</b> мест</span></span>
       <h1>Первая мелодия —<br><span class="grad">уже на первом уроке.</span></h1>
       <p class="lead">Индивидуальные занятия: весь час только вы и преподаватель. Гитара есть в кабинете, а если своей нет — дадим домой на месяц. Учим ваши любимые песни, а не скучные гаммы.</p>
       <div class="hero-cta">
