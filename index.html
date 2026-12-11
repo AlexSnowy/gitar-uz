@@ -185,12 +185,12 @@ section{padding:clamp(80px,11vw,140px) 0}
 @media(max-width:420px){.tabs{max-width:100%}.tabs button{padding:10px 14px;font-size:14px}}
 .tabs button.on{background:#fff;color:#000}
 .board-wrap{overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
-.board{--nut:70px;position:relative;min-width:560px;border-radius:22px;background:linear-gradient(180deg,#3b2414,#2a180c);padding:22px 0 22px 0;box-shadow:inset 0 2px 30px rgba(0,0,0,.6),0 30px 80px rgba(0,0,0,.5)}
+.board{-webkit-tap-highlight-color:transparent;--nut:70px;position:relative;min-width:560px;border-radius:22px;background:linear-gradient(180deg,#3b2414,#2a180c);padding:22px 0 22px 0;box-shadow:inset 0 2px 30px rgba(0,0,0,.6),0 30px 80px rgba(0,0,0,.5)}
 .board .row{position:relative;display:grid;grid-template-columns:70px repeat(5,1fr);height:44px}
 .board .row:before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--th,1.5px);background:linear-gradient(90deg,#d9d9d9,#fff,#cfcfcf);box-shadow:0 1px 2px rgba(0,0,0,.6);transform:translateY(-50%)}
 .board .row.vib:before{animation:svib .6s ease-out}
 @keyframes svib{0%,100%{transform:translateY(-50%)}15%{transform:translateY(calc(-50% + 2px))}30%{transform:translateY(calc(-50% - 2px))}50%{transform:translateY(calc(-50% + 1px))}70%{transform:translateY(calc(-50% - 1px))}}
-.board .cell{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;border-right:3px solid #b9b9b9;cursor:pointer}
+.board .cell{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;border-right:3px solid #b9b9b9;cursor:pointer}
 .board .cell.open{border-right:8px solid #efe6d6;font-size:13px;color:rgba(255,255,255,.55);font-weight:700}
 .board .cell:hover .d{opacity:.35;transform:scale(1)}
 .board .d{width:32px;height:32px;border-radius:50%;background:#fff;color:#000;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);transition:all .18s;box-shadow:0 4px 12px rgba(0,0,0,.4)}
@@ -198,8 +198,8 @@ section{padding:clamp(80px,11vw,140px) 0}
 .board .cell.mute .d{opacity:1;transform:scale(.8);background:transparent;color:#ff453a;box-shadow:none;font-size:18px}
 .board .cell.target .d{opacity:1;transform:scale(1);background:var(--ok);color:#000;animation:tpulse 1s infinite}
 @keyframes tpulse{50%{box-shadow:0 0 0 10px rgba(48,209,88,0),0 0 24px rgba(48,209,88,.8)}}
-.board .cell.bad{animation:shake .3s}
-@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.board .cell.bad .d{opacity:1;background:#ff453a;color:#fff;animation:shake .3s}
+@keyframes shake{0%,100%{transform:scale(1)}25%{transform:translateX(-4px) scale(1)}75%{transform:translateX(4px) scale(1)}}
 .board .inlay{position:absolute;width:14px;height:14px;border-radius:50%;background:#e9dcc6;opacity:.6;top:50%;transform:translate(-50%,-50%);z-index:1}
 .fretnums{display:grid;grid-template-columns:70px repeat(5,1fr);min-width:560px;color:rgba(255,255,255,.4);font-size:12px;text-align:center;margin-top:8px}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-items:center}
@@ -1188,7 +1188,7 @@ function setTarget(){$$(".cell.target",board).forEach(c=>c.classList.remove("tar
   if(idx>=MEL.length){$("#doneCard").classList.add("show");track("game_done")}}
 function resetMel(){idx=0;$("#doneCard").classList.remove("show");$$(".cell .d",board).forEach(d=>d.textContent="");setTarget()}
 board.addEventListener("pointerdown",e=>{const c=e.target.closest(".cell");if(!c)return;const s=+c.dataset.s,f=+c.dataset.f;
-  if(mode==="melody"){playNote(s,f);if(idx<MEL.length){const [ts,tf]=N[MEL[idx]];if(ts===s&&tf===f){if(idx===0)track("game_start");idx++;setTarget()}else{c.classList.remove("bad");void c.offsetWidth;c.classList.add("bad")}}}
+  if(mode==="melody"){playNote(s,f);if(idx<MEL.length){const [ts,tf]=N[MEL[idx]];if(ts===s&&tf===f){if(idx===0)track("game_start");idx++;setTarget()}else{c.classList.remove("bad");void c.offsetWidth;c.classList.add("bad");clearTimeout(c._bt);c._bt=setTimeout(()=>c.classList.remove("bad"),450)}}}
   else{ // chords mode: free play
     playNote(s,f);}
 });
