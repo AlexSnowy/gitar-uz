@@ -16,7 +16,7 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
 h1,h2,h3{letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
-.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;background:linear-gradient(92deg,var(--acc),#ff8a00);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 12px 30px rgba(255,106,0,.35);transition:transform .2s}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;background:linear-gradient(92deg,var(--acc),#ff8a00);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 12px 30px rgba(255,106,0,.35);transition:transform .2s}
 .btn:active{transform:scale(.97)}
 .btn.ghost{background:var(--card);color:var(--acc);box-shadow:var(--sh)}
 </style>
@@ -27,7 +27,8 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
 <style>
 .top{position:sticky;top:0;z-index:20;background:light-dark(rgba(245,245,247,.82),rgba(0,0,0,.75));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:10px}
-.top b{font-size:17px}.top .btn{height:38px;padding:0 16px;font-size:14px;box-shadow:none}
+.top b{font-size:17px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}.top .btn{height:38px;padding:0 16px;font-size:14px;box-shadow:none;white-space:nowrap;flex:0 0 auto}
+@media(max-width:480px){.top .hd{display:none}}
 .hero{padding:64px 0 40px;text-align:center}
 .hero .ic{width:84px;height:84px;border-radius:22px;margin:0 auto 22px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 14px 34px rgba(255,106,0,.35);animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
@@ -37,7 +38,7 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
 .toc{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:30px}
 .toc a{padding:8px 14px;border-radius:12px;background:var(--card);box-shadow:var(--sh);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
 </style>
-<div class="top"><div class="wrap"><b>🎸 gitar CRM · инструкция</b><a class="btn" href="./">Открыть CRM →</a></div></div>
+<div class="top"><div class="wrap"><b>🎸 gitar CRM<span class="hd"> · инструкция</span></b><a class="btn" href="./">Открыть CRM →</a></div></div>
 <header class="hero wrap">
   <div class="ic">🎸</div>
   <h1>CRM за 5 минут.</h1>
