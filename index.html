@@ -1152,16 +1152,16 @@ const fq=(s,f)=>OPEN[s]*Math.pow(2,f/12);
   function move(e){const x=xpct(e);if(px!==null&&x!==px){const a=Math.min(px,x),b=Math.max(px,x);
       const hits=xs.map((v,i)=>[v,i]).filter(([v])=>v>a&&v<=b);const d=x<px?-1:1;if(d<0)hits.reverse();hits.forEach(([,i],k)=>setTimeout(()=>hit(i,d),k*14))}
     px=x}
-  let t0=null,tap=0;
+  let t0=null;
   box.addEventListener("pointerdown",e=>{px=xpct(e);t0={x:e.clientX,y:e.clientY,t:performance.now(),moved:false};if(e.pointerType==="mouse"){const n=xs.findIndex(v=>Math.abs(v-px)<3);if(n>=0)hit(n,0)}});
   /* iPhone / in-app браузеры: горизонтальный свайп не должен уводить «назад» или закрывать сайт */
   box.addEventListener("touchstart",e=>{const t=e.touches[0];box._ts={x:t.clientX,y:t.clientY,h:null}},{passive:true});
   box.addEventListener("touchmove",e=>{const s=box._ts,t=e.touches[0];if(!s)return;if(s.h===null){const dx=Math.abs(t.clientX-s.x),dy=Math.abs(t.clientY-s.y);if(dx+dy>4)s.h=dx>=dy}if(s.h)e.preventDefault()},{passive:false});
-  /* тап по струнам = бой по всем струнам */
-  function tapStrum(){const d=(tap++%2)?-1:1;ended=true;const ord=d>0?[0,1,2,3,4,5]:[5,4,3,2,1,0];ord.forEach((i,k)=>setTimeout(()=>hit(i,d),k*16));setTimeout(()=>{ended=true},120)}
+  /* тап по струне = звучит именно эта струна */
+  function tapPluck(x){let n=-1,md=99;xs.forEach((v,k)=>{const d=Math.abs(v-x);if(d<md){md=d;n=k}});if(n>=0&&md<6)hit(n,0)}
   box.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.buttons)move(e)});
   box.addEventListener("pointerleave",()=>{px=null;ended=true});
-  box.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse"){if(t0&&Math.hypot(e.clientX-t0.x,e.clientY-t0.y)<10&&performance.now()-t0.t<450)tapStrum();px=null;ended=true}t0=null});
+  box.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse"){if(t0&&Math.hypot(e.clientX-t0.x,e.clientY-t0.y)<10&&performance.now()-t0.t<450)tapPluck(xpct(e));px=null;ended=true}t0=null});
   box.addEventListener("pointercancel",()=>px=null);
 })();
 
