@@ -359,6 +359,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 @media(max-width:560px){.vid{display:block}.vid .yt{width:100%}}
 .vid b{display:block;font-size:17px}.vid.on>div{margin-top:12px}
 @media(max-width:560px){.vid>div{margin-top:12px}}.vid span{display:block;color:rgba(255,255,255,.6);font-size:15px;margin-top:2px}
+.teacher .grid>*{min-width:0}.revs{margin-top:22px;min-width:0;max-width:100%}.revs .rgh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.revs .rgh h3{font-size:20px;color:#fff}.revs .ar{display:flex;gap:8px}.revs .ar button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:#111;color:#fff;font-size:22px;line-height:1;cursor:pointer}.revs .ar button:hover{background:#ff6a00;border-color:#ff6a00}.rtrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.rtrack::-webkit-scrollbar{display:none}.rtrack>.review,.rtrack>.vrev{flex:0 0 100%;scroll-snap-align:start;margin-bottom:0}.rtrack .review p{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}.rtrack .review.open p{display:block}.review .more{display:none;margin-top:6px;background:none;border:0;padding:0;color:#ffb000;font:600 14px/1.4 inherit;cursor:pointer}.review.long .more{display:inline-block}.review .m2,.review.open .m1{display:none}.review.open .m2{display:inline}.rdots{display:flex;justify-content:center;gap:6px;margin-top:12px}.rdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:.25s}.rdots i.on{background:#ffb000;width:18px;border-radius:4px}
 .review{position:relative;padding:18px 20px 16px;border-radius:20px 20px 20px 6px;background:#1c2733;border:1px solid rgba(255,255,255,.08);margin-bottom:14px}
 .review p{font-size:16px;line-height:1.5;color:#fff}
 .review .rm{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:rgba(255,255,255,.5)}
@@ -840,16 +841,9 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
           <div><b>Guitar part in a Fozil guruhi music video</b>
           <span>Sergey wrote the guitar part for the song “Qarg'alar”.</span></div>
         </div>
-        <div class="review">
-          <div class="st">★★★★★</div>
-          <p>“Thanks to Serge (my teacher) for this experience in my life. It was really exciting to perform on a live stage, so to speak, with 70 people around. I want to keep learning guitar with him 🎸” (translated from Russian)</p>
-          <div class="rm"><span>Student review · Telegram</span><a href="img/review-1.jpg" target="_blank" rel="noopener">screenshot ↗</a></div>
-        </div>
-        <div class="review">
-          <div class="st">★★★★★</div>
-          <p>“You are my first and best guitar teacher, and a friend too. &lt;…&gt; I wish you keep teaching students to play guitar. And I want us to keep learning together.” (translated from Russian)</p>
-          <div class="rm"><span>Student · birthday message</span><a href="img/review-2.jpg" target="_blank" rel="noopener">screenshot ↗</a></div>
-        </div>
+        <div class="revs">
+          <div class="rgh"><h3>Student reviews</h3><div class="ar"><button type="button" data-d="-1" aria-label="Back">‹</button><button type="button" data-d="1" aria-label="Next">›</button></div></div>
+          <div class="rtrack">
         <div class="vrev">
           <video src="../img/review-amir.mp4" poster="../img/review-amir.jpg" controls playsinline preload="none"></video>
           <div><div class="st">★★★★★</div><b>Video review: Amir</b><span>A student talks about his lessons with Sergey</span></div>
@@ -857,37 +851,60 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
         <div class="review">
           <div class="st">★★★★★</div>
           <p>«I want to say a huge thank you to Serge for his support all this time and for all the lessons: they’re not just good, they’re comfortable, with a great atmosphere and no feeling of being in a class. I felt like I was sitting with a friend, figuring things out and playing together. &lt;…&gt; Plus support at any moment, help tuning the guitar, changing strings and any guitar maintenance.»</p>
+          <button class="more" type="button"><span class="m1">Read more</span><span class="m2">Show less</span></button>
           <div class="rm"><span class="rwho"><img class="av" src="../img/av-amir.jpg" alt="Amir" width="28" height="28" loading="lazy">Amir · student</span><a href="img/review-3.jpg" target="_blank" rel="noopener">screenshot ↗</a></div>
         </div>
         <div class="review">
           <div class="st">★★★★★</div>
           <p>«&lt;…&gt; After the first lesson I was amazed how cosy and clear everything was and how well Sergey explained it all. I studied with him for about half a year &lt;…&gt; and he taught me to play the guitar really well. &lt;…&gt; Thank you for all those mini-concerts and house gigs: it was so cosy to play together in front of an audience. It will stay one of the warmest memories of my life ❤️»</p>
+          <button class="more" type="button"><span class="m1">Read more</span><span class="m2">Show less</span></button>
           <div class="rm"><span class="rwho"><img class="av" src="../img/av-artur.jpg" alt="Artur" width="28" height="28" loading="lazy">Artur · student</span><a href="img/review-4.jpg" target="_blank" rel="noopener">screenshot ↗</a></div>
         </div>
         <div class="review">
           <div class="st">★★★★★</div>
           <p>«I want to express huge gratitude to Sergey for helping me fall in love with the guitar and teaching me to play it. You won’t find a better teacher in Tashkent. &lt;…&gt; Thanks to Sergey’s experience the guitar has become more than just an instrument for me. I remember not being able to hold a simple chord at my first lesson, and now, thanks to Sergey, I play in a rock band.»</p>
+          <button class="more" type="button"><span class="m1">Read more</span><span class="m2">Show less</span></button>
           <div class="rm"><span class="rwho"><img class="av" src="../img/av-martin.jpg" alt="Martin" width="28" height="28" loading="lazy">Martin · student</span><a href="img/review-5.jpg" target="_blank" rel="noopener">screenshot ↗</a></div>
         </div>
         <div class="review">
           <div class="st">★★★★★</div>
+          <p>«My name is Azamat, I’m 74 now. I started lessons with Sergey when I turned 70: my doctors strongly recommended taking up a new skill. &lt;…&gt; I decided to fulfil a dream from my youth and take up music; I spent a long time choosing between the piano and the guitar, and chose the guitar. &lt;…&gt; Despite his young age, Sergey really values other people’s time and doesn’t waste it on idle chatter. In 4 months of lessons I learned about two dozen favourite songs from my era. &lt;…&gt; When I was young, this seemed out of reach! Seryoga, stay well! Peace to your home and success in your work!»</p>
+          <button class="more" type="button"><span class="m1">Read more</span><span class="m2">Show less</span></button>
+          <div class="rm"><span class="rwho">Azamat, 74 · student</span><a href="img/review-9.jpg" target="_blank" rel="noopener">screenshot ↗</a></div>
+        </div>
+        <div class="review">
+          <div class="st">★★★★★</div>
           <p>«My name is Vyacheslav, I’m 51. I went to my first lesson with Sergey feeling wary and nervous, but after just 10 minutes of talking I decided I wanted to study with this teacher. Sergey loves what he does. He explains and shows everything in detail and with patience. If you don’t understand something, he calmly, without irritation or reproach, explains it again and again until you fully get it. &lt;…&gt; I recommend this teacher to everyone, whatever their age.»</p>
+          <button class="more" type="button"><span class="m1">Read more</span><span class="m2">Show less</span></button>
           <div class="rm"><span class="rwho">Vyacheslav, 51 · student</span><a href="img/review-6.jpg" target="_blank" rel="noopener">screenshot ↗</a></div>
         </div>
         <div class="review">
           <div class="st">★★★★★</div>
           <p>«My name is Varya, I studied with Sergey for two years. &lt;…&gt; Before that I had never even held an instrument, and after just a few lessons I learned to play simple chords and some easy melodies. I believe a teacher should keep a student interested and motivate them to reach new heights, and Sergey does this brilliantly. He’s a great teacher who truly lives music, and I think he can find an approach to absolutely any student!»</p>
+          <button class="more" type="button"><span class="m1">Read more</span><span class="m2">Show less</span></button>
           <div class="rm"><span class="rwho">Varya · student</span><a href="img/review-7.jpg" target="_blank" rel="noopener">screenshot ↗</a></div>
         </div>
         <div class="review">
           <div class="st">★★★★★</div>
           <p>«I’m Diana, and I studied guitar for about 6–7 months. I can say with confidence that Sergey is the best teacher: thanks to him I not only learned to play the guitar but also developed my own musical taste! What I liked most was how he gently guides your hand into the right position, explains why it matters and helps you practise. Learning wasn’t easy, but thanks to Sergey it was really interesting 😃»</p>
+          <button class="more" type="button"><span class="m1">Read more</span><span class="m2">Show less</span></button>
           <div class="rm"><span class="rwho">Diana · student</span><a href="img/review-8.jpg" target="_blank" rel="noopener">screenshot ↗</a></div>
         </div>
         <div class="review">
           <div class="st">★★★★★</div>
-          <p>«My name is Azamat, I’m 74 now. I started lessons with Sergey when I turned 70: my doctors strongly recommended taking up a new skill. &lt;…&gt; I decided to fulfil a dream from my youth and take up music; I spent a long time choosing between the piano and the guitar, and chose the guitar. &lt;…&gt; Despite his young age, Sergey really values other people’s time and doesn’t waste it on idle chatter. In 4 months of lessons I learned about two dozen favourite songs from my era. &lt;…&gt; When I was young, this seemed out of reach! Seryoga, stay well! Peace to your home and success in your work!»</p>
-          <div class="rm"><span class="rwho">Azamat, 74 · student</span><a href="img/review-9.jpg" target="_blank" rel="noopener">screenshot ↗</a></div>
+          <p>“Thanks to Serge (my teacher) for this experience in my life. It was really exciting to perform on a live stage, so to speak, with 70 people around. I want to keep learning guitar with him 🎸” (translated from Russian)</p>
+          <button class="more" type="button"><span class="m1">Read more</span><span class="m2">Show less</span></button>
+          <div class="rm"><span>Student review · Telegram</span><a href="img/review-1.jpg" target="_blank" rel="noopener">screenshot ↗</a></div>
+        </div>
+        <div class="review">
+          <div class="st">★★★★★</div>
+          <p>“You are my first and best guitar teacher, and a friend too. &lt;…&gt; I wish you keep teaching students to play guitar. And I want us to keep learning together.” (translated from Russian)</p>
+          <button class="more" type="button"><span class="m1">Read more</span><span class="m2">Show less</span></button>
+          <div class="rm"><span>Student · birthday message</span><a href="img/review-2.jpg" target="_blank" rel="noopener">screenshot ↗</a></div>
+        </div>
+
+          </div>
+          <div class="rdots" aria-hidden="true"></div>
         </div>
         <div class="facts">
           <div class="fact"><span class="e">🧓</span><div><b>Guitar as rehabilitation</b><span>Experience teaching people over 70 recovering after surgery.</span></div></div>
@@ -1296,6 +1313,7 @@ function track(ev){try{window.gtag&&gtag("event",ev);window.ym&&window.YM_ID&&ym
 $$("[data-goal]").forEach(a=>a.addEventListener("click",()=>track(a.dataset.goal)));
 </script>
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".yt");if(!b||b.querySelector("iframe"))return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label");b.appendChild(f);b.parentNode.classList.add("on");});</script>
+<script>(function(){var r=document.querySelector(".revs");if(!r)return;var tr=r.querySelector(".rtrack"),ds=r.querySelector(".rdots"),cs=[].slice.call(tr.children);cs.forEach(function(c,i){var d=document.createElement("i");ds.appendChild(d);var p=c.querySelector("p");if(p&&p.scrollHeight>p.clientHeight+4)c.classList.add("long");var m=c.querySelector(".more");if(m)m.addEventListener("click",function(){c.classList.toggle("open")})});function cur(){var w=tr.clientWidth+14;return Math.round(tr.scrollLeft/w)}function upd(){var k=cur();[].forEach.call(ds.children,function(d,i){d.classList.toggle("on",i===k)})}tr.addEventListener("scroll",function(){clearTimeout(tr._t);tr._t=setTimeout(upd,60)},{passive:true});upd();[].forEach.call(ds.children,function(d,i){d.addEventListener("click",function(){tr.scrollTo({left:i*(tr.clientWidth+14),behavior:"smooth"})})});r.querySelectorAll(".ar button").forEach(function(b){b.addEventListener("click",function(){var k=cur()+(+b.dataset.d);k=(k+cs.length)%cs.length;tr.scrollTo({left:k*(tr.clientWidth+14),behavior:"smooth"})})});window.addEventListener("resize",function(){cs.forEach(function(c){var p=c.querySelector("p");if(p&&!c.classList.contains("open"))c.classList.toggle("long",p.scrollHeight>p.clientHeight+4)})})})();</script>
 <script>document.querySelectorAll(".gig .ar button").forEach(function(b){b.addEventListener("click",function(){var st=b.closest(".gh").nextElementSibling;st.scrollBy({left:+b.dataset.d*st.clientWidth*.8,behavior:"smooth"})})});</script>
 </body>
 </html>
