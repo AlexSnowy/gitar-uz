@@ -345,7 +345,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 .photo .cap b{font-size:18px;display:block}
 .stage{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
 .stage span{padding:8px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600}
-.facts{display:grid;gap:14px}
+.facts{display:grid;gap:14px}.lcol .facts{margin-top:18px}
 .proof{display:flex;gap:18px;align-items:center;padding:14px;border-radius:var(--r-sm);background:#fff;box-shadow:var(--shadow);margin-bottom:14px}
 .proof img{width:96px;height:118px;object-fit:cover;object-position:50% 20%;border-radius:14px;flex:0 0 96px}
 .proof b{display:block;font-size:17px}.proof span{display:block;color:var(--muted);font-size:15px;margin:2px 0 8px}.proof a{color:var(--acc);font-weight:600;font-size:14px}
@@ -822,12 +822,19 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
 <section class="teacher" id="teacher">
   <div class="wrap">
     <div class="grid">
+      <div class="lcol">
       <div class="photo rv">
         <img src="img/teacher.jpg" alt="Сергей Костюк — преподаватель гитары в Ташкенте" loading="lazy" style="position:relative;z-index:1">
         <div class="ph" aria-hidden="true">
           <svg viewBox="0 0 100 160" fill="none" stroke="#fff" stroke-width="3"><path d="M50 4v70"/><rect x="44" y="2" width="12" height="16" rx="3"/><path d="M50 70c-20 0-32 14-32 32 0 10 6 16 6 22 0 8-8 12-8 20 0 10 14 14 34 14s34-4 34-14c0-8-8-12-8-20 0-6 6-12 6-22 0-18-12-32-32-32z"/><circle cx="50" cy="104" r="10"/></svg>
         </div>
         <div class="cap"><b>Сергей Костюк</b>Преподаватель гитары · ученики от 12 лет</div>
+      </div>
+        <div class="facts rv">
+          <div class="fact"><span class="e">🧓</span><div><b>Гитара как реабилитация</b><span>Опыт занятий с людьми старше 70 лет после операций.</span></div></div>
+          <div class="fact"><span class="e">🧩</span><div><b>Особенные дети</b><span>Опыт работы с детьми с расстройством аутистического спектра.</span></div></div>
+          <div class="fact"><span class="e">🎤</span><div><b>Вокал — основа</b><span>Голос не ставим, но дадим основу или подкорректируем, если вы уже поёте.</span></div></div>
+        </div>
       </div>
       <div class="rv">
         <div class="eyebrow">Преподаватель — Сергей Костюк</div>
@@ -911,11 +918,6 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
 <!--/BLOG-->
           </div>
           <div class="rdots" aria-hidden="true"></div>
-        </div>
-        <div class="facts">
-          <div class="fact"><span class="e">🧓</span><div><b>Гитара как реабилитация</b><span>Опыт занятий с людьми старше 70 лет после операций.</span></div></div>
-          <div class="fact"><span class="e">🧩</span><div><b>Особенные дети</b><span>Опыт работы с детьми с расстройством аутистического спектра.</span></div></div>
-          <div class="fact"><span class="e">🎤</span><div><b>Вокал — основа</b><span>Голос не ставим, но дадим основу или подкорректируем, если вы уже поёте.</span></div></div>
         </div>
       </div>
     </div>
