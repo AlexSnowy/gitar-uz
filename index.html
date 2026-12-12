@@ -359,6 +359,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 @media(max-width:560px){.vid{display:block}.vid .yt{width:100%}}
 .vid b{display:block;font-size:17px}.vid.on>div{margin-top:12px}
 @media(max-width:560px){.vid>div{margin-top:12px}}.vid span{display:block;color:rgba(255,255,255,.6);font-size:15px;margin-top:2px}
+.teacher .grid>*{min-width:0}.revs{margin-top:22px;min-width:0;max-width:100%}.revs .rgh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.revs .rgh h3{font-size:20px;color:#fff}.revs .ar{display:flex;gap:8px}.revs .ar button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:#111;color:#fff;font-size:22px;line-height:1;cursor:pointer}.revs .ar button:hover{background:#ff6a00;border-color:#ff6a00}.rtrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.rtrack::-webkit-scrollbar{display:none}.rtrack>.review,.rtrack>.vrev{flex:0 0 100%;scroll-snap-align:start;margin-bottom:0}.rtrack .review p{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}.rtrack .review.open p{display:block}.review .more{display:none;margin-top:6px;background:none;border:0;padding:0;color:#ffb000;font:600 14px/1.4 inherit;cursor:pointer}.review.long .more{display:inline-block}.review .m2,.review.open .m1{display:none}.review.open .m2{display:inline}.rdots{display:flex;justify-content:center;gap:6px;margin-top:12px}.rdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:.25s}.rdots i.on{background:#ffb000;width:18px;border-radius:4px}
 .review{position:relative;padding:18px 20px 16px;border-radius:20px 20px 20px 6px;background:#1c2733;border:1px solid rgba(255,255,255,.08);margin-bottom:14px}
 .review p{font-size:16px;line-height:1.5;color:#fff}
 .review .rm{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:rgba(255,255,255,.5)}
@@ -840,16 +841,9 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
           <div><b>Гитарная партия в клипе Fozil guruhi</b>
           <span>Сергей написал гитарную партию к песне «Qarg'alar».</span></div>
         </div>
-        <div class="review">
-          <div class="st">★★★★★</div>
-          <p>«Спасибо Сержу (учителю) за такой опыт в моей жизни. Это было очень интересно — участвовать, так сказать, на живой сцене среди 70 человек вокруг. Хочу так же с ним продолжать учиться играть на гитаре 🎸»</p>
-          <div class="rm"><span>Отзыв ученика · Telegram</span><a href="img/review-1.jpg" target="_blank" rel="noopener">скриншот ↗</a></div>
-        </div>
-        <div class="review">
-          <div class="st">★★★★★</div>
-          <p>«Вы первый и самый лучший учитель по гитаре, а также друг. &lt;…&gt; Хочу, чтобы вы так же учили учениц и учеников играть на гитарах. И хочу, чтобы мы так же продолжали учиться.»</p>
-          <div class="rm"><span>Ученик · поздравление с днём рождения</span><a href="img/review-2.jpg" target="_blank" rel="noopener">скриншот ↗</a></div>
-        </div>
+        <div class="revs">
+          <div class="rgh"><h3>Отзывы учеников</h3><div class="ar"><button type="button" data-d="-1" aria-label="Назад">‹</button><button type="button" data-d="1" aria-label="Вперёд">›</button></div></div>
+          <div class="rtrack">
         <div class="vrev">
           <video src="img/review-amir.mp4" poster="img/review-amir.jpg" controls playsinline preload="none"></video>
           <div><div class="st">★★★★★</div><b>Видео-отзыв: Амир</b><span>Ученик рассказывает о занятиях с Сергеем</span></div>
@@ -857,44 +851,68 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
         <div class="review">
           <div class="st">★★★★★</div>
           <p>«Хочу сказать Сержу огромное спасибо за его поддержку всё это время и за все уроки, потому что они не просто хорошие, но ещё и комфортные, с хорошей атмосферой и без чувства, как будто я на уроке. Я чувствовал себя, будто сижу с другом и мы вместе что-то разбираем и играем. &lt;…&gt; Также поддержка в любой момент, помощь в настройке гитары, замена струн и в целом любое техобслуживание гитары.»</p>
+          <button class="more" type="button"><span class="m1">Читать полностью</span><span class="m2">Свернуть</span></button>
           <div class="rm"><span class="rwho"><img class="av" src="img/av-amir.jpg" alt="Амир" width="28" height="28" loading="lazy">Амир · ученик</span><a href="img/review-3.jpg" target="_blank" rel="noopener">скриншот ↗</a></div>
         </div>
         <div class="review">
           <div class="st">★★★★★</div>
           <p>«&lt;…&gt; После первого занятия я был шокирован, насколько всё было уютно и понятно и как грамотно всё говорил Сергей. Я с ним занимался около полугода &lt;…&gt; и он меня научил играть очень хорошо и круто на гитаре. &lt;…&gt; Спасибо за все эти мини-концерты, квартирники: было очень уютно вместе играть перед публикой. Для меня это останется одним из самых тёплых воспоминаний в моей жизни ❤️»</p>
+          <button class="more" type="button"><span class="m1">Читать полностью</span><span class="m2">Свернуть</span></button>
           <div class="rm"><span class="rwho"><img class="av" src="img/av-artur.jpg" alt="Артур" width="28" height="28" loading="lazy">Артур · ученик</span><a href="img/review-4.jpg" target="_blank" rel="noopener">скриншот ↗</a></div>
         </div>
         <div class="review">
           <div class="st">★★★★★</div>
           <p>«Хочу выразить огромную благодарность Сергею за то, что помог влюбиться в гитару и научил на ней играть. Лучше преподавателя в Ташкенте вы не найдёте. &lt;…&gt; Благодаря опыту Сергея гитара для меня стала чем-то большим, чем просто инструмент. Помню, как на первом занятии не мог зажать простой аккорд, а благодаря Сергею сейчас я играю в рок-группе.»</p>
+          <button class="more" type="button"><span class="m1">Читать полностью</span><span class="m2">Свернуть</span></button>
           <div class="rm"><span class="rwho"><img class="av" src="img/av-martin.jpg" alt="Мартин" width="28" height="28" loading="lazy">Мартин · ученик</span><a href="img/review-5.jpg" target="_blank" rel="noopener">скриншот ↗</a></div>
         </div>
         <div class="review">
           <div class="st">★★★★★</div>
+          <p>«Меня зовут Азамат, на данный момент мне 74 года. Я начал заниматься с Сергеем, когда мне исполнилось 70 лет: врачи настоятельно рекомендовали начать осваивать новый навык. &lt;…&gt; Задумал я воплотить юношескую мечту и заняться музыкой, долго выбирал между фортепиано и гитарой, выбрал гитару. &lt;…&gt; Несмотря на свой молодой возраст, Сергей очень ценит чужое время и не распыляется на пустую болтовню. За те 4 месяца обучения я смог выучить с два десятка любимых песен моего времени. &lt;…&gt; В молодости мне казалось это чем-то непостижимым! Серёга, будь здоров! Мира твоему дому и успехов в деле!»</p>
+          <button class="more" type="button"><span class="m1">Читать полностью</span><span class="m2">Свернуть</span></button>
+          <div class="rm"><span class="rwho">Азамат, 74 года · ученик</span><a href="img/review-9.jpg" target="_blank" rel="noopener">скриншот ↗</a></div>
+        </div>
+        <div class="review">
+          <div class="st">★★★★★</div>
           <p>«Меня зовут Вячеслав, 51 год. Первый раз идя на урок с Сергеем, я шёл с настороженностью и волнением, но, пообщавшись буквально 10 минут, сделал вывод, что хочу заниматься у этого педагога. Сергей — человек, который любит то, чем он занимается. Всё очень подробно и терпеливо объясняет и показывает. Если что-то не понимаешь, Сергей спокойно, без нервов и упрёков доносит информацию ещё и ещё раз до полного понимания. &lt;…&gt; Всем рекомендую этого педагога, независимо от возраста ученика.»</p>
+          <button class="more" type="button"><span class="m1">Читать полностью</span><span class="m2">Свернуть</span></button>
           <div class="rm"><span class="rwho">Вячеслав, 51 год · ученик</span><a href="img/review-6.jpg" target="_blank" rel="noopener">скриншот ↗</a></div>
         </div>
         <div class="review">
           <div class="st">★★★★★</div>
           <p>«Меня зовут Варя, обучалась с Сергеем два года. &lt;…&gt; До этого никаких других инструментов даже в руках не держала, а тут уже через несколько занятий научилась брать простые аккорды и играть какие-то незамысловатые мелодии. Я считаю, что преподаватель должен уметь поддерживать интерес ученика, мотивировать его достигать новых высот, и Сергей с этим отлично справляется. Он отличный учитель, который действительно живёт музыкой, и, я думаю, он способен найти подход абсолютно к любому ученику!»</p>
+          <button class="more" type="button"><span class="m1">Читать полностью</span><span class="m2">Свернуть</span></button>
           <div class="rm"><span class="rwho">Варя · ученица</span><a href="img/review-7.jpg" target="_blank" rel="noopener">скриншот ↗</a></div>
         </div>
         <div class="review">
           <div class="st">★★★★★</div>
           <p>«Я Диана, и я обучалась гитаре около 6–7 месяцев. С уверенностью могу сказать, что Сергей — самый лучший учитель, благодаря которому я не только получила навыки игры на гитаре, но и выработала свой собственный музыкальный вкус! В обучении мне особенно понравился тот факт, что преподаватель мягко направляет руку в правильную позицию, объясняет, зачем это надо, и помогает с практикой. Мне учиться было нелегко, но благодаря Сергею было очень интересно 😃»</p>
+          <button class="more" type="button"><span class="m1">Читать полностью</span><span class="m2">Свернуть</span></button>
           <div class="rm"><span class="rwho">Диана · ученица</span><a href="img/review-8.jpg" target="_blank" rel="noopener">скриншот ↗</a></div>
         </div>
         <div class="review">
           <div class="st">★★★★★</div>
-          <p>«Меня зовут Азамат, на данный момент мне 74 года. Я начал заниматься с Сергеем, когда мне исполнилось 70 лет: врачи настоятельно рекомендовали начать осваивать новый навык. &lt;…&gt; Задумал я воплотить юношескую мечту и заняться музыкой, долго выбирал между фортепиано и гитарой, выбрал гитару. &lt;…&gt; Несмотря на свой молодой возраст, Сергей очень ценит чужое время и не распыляется на пустую болтовню. За те 4 месяца обучения я смог выучить с два десятка любимых песен моего времени. &lt;…&gt; В молодости мне казалось это чем-то непостижимым! Серёга, будь здоров! Мира твоему дому и успехов в деле!»</p>
-          <div class="rm"><span class="rwho">Азамат, 74 года · ученик</span><a href="img/review-9.jpg" target="_blank" rel="noopener">скриншот ↗</a></div>
+          <p>«Спасибо Сержу (учителю) за такой опыт в моей жизни. Это было очень интересно — участвовать, так сказать, на живой сцене среди 70 человек вокруг. Хочу так же с ним продолжать учиться играть на гитаре 🎸»</p>
+          <button class="more" type="button"><span class="m1">Читать полностью</span><span class="m2">Свернуть</span></button>
+          <div class="rm"><span>Отзыв ученика · Telegram</span><a href="img/review-1.jpg" target="_blank" rel="noopener">скриншот ↗</a></div>
+        </div>
+        <div class="review">
+          <div class="st">★★★★★</div>
+          <p>«Вы первый и самый лучший учитель по гитаре, а также друг. &lt;…&gt; Хочу, чтобы вы так же учили учениц и учеников играть на гитарах. И хочу, чтобы мы так же продолжали учиться.»</p>
+          <button class="more" type="button"><span class="m1">Читать полностью</span><span class="m2">Свернуть</span></button>
+          <div class="rm"><span>Ученик · поздравление с днём рождения</span><a href="img/review-2.jpg" target="_blank" rel="noopener">скриншот ↗</a></div>
         </div>
 <!--BLOG-->        <div class="review">
           <div class="st">★★★★★</div>
           <p>«Когда мне исполнилось 14 лет, я загорелась идеей играть на электрогитаре. Поиски привели меня к учителю Сергею. &lt;…&gt; Благодаря гибкому графику и спокойной обстановке во время обучения весь процесс казался лёгким и понятным, а разборы любимых песен, индивидуальный подход и советы делали игру только лучше. &lt;…&gt; Колоссальный прогресс был виден уже на втором месяце обучения. Сам учитель показался мне ответственным, юмористичным и талантливым человеком. Я крайне рекомендую обучение именно у него.»</p>
+          <button class="more" type="button"><span class="m1">Читать полностью</span><span class="m2">Свернуть</span></button>
           <div class="rm"><span>Диана · ученица, электрогитара</span></div>
         </div>
-<!--/BLOG-->        <div class="facts">
+<!--/BLOG-->
+          </div>
+          <div class="rdots" aria-hidden="true"></div>
+        </div>
+        <div class="facts">
           <div class="fact"><span class="e">🧓</span><div><b>Гитара как реабилитация</b><span>Опыт занятий с людьми старше 70 лет после операций.</span></div></div>
           <div class="fact"><span class="e">🧩</span><div><b>Особенные дети</b><span>Опыт работы с детьми с расстройством аутистического спектра.</span></div></div>
           <div class="fact"><span class="e">🎤</span><div><b>Вокал — основа</b><span>Голос не ставим, но дадим основу или подкорректируем, если вы уже поёте.</span></div></div>
@@ -1310,6 +1328,7 @@ function track(ev){try{window.gtag&&gtag("event",ev);window.ym&&window.YM_ID&&ym
 $$("[data-goal]").forEach(a=>a.addEventListener("click",()=>track(a.dataset.goal)));
 </script>
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".yt");if(!b||b.querySelector("iframe"))return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label");b.appendChild(f);b.parentNode.classList.add("on");});</script>
+<script>(function(){var r=document.querySelector(".revs");if(!r)return;var tr=r.querySelector(".rtrack"),ds=r.querySelector(".rdots"),cs=[].slice.call(tr.children);cs.forEach(function(c,i){var d=document.createElement("i");ds.appendChild(d);var p=c.querySelector("p");if(p&&p.scrollHeight>p.clientHeight+4)c.classList.add("long");var m=c.querySelector(".more");if(m)m.addEventListener("click",function(){c.classList.toggle("open")})});function cur(){var w=tr.clientWidth+14;return Math.round(tr.scrollLeft/w)}function upd(){var k=cur();[].forEach.call(ds.children,function(d,i){d.classList.toggle("on",i===k)})}tr.addEventListener("scroll",function(){clearTimeout(tr._t);tr._t=setTimeout(upd,60)},{passive:true});upd();[].forEach.call(ds.children,function(d,i){d.addEventListener("click",function(){tr.scrollTo({left:i*(tr.clientWidth+14),behavior:"smooth"})})});r.querySelectorAll(".ar button").forEach(function(b){b.addEventListener("click",function(){var k=cur()+(+b.dataset.d);k=(k+cs.length)%cs.length;tr.scrollTo({left:k*(tr.clientWidth+14),behavior:"smooth"})})});window.addEventListener("resize",function(){cs.forEach(function(c){var p=c.querySelector("p");if(p&&!c.classList.contains("open"))c.classList.toggle("long",p.scrollHeight>p.clientHeight+4)})})})();</script>
 <script>document.querySelectorAll(".gig .ar button").forEach(function(b){b.addEventListener("click",function(){var st=b.closest(".gh").nextElementSibling;st.scrollBy({left:+b.dataset.d*st.clientWidth*.8,behavior:"smooth"})})});</script>
 </body>
 </html>
