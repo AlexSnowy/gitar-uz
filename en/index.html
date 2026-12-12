@@ -94,6 +94,7 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
+html,body{overscroll-behavior-x:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
@@ -147,7 +148,7 @@ section{padding:clamp(80px,11vw,140px) 0}
 .chip{font-size:14px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.8)}
 .chip b{color:#fff}
 /* hero strings */
-.strings{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;height:520px;border-radius:40px;background:linear-gradient(160deg,#1a0f07,#0b0705 60%);border:1px solid rgba(255,255,255,.08);overflow:hidden;box-shadow:inset 0 0 120px rgba(255,106,0,.12)}
+.strings{position:relative;touch-action:pan-y;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;height:520px;border-radius:40px;background:linear-gradient(160deg,#1a0f07,#0b0705 60%);border:1px solid rgba(255,255,255,.08);overflow:hidden;box-shadow:inset 0 0 120px rgba(255,106,0,.12)}
 .strings .hole{position:absolute;width:250px;height:250px;border-radius:50%;left:50%;top:46%;transform:translate(-50%,-50%);background:radial-gradient(circle,#000 58%,#2a170a 59%,#2a170a 63%,#000 64%,#000 66%,#3a210d 67%,#3a210d 69%,transparent 70%)}
 .strings .str{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(#fff9,#ffd9a0,#fff9);transition:filter .2s;pointer-events:none}
 .strings .str.wound{background:repeating-linear-gradient(#d9b98a 0 1px,#f6e2bd 1px 3px)}
@@ -518,7 +519,7 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
       <div class="beat" aria-hidden="true"><i></i>One swipe = one note of the tune</div>
       <div class="song" id="songCap">🎶 Recognise it? Pachelbel's Canon — the wedding tune</div>
       <div class="hand" aria-hidden="true">👆</div>
-      <div class="hint" id="strHint">Swipe your finger across the strings — play it yourself</div>
+      <div class="hint" id="strHint">Tap the strings or swipe across them — play it yourself</div>
     </div>
     </div>
   </div>
@@ -1142,10 +1143,16 @@ const fq=(s,f)=>OPEN[s]*Math.pow(2,f/12);
   function move(e){const x=xpct(e);if(px!==null&&x!==px){const a=Math.min(px,x),b=Math.max(px,x);
       const hits=xs.map((v,i)=>[v,i]).filter(([v])=>v>a&&v<=b);const d=x<px?-1:1;if(d<0)hits.reverse();hits.forEach(([,i],k)=>setTimeout(()=>hit(i,d),k*14))}
     px=x}
-  box.addEventListener("pointerdown",e=>{px=xpct(e);const n=xs.findIndex(v=>Math.abs(v-px)<3);if(n>=0)hit(n,0)});
+  let t0=null,tap=0;
+  box.addEventListener("pointerdown",e=>{px=xpct(e);t0={x:e.clientX,y:e.clientY,t:performance.now(),moved:false};if(e.pointerType==="mouse"){const n=xs.findIndex(v=>Math.abs(v-px)<3);if(n>=0)hit(n,0)}});
+  /* iPhone / in-app браузеры: горизонтальный свайп не должен уводить «назад» или закрывать сайт */
+  box.addEventListener("touchstart",e=>{const t=e.touches[0];box._ts={x:t.clientX,y:t.clientY,h:null}},{passive:true});
+  box.addEventListener("touchmove",e=>{const s=box._ts,t=e.touches[0];if(!s)return;if(s.h===null){const dx=Math.abs(t.clientX-s.x),dy=Math.abs(t.clientY-s.y);if(dx+dy>4)s.h=dx>=dy}if(s.h)e.preventDefault()},{passive:false});
+  /* тап по струнам = бой по всем струнам */
+  function tapStrum(){const d=(tap++%2)?-1:1;ended=true;const ord=d>0?[0,1,2,3,4,5]:[5,4,3,2,1,0];ord.forEach((i,k)=>setTimeout(()=>hit(i,d),k*16));setTimeout(()=>{ended=true},120)}
   box.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.buttons)move(e)});
   box.addEventListener("pointerleave",()=>{px=null;ended=true});
-  box.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse"){px=null;ended=true}});
+  box.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse"){if(t0&&Math.hypot(e.clientX-t0.x,e.clientY-t0.y)<10&&performance.now()-t0.t<450)tapStrum();px=null;ended=true}t0=null});
   box.addEventListener("pointercancel",()=>px=null);
 })();
 
