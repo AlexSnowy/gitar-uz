@@ -1172,6 +1172,10 @@ $$(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+"ms";io.observe(el)
 /* ====== AUDIO: Karplus–Strong guitar ====== */
 let AC=null;
 function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();}if(AC.state==="suspended")AC.resume();return AC}
+/* iPhone: звук разрешается только внутри касания — «будим» аудио при первом же касании, а не только при тапе мимо струн */
+try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+function unlockAudio(){try{const c=ac();if(c.state!=="running")c.resume();if(!unlockAudio.d){const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);unlockAudio.d=1}}catch(e){}}
+["touchstart","touchend","pointerdown","pointerup","click","keydown"].forEach(v=>document.addEventListener(v,unlockAudio,{capture:true,passive:true}));
 function pluck(freq,when=0,vol=.55){
   const ctx=ac(),sr=ctx.sampleRate,N=Math.max(2,Math.round(sr/freq)),len=Math.floor(sr*2.2);
   const buf=ctx.createBuffer(1,len,sr),d=buf.getChannelData(0),ring=new Float32Array(N);
