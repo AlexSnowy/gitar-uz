@@ -480,6 +480,13 @@ section:has(> .wrap > .who){background:radial-gradient(700px 420px at 88% 22%,rg
 #faq{background:radial-gradient(900px 520px at 50% 0,rgba(255,106,0,.14),transparent 62%),radial-gradient(700px 600px at 6% 55%,rgba(255,176,0,.2),transparent 62%),radial-gradient(640px 560px at 96% 72%,rgba(255,106,0,.12),transparent 62%),linear-gradient(#fbfbfd,#f6f0e6);}
 #faq-old{background:radial-gradient(900px 500px at 50% 0,rgba(255,106,0,.1),transparent 62%),radial-gradient(700px 500px at 0 100%,rgba(255,176,0,.12),transparent 62%),var(--bg)}
 footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),transparent 64%),#000}
+/* polish 15.12 */
+.of h3{line-height:1.22}
+.per{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}.per small{white-space:nowrap}
+.board .cell.open span:first-child{background:#2a1810;padding:1px 5px;border-radius:5px;line-height:1.2;z-index:3}
+footer div.seo{max-width:none}
+footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-width:none}
+@media(max-width:900px){.teacher .lcol{display:contents}.teacher .lcol>.photo{order:1}.teacher .grid>div:not(.lcol){order:2}.teacher .lcol>.facts{order:3;margin-top:0}}
 </style>
 </head>
 <body>
@@ -509,7 +516,7 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
       <h1>Ilk kuy —<br><span class="grad">birinchi darsdayoq.</span></h1>
       <p class="lead">Yakka tartibdagi darslar: butun bir soat faqat siz va ustozingiz. Xonada gitara bor, oʻzingizniki boʻlmasa, uyga bir oyga beramiz. Zerikarli gammalar oʻrniga sevimli qoʻshiqlaringizni oʻrganamiz.</p>
       <div class="hero-cta">
-        <a href="#signup" class="btn btn-acc" data-goal="hero_cta" data-plan="Sinov darsi">Sinov darsi — 200 000 soʻm</a>
+        <a href="#signup" class="btn btn-acc" data-goal="hero_cta" data-plan="Sinov darsi">Sinov darsi — 200 000 soʻm</a>
         <a href="#play" class="btn btn-ghost">Hoziroq chalib koʻrish ↓</a>
       </div>
       <div class="chips">
@@ -738,10 +745,10 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
     <div class="plans">
       <div class="plan rv">
         <h3>1 dars</h3>
-        <div class="per">400 000 <small>soʻm</small></div>
+        <div class="per">400 000 <small>soʻm</small></div>
         <div class="total">60 daqiqa uchun</div>
         <ul>
-          <li><b>Birinchi dars — sinov, 200 000 soʻm</b></li>
+          <li><b>Birinchi dars — sinov, 200 000 soʻm</b></li>
           <li>Kafolat: chala olmasangiz — dars bepul</li>
           <li>Gitara xonada — hech narsa kerak emas</li>
                     <li>Sinab koʻrish uchun mos</li>
@@ -751,15 +758,15 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
       <div class="plan hit rv">
         <span class="ribbon">XIT · −20%</span>
         <h3>10 dars</h3>
-        <div class="per">320 000 <small>soʻm / dars</small></div>
-        <div class="total">paket uchun 3 200 000 soʻm <span class="old">4 000 000</span></div>
-        <span class="save">800 000 soʻm tejaysiz</span>
+        <div class="per">320 000 <small>soʻm / dars</small></div>
+        <div class="total">paket uchun 3 200 000 soʻm <span class="old">4 000 000</span></div>
+        <span class="save">800 000 soʻm tejaysiz</span>
         <ul>
           <li><b>Uyga bir oyga bepul gitara</b></li>
           <li>Tasma, kapodastr, mediatorlar — bepul</li>
           <li>Poydevor + ilk qoʻshiqlaringiz</li>
           <li>Darslar orasida video orqali yordam</li>
-          <li>Boʻlib toʻlash: 2 × 1 600 000</li>
+          <li>Boʻlib toʻlash: 2 × 1 600 000</li>
         </ul>
         <a href="#signup" class="btn btn-acc" data-plan="10 dars">Paketni tanlash</a>
         <div class="dur" data-dur="10"></div>
@@ -767,15 +774,15 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
       <div class="plan rv">
         <span class="ribbon" style="background:#30d158;color:#00230b">MAKS. FOYDA · −33%</span>
         <h3>30 dars</h3>
-        <div class="per">266 700 <small>soʻm / dars</small></div>
-        <div class="total">paket uchun 8 000 000 soʻm <span class="old">12 000 000</span></div>
-        <span class="save">4 000 000 soʻm tejaysiz</span>
+        <div class="per">266 700 <small>soʻm / dars</small></div>
+        <div class="total">paket uchun 8 000 000 soʻm <span class="old">12 000 000</span></div>
+        <span class="save">4 000 000 soʻm tejaysiz</span>
         <ul>
           <li>10 darslik paketdagi hammasi</li>
           <li>Noldan oʻz qoʻshigʻingizgacha</li>
           <li>Ustoz bilan birga sahnada chiqish</li>
           <li>Gitara sotib olish va yozib olishda yordam</li>
-          <li>Boʻlib toʻlash: 3 × 2 666 700 yoki 2 × 4 000 000</li>
+          <li>Boʻlib toʻlash: 3 × 2 666 700 yoki 2 × 4 000 000</li>
         </ul>
         <a href="#signup" class="btn btn-light" data-plan="30 dars">Paketni tanlash</a>
         <div class="dur" data-dur="30"></div>
@@ -810,9 +817,9 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
         <h2>Oddiy buyum emas,<br>haqiqiy orzu sovgʻa qiling.</h2>
         <p class="lead">Gitara darslariga sertifikat — unutilmas sovgʻa. Chiroyli koʻrinishda rasmiylashtirib, Telegramga yuboramiz yoki chop etib beramiz.</p>
         <div class="gopts" id="gopts">
-          <button class="gopt" data-cert="Sertifikat: 1 dars"><span>1 dars<small>Sinab koʻrish va sevib qolish</small></span><span class="pr">400 000 soʻm</span></button>
-          <button class="gopt on" data-cert="Sertifikat: 10 dars"><span>10 dars<small>Uyga bir oyga gitara bilan birga</small></span><span class="pr">3 200 000 soʻm</span></button>
-          <button class="gopt" data-cert="Sertifikat: 30 dars"><span>30 dars<small>Noldan oʻz qoʻshigʻingizgacha</small></span><span class="pr">8 000 000 soʻm</span></button>
+          <button class="gopt" data-cert="Sertifikat: 1 dars"><span>1 dars<small>Sinab koʻrish va sevib qolish</small></span><span class="pr">400 000 soʻm</span></button>
+          <button class="gopt on" data-cert="Sertifikat: 10 dars"><span>10 dars<small>Uyga bir oyga gitara bilan birga</small></span><span class="pr">3 200 000 soʻm</span></button>
+          <button class="gopt" data-cert="Sertifikat: 30 dars"><span>30 dars<small>Noldan oʻz qoʻshigʻingizgacha</small></span><span class="pr">8 000 000 soʻm</span></button>
         </div>
         <a href="#signup" class="btn btn-acc" id="certBtn" data-plan="Sertifikat: 10 dars">Sertifikat buyurtma qilish</a>
       </div>
@@ -1030,7 +1037,7 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
         <div class="direct">
           <p>Yoki toʻgʻridan-toʻgʻri yozing:</p>
           <a href="https://t.me/Serj_Kos" target="_blank" rel="noopener" class="btn btn-ghost" style="height:48px">✈️ Telegram @Serj_Kos</a>
-          <a href="tel:+998946331458" class="btn btn-ghost" style="height:48px">📞 +998 94 633 14 58</a>
+          <a href="tel:+998946331458" class="btn btn-ghost" style="height:48px">📞 +998 94 633 14 58</a>
           <p class="addr">📍 Yunusobod, 14-mavze, 61-uy · moʻljal: 34-son madaniyat markazi, Xonsaroy, Sayram</p>
         </div>
       </div>
@@ -1100,8 +1107,8 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
       <details class="rv"><summary>Qachon biror narsa chalaman?</summary><p>Birinchi kuyni — birinchi darsdayoq. Oʻrtacha birinchi darsda oʻquvchilar 3 ta kuy va 1 ta romansni oʻrganishadi.</p></details>
       <details class="rv"><summary>Necha yoshdan oʻqish mumkin?</summary><p>12 yoshdan. Yuqori chegara yoʻq — oʻquvchilar orasida 70+ yoshdagilar ham bor.</p></details>
       <details class="rv"><summary>Men 45 / 60 / 70 yoshdaman — kech emasmi?</summary><p>Yoʻq. Sergey 12 yoshdan 70+ yoshgacha boʻlgan oʻquvchilar bilan ishlaydi va 70 yoshdan oshganlar bilan operatsiyadan keyin gitarani reabilitatsiya sifatida qoʻllash tajribasiga ega.</p></details>
-      <details class="rv"><summary>Agar menda chiqmasa-chi?</summary><p>Kafolat beramiz: birinchi darsda kuy chala olmasangiz, dars bepul boʻladi va pulni qaytaramiz. Sinov darsi narxi esa atigi 200 000 soʻm.</p></details>
-      <details class="rv"><summary>Paketni boʻlib toʻlasa boʻladimi?</summary><p>Ha, ortiqcha toʻlovsiz: 10 darslik paket — 2 × 1 600 000 soʻm, 30 darslik paket — 2 × 4 000 000 yoki 3 × 2 666 700 soʻm.</p></details>
+      <details class="rv"><summary>Agar menda chiqmasa-chi?</summary><p>Kafolat beramiz: birinchi darsda kuy chala olmasangiz, dars bepul boʻladi va pulni qaytaramiz. Sinov darsi narxi esa atigi 200 000 soʻm.</p></details>
+      <details class="rv"><summary>Paketni boʻlib toʻlasa boʻladimi?</summary><p>Ha, ortiqcha toʻlovsiz: 10 darslik paket — 2 × 1 600 000 soʻm, 30 darslik paket — 2 × 4 000 000 yoki 3 × 2 666 700 soʻm.</p></details>
       <details class="rv"><summary>Barmoqlarim ogʻriydimi?</summary><p>Dastlabki haftalarda biroz qiyinchilik boʻlishi mumkin — bu tabiiy hol va tez oʻtib ketadi. Xonadagi cholgʻular mukammal sozlangan: torlar past va hech narsa jiringlamaydi, shuning uchun «shkafdagi eski gitara»ga qaraganda chalish ancha oson.</p></details>
       <details class="rv"><summary>Darsni oʻtkazib yuborsam yoki biror narsani tushunmasam-chi?</summary><p>11:00 dan 21:00 gacha ustoz aloqada — keyingi darsni kutmasdan qoʻngʻiroq yoki video orqali tushuntiradi.</p></details>
       <details class="rv"><summary>Elektrogitarada oʻrgansa boʻladimi?</summary><p>Ha. Xonada 2 ta elektrogitara va katta kafe uchun moʻljallangan apparatura bor. Jihozlarni boshidan oxirigacha tanlashga yordam beramiz va sozlashni oʻz zimmamizga olamiz.</p></details>
@@ -1123,7 +1130,7 @@ footer{background:radial-gradient(900px 360px at 50% 0,rgba(255,106,0,.12),trans
       </div>
       <div>
         <h4>Aloqa</h4>
-        <p><a href="tel:+998946331458" id="fPhone">+998 94 633 14 58</a></p>
+        <p><a href="tel:+998946331458" id="fPhone">+998 94 633 14 58</a></p>
         <p><a href="https://t.me/Serj_Kos" id="fTg" target="_blank" rel="noopener">Telegram @Serj_Kos</a></p>
         <p><a href="https://instagram.com/gitara_serj" target="_blank" rel="noopener">Instagram @gitara_serj</a></p>
         <p><a href="mailto:gitaruz.studio@gmail.com">gitaruz.studio@gmail.com</a></p>
