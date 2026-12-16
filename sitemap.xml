@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gitar.uz/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
-  <url><loc>https://gitar.uz/uz/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://gitar.uz/en/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
-  <url><loc>https://gitar.uz/blog/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gitar.uz/</loc><lastmod>2026-12-17</lastmod><priority>1.0</priority></url>
+  <url><loc>https://gitar.uz/uz/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gitar.uz/en/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://gitar.uz/blog/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gitar.uz/blog/podarok-podrostku-na-novyy-god/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gitar.uz/blog/nachat-igrat-na-gitare-posle-30/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gitar.uz/blog/uroki-gitary-yunusabad/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://gitar.uz/blog/brendy-gitar-kakoy-vybrat/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://gitar.uz/blog/fender-protiv-gibson/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://gitar.uz/blog/ibanez-jackson-prs/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
@@ -18,4 +21,10 @@
   <url><loc>https://gitar.uz/blog/samouchitel-youtube-ili-prepodavatel/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://gitar.uz/blog/podarok-sertifikat-na-uroki-gitary/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://gitar.uz/blog/kak-ne-brosit-gitaru/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gitar.uz/uz/blog/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://gitar.uz/uz/blog/skolko-stoyat-uroki-gitary-v-tashkente/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://gitar.uz/uz/blog/s-kakogo-vozrasta-uchitsya-igrat-na-gitare/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://gitar.uz/uz/blog/kak-vybrat-pervuyu-gitaru/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://gitar.uz/uz/blog/skolko-vremeni-nuzhno-chtoby-nauchitsya-igrat-na-gitare/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://gitar.uz/uz/blog/podarok-sertifikat-na-uroki-gitary/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
 </urlset>
