@@ -866,6 +866,11 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
           <div><b>Guitar part in a Fozil guruhi music video</b>
           <span>Sergey wrote the guitar part for the song “Qarg'alar”.</span></div>
         </div>
+        <div class="vid">
+          <button class="yt" type="button" data-yt="02mplONcARQ" data-list="PLIx40Gr6MtBg" style="background-image:url(https://i.ytimg.com/vi/02mplONcARQ/hqdefault.jpg)" aria-label="Watch videos of students"></button>
+          <div><b>Videos with students</b>
+          <span>How students play after their lessons. 10 short videos in one playlist.</span></div>
+        </div>
         <div class="revs">
           <div class="rgh"><h3>Student reviews</h3><div class="ar"><button type="button" data-d="-1" aria-label="Back">‹</button><button type="button" data-d="1" aria-label="Next">›</button></div></div>
           <div class="rtrack">
@@ -1356,7 +1361,7 @@ form.addEventListener("submit",async e=>{e.preventDefault();
 function track(ev){try{window.gtag&&gtag("event",ev);window.ym&&window.YM_ID&&ym(window.YM_ID,"reachGoal",ev)}catch(_){}}
 $$("[data-goal]").forEach(a=>a.addEventListener("click",()=>track(a.dataset.goal)));
 </script>
-<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".yt");if(!b||b.querySelector("iframe"))return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label");b.appendChild(f);b.parentNode.classList.add("on");});</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".yt");if(!b||b.querySelector("iframe"))return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0"+(b.dataset.list?"&list="+b.dataset.list:"");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label");b.appendChild(f);b.parentNode.classList.add("on");});</script>
 <script>(function(){var r=document.querySelector(".revs");if(!r)return;var tr=r.querySelector(".rtrack"),ds=r.querySelector(".rdots"),cs=[].slice.call(tr.children);cs.forEach(function(c,i){var d=document.createElement("i");ds.appendChild(d);var p=c.querySelector("p");if(p&&p.scrollHeight>p.clientHeight+4)c.classList.add("long");var m=c.querySelector(".more");if(m)m.addEventListener("click",function(){c.classList.toggle("open")})});function cur(){var w=tr.clientWidth+14;return Math.round(tr.scrollLeft/w)}function upd(){var k=cur();[].forEach.call(ds.children,function(d,i){d.classList.toggle("on",i===k)})}tr.addEventListener("scroll",function(){clearTimeout(tr._t);tr._t=setTimeout(upd,60)},{passive:true});upd();[].forEach.call(ds.children,function(d,i){d.addEventListener("click",function(){tr.scrollTo({left:i*(tr.clientWidth+14),behavior:"smooth"})})});r.querySelectorAll(".ar button").forEach(function(b){b.addEventListener("click",function(){var k=cur()+(+b.dataset.d);k=(k+cs.length)%cs.length;tr.scrollTo({left:k*(tr.clientWidth+14),behavior:"smooth"})})});window.addEventListener("resize",function(){cs.forEach(function(c){var p=c.querySelector("p");if(p&&!c.classList.contains("open"))c.classList.toggle("long",p.scrollHeight>p.clientHeight+4)})})})();</script>
 <script>document.querySelectorAll(".gig .ar button").forEach(function(b){b.addEventListener("click",function(){var st=b.closest(".gh").nextElementSibling;st.scrollBy({left:+b.dataset.d*st.clientWidth*.8,behavior:"smooth"})})});</script>
 </body>
