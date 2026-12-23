@@ -283,7 +283,7 @@ const tgLink=c=>c.tg?"https://t.me/"+c.tg.replace(/^@/,""):(c.phone?"https://t.m
 let DB=null,LEADS=[],DEMO=false,view="today",selDay=today(),weekStart=monday(new Date()),clientFilter="active",clientQ="";
 function monday(d){const x=new Date(d);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);x.setHours(0,0,0,0);return x}
 const API="../api.php";
-const GAS_URL="https://script.google.com/macros/s/AKfycbxhVEJUINcXr6M3rVPDdVmJBQ0_jjOw45M9SLagyTTzQu9C8r7zqSmUE1SuZwE7U6J9/exec"; // адрес сервера (Google Apps Script). Пусто — используется api.php
+const GAS_URL="https://script.google.com/macros/s/AKfycbxhVEJUINcXr6M3rVPDdVmJBQ0_jjOw45M9SLagyTTzQu9C8r7zqSmUE1SuZwE7U6J9/exec"; // адрес сервера (Google Apps Script). Пусто - используется api.php
 const tok={get(){try{return localStorage.getItem("gcrm_t")||""}catch(_){return""}},set(v){try{v?localStorage.setItem("gcrm_t",v):localStorage.removeItem("gcrm_t")}catch(_){}}};
 async function api(action,body){
   if(DEMO)return demoApi(action,body);
@@ -301,7 +301,7 @@ async function api(action,body){
   let j;try{j=await r.json()}catch(_){throw new Error("noapi")}
   j.status=r.status;return j;
 }
-/* demo backend (только вне gitar.uz — для превью) */
+/* demo backend (только вне gitar.uz - для превью) */
 function demoLoad(){try{return JSON.parse(localStorage.getItem("gcrm_demo")||"null")}catch(_){return null}}
 function demoSave(d){try{localStorage.setItem("gcrm_demo",JSON.stringify(d))}catch(_){}}
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
@@ -321,8 +321,8 @@ function defaultSettings(){return{price:400000,eveningMultiplier:1.5,packages:[{
 function seed(){
   const t=new Date(),d=n=>ymd(addDays(t,n));
   const c=[
-    {id:"c1",name:"Азиз Каримов",phone:"+998901112233",tg:"aziz_k",age:16,level:"С нуля",goal:"Рок / метал на электрогитаре",songs:[{t:"Кино — Группа крови",done:true},{t:"Nirvana — Smells Like Teen Spirit",done:false}],notes:"Любит громко 🙂",status:"active",hasGuitar:false,rental:{guitar:"Электрогитара 2",from:d(-20),to:d(10),returned:false},createdAt:d(-30)},
-    {id:"c2",name:"Мария Ли",phone:"+998935554433",tg:"",age:34,level:"Знает пару аккордов",goal:"Песни у костра",songs:[{t:"Сплин — Выхода нет",done:false}],notes:"",status:"active",hasGuitar:true,rental:null,createdAt:d(-14)},
+    {id:"c1",name:"Азиз Каримов",phone:"+998901112233",tg:"aziz_k",age:16,level:"С нуля",goal:"Рок / метал на электрогитаре",songs:[{t:"Кино - Группа крови",done:true},{t:"Nirvana - Smells Like Teen Spirit",done:false}],notes:"Любит громко 🙂",status:"active",hasGuitar:false,rental:{guitar:"Электрогитара 2",from:d(-20),to:d(10),returned:false},createdAt:d(-30)},
+    {id:"c2",name:"Мария Ли",phone:"+998935554433",tg:"",age:34,level:"Знает пару аккордов",goal:"Песни у костра",songs:[{t:"Сплин - Выхода нет",done:false}],notes:"",status:"active",hasGuitar:true,rental:null,createdAt:d(-14)},
     {id:"c3",name:"Владимир Петрович",phone:"+998977778899",tg:"",age:71,level:"С нуля",goal:"Романсы",songs:[{t:"Романс «Гори, гори, моя звезда»",done:false}],notes:"Реабилитация после операции, мягкий темп",status:"active",hasGuitar:true,rental:null,createdAt:d(-7)}];
   const L=[],P=[];
   P.push({id:"p1",clientId:"c1",date:d(-30),hours:10,amount:3200000,note:"Пакет 10"});
@@ -348,10 +348,10 @@ async function flush(){
   saving=true;dirty=false;
   try{const j=await api("save",{db:DB});
     if(j.ok){DB.version=j.version;setSync("","Сохранено")}
-    else if(j.status===409){DB=j.db;toast("Данные обновились на другом устройстве — загружена свежая версия");render();setSync("","Синхронизировано")}
+    else if(j.status===409){DB=j.db;toast("Данные обновились на другом устройстве - загружена свежая версия");render();setSync("","Синхронизировано")}
     else if(j.status===401){location.reload()}
     else setSync("err","Ошибка сохранения")}
-  catch(e){setSync("err","Нет связи — повторим");dirty=true;setTimeout(flush,4000)}
+  catch(e){setSync("err","Нет связи - повторим");dirty=true;setTimeout(flush,4000)}
   saving=false;
 }
 addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
@@ -384,7 +384,7 @@ function monthStats(off=0){const d=new Date();d.setMonth(d.getMonth()+off);const
 function remind(l){const c=client(l.clientId);if(!c)return;
   const txt=S().reminder.replace("{имя}",c.name.split(" ")[0]).replace("{когда}",rel(l.date)).replace("{время}",l.time);
   navigator.clipboard?.writeText(txt).catch(()=>{});
-  if(c.tg){window.open("https://t.me/"+c.tg.replace(/^@/,""),"_blank");toast("Текст напоминания скопирован — вставьте в чат")}
+  if(c.tg){window.open("https://t.me/"+c.tg.replace(/^@/,""),"_blank");toast("Текст напоминания скопирован - вставьте в чат")}
   else if(c.phone){location.href="sms:"+c.phone+"?&body="+encodeURIComponent(txt)}}
 
 /* ================= navigation ================= */
@@ -421,7 +421,7 @@ function vToday(){
   let h=topBar("Сегодня",`<a class="ibtn" href="help.html" style="text-decoration:none" title="Инструкция">?</a><button class="ibtn acc desk" data-new-lesson>＋ Записать</button>`);
   h=h.replace('<h1 class="big">Сегодня</h1>',`<h1 class="big">Сегодня</h1><div class="sub">${DNF[d.getDay()]}, ${d.getDate()} ${MN[d.getMonth()]} · ${tl.length?tl.length+" "+plural(tl.length,"занятие","занятия","занятий"):"занятий нет"}</div>`);
   if(next){const c=client(next.clientId);h+=`<div class="hero-next tap" data-lesson="${next.id}"><div><div class="k">Следующее занятие</div><div class="v">${esc(c?.name)}</div><div class="k">${TYPE[next.type]}</div></div><div class="when">${next.time}<small>${rel(next.date)}</small></div></div>`}
-  // 1. мои занятия сегодня — главное
+  // 1. мои занятия сегодня - главное
   h+=`<div class="sec">Мои занятия сегодня<button data-new-lesson>＋ Записать</button></div><div class="list">${tl.length?tl.map(l=>lessonRow(l,{mark:isPast(l)})).join(""):`<div class="empty">Свободный день 🎸</div>`}</div>`;
   // 2. задачи, только если есть
   if(nm.length)h+=`<div class="sec">Отметьте прошедшие · ${nm.length}</div><div class="list">${nm.map(l=>lessonRow(l,{date:true,mark:true})).join("")}</div>`;
@@ -429,11 +429,11 @@ function vToday(){
   // 3. неделя вперёд по дням
   let wk="";for(let i=1;i<=7;i++){const ds=ymd(addDays(d,i));const ls=DB.lessons.filter(l=>l.date===ds&&l.status==="planned").sort(byDT);
     if(ls.length)wk+=`<div class="sec">${rel(ds)} · ${ls.length}</div><div class="list">${ls.map(l=>lessonRow(l)).join("")}</div>`}
-  h+=wk?`<h2 style="font-size:22px;font-weight:700;letter-spacing:-.02em;margin:28px 0 -6px">Мои занятия на неделю</h2>`+wk:`<div class="sec">Неделя вперёд</div><div class="list"><div class="empty">На неделю занятий пока нет — запишите учеников через «＋»</div></div>`;
+  h+=wk?`<h2 style="font-size:22px;font-weight:700;letter-spacing:-.02em;margin:28px 0 -6px">Мои занятия на неделю</h2>`+wk:`<div class="sec">Неделя вперёд</div><div class="list"><div class="empty">На неделю занятий пока нет - запишите учеников через «＋»</div></div>`;
   // 4. напоминания по ученикам
-  if(low.length)h+=`<div class="sec">Заканчивается пакет</div><div class="list">${low.map(({c,b})=>`<button class="row ind" data-client="${c.id}"><div class="av" style="background:${color(c.id)}">${initials(c.name)}</div><div class="main"><div class="ti">${esc(c.name)}</div><div class="st">Осталось ${hrs(b.left)} — предложите продление</div></div><span class="pill ${b.left<=0?"r":"y"}">${b.left} ч</span></button>`).join("")}</div>`;
+  if(low.length)h+=`<div class="sec">Заканчивается пакет</div><div class="list">${low.map(({c,b})=>`<button class="row ind" data-client="${c.id}"><div class="av" style="background:${color(c.id)}">${initials(c.name)}</div><div class="main"><div class="ti">${esc(c.name)}</div><div class="st">Осталось ${hrs(b.left)} - предложите продление</div></div><span class="pill ${b.left<=0?"r":"y"}">${b.left} ч</span></button>`).join("")}</div>`;
   if(due.length)h+=`<div class="sec">Возврат гитары</div><div class="list">${due.map(c=>`<button class="row ind" data-client="${c.id}"><div class="av" style="background:${color(c.id)}">🎸</div><div class="main"><div class="ti">${esc(c.name)}</div><div class="st">${esc(c.rental.guitar)} · до ${fdate(c.rental.to)}</div></div><span class="pill ${c.rental.to<today()?"r":"y"}">${c.rental.to<today()?"просрочено":"скоро"}</span></button>`).join("")}</div>`;
-  // 5. цифры — внизу
+  // 5. цифры - внизу
   h+=`<div class="sec">Месяц</div><div class="tiles"><div class="tile"><div class="k">Проведено</div><div class="v">${ms.done}</div></div>
     <div class="tile"><div class="k">Запланировано</div><div class="v">${ms.planned}</div></div>
     <div class="tile"><div class="k">Оплаты</div><div class="v">${moneyK(ms.pay)}</div></div>
@@ -444,7 +444,7 @@ function vToday(){
 function vSchedule(){
   const s=S(),days=[...Array(7)].map((_,i)=>ymd(addDays(weekStart,i)));
   const we=addDays(weekStart,6);
-  const rng=`${weekStart.getDate()} ${MNS[weekStart.getMonth()]} — ${we.getDate()} ${MNS[we.getMonth()]}`;
+  const rng=`${weekStart.getDate()} ${MNS[weekStart.getMonth()]} - ${we.getDate()} ${MNS[we.getMonth()]}`;
   let h=topBar("Расписание",`<button class="ibtn" data-today>Сегодня</button><button class="ibtn acc" data-new-lesson>＋</button>`);
   h+=`<div class="wk"><button class="ibtn" data-wk="-1">‹</button><div class="rng">${rng}</div><button class="ibtn" data-wk="1">›</button></div>`;
   // mobile: day strip + agenda
@@ -458,7 +458,7 @@ function vSchedule(){
     ${times.map(t=>`<div class="tm">${t}</div>`+days.map(d=>{const l=DB.lessons.find(x=>x.date===d&&x.time===t&&x.status!=="cancel");const past=(d+t)<(today()+nowHM());
       if(l){const c=client(l.clientId);return`<div class="slot" data-lesson="${l.id}"><div class="ev ${l.status} ${l.type!=="studio"?"visit":""}"><b>${esc(c?.name||"?")}</b>${TYPE[l.type]}</div></div>`}
       return`<div class="slot ${past?"past":""}" data-book="${d}|${t}"></div>`}).join("")).join("")}</div>
-    <p class="note">Пунктир — выезд. Нажмите на пустую ячейку, чтобы записать ученика.</p>`;
+    <p class="note">Пунктир - выезд. Нажмите на пустую ячейку, чтобы записать ученика.</p>`;
   return h;
 }
 function agenda(d){const s=S();const ls=DB.lessons.filter(l=>l.date===d&&l.status!=="cancel");
@@ -489,7 +489,7 @@ function vLeads(){
   h+=`<div class="sub">Приходят с сайта gitar.uz автоматически</div>`;
   const any=LEADS.length;
   groups.forEach(([k,t])=>{const ls=LEADS.filter(l=>(l.status||"new")===k).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));if(ls.length)h+=`<div class="sec">${t} · ${ls.length}</div><div class="list">${ls.map(leadRow).join("")}</div>`});
-  if(!any)h+=`<div class="list"><div class="empty">Пока нет заявок. Как только кто-то запишется на сайте — он появится здесь.</div></div>`;
+  if(!any)h+=`<div class="list"><div class="empty">Пока нет заявок. Как только кто-то запишется на сайте - он появится здесь.</div></div>`;
   return h;
 }
 
@@ -502,7 +502,7 @@ function vMore(){
     <div class="tile"><div class="k">Оплаты в этом месяце</div><div class="v">${money(m0.pay)}</div><div class="k" style="margin-top:4px">прошлый: ${money(m1.pay)}</div></div>
     <div class="tile"><div class="k">Уроки в этом месяце</div><div class="v">${m0.done} <small>проведено</small></div><div class="k" style="margin-top:4px">ещё запланировано: ${m0.planned}</div></div></div>`;
   if(debt.length)h+=`<div class="sec">Долги (часы без оплаты)</div><div class="list">${debt.map(({c,b})=>`<button class="row" data-client="${c.id}"><div class="main"><div class="ti">${esc(c.name)}</div></div><span class="pill r">${-b.left} ч · ${money(-b.left*s.price)}</span></button>`).join("")}</div>`;
-  h+=`<div class="sec">Последние оплаты</div><div class="list">${DB.payments.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).map(p=>`<button class="row" data-client="${p.clientId}"><div class="main"><div class="ti">${esc(client(p.clientId)?.name||"—")}</div><div class="st">${fdate(p.date)} · ${hrs(p.hours)}${p.note?" · "+esc(p.note):""}</div></div><span class="rt">${money(p.amount)}</span></button>`).join("")||`<div class="empty">Пока нет</div>`}</div>`;
+  h+=`<div class="sec">Последние оплаты</div><div class="list">${DB.payments.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).map(p=>`<button class="row" data-client="${p.clientId}"><div class="main"><div class="ti">${esc(client(p.clientId)?.name||"-")}</div><div class="st">${fdate(p.date)} · ${hrs(p.hours)}${p.note?" · "+esc(p.note):""}</div></div><span class="rt">${money(p.amount)}</span></button>`).join("")||`<div class="empty">Пока нет</div>`}</div>`;
   h+=`<div class="sec">Помощь</div><div class="list"><a class="row" href="help.html" style="text-decoration:none;color:inherit"><div class="main"><div class="ti">📖 Инструкция по CRM</div><div class="st">Пошагово, с анимацией</div></div><span class="chev">›</span></a></div>
     <div class="sec">Настройки</div><div class="list">
     <button class="row" data-settings><div class="main"><div class="ti">Цены, пакеты, слоты, гитары</div><div class="st">${money(s.price)} / час · вечер ×${s.eveningMultiplier}</div></div><span class="chev">›</span></button>
@@ -544,11 +544,11 @@ function bookSheet(pre={}){
       <div class="chips">${free}</div>
       <div class="f"><label>Своё время</label><input type="time" id="bt" value="${st.time}"></div></div>
     ${st.time?`<p class="note">${TYPE[type]} · ${money(priceFor(type))}${type==="evening"?" (×"+s.eveningMultiplier+")":""}</p>`:""}
-    ${conf?`<div class="warn">⚠️ В ${st.time} уже занято — ${esc(client(conf.clientId)?.name)}</div>`:""}
+    ${conf?`<div class="warn">⚠️ В ${st.time} уже занято - ${esc(client(conf.clientId)?.name)}</div>`:""}
     <div class="sec">Повтор</div><div class="list"><div class="f tap" data-rep><label>Каждую неделю</label><span class="sw ${st.repeat?"on":""}"></span></div>
     ${st.repeat?`<div class="chips wd">${[1,2,3,4,5,6,0].map(d=>`<button class="${st.days.includes(d)?"on":""}" data-wd="${d}">${DN[d]}</button>`).join("")}</div>
       <div class="f"><label>Сколько занятий создать</label><input type="number" id="bw" min="1" max="60" value="${st.weeks}"></div>`:""}</div>
-    ${st.repeat?`<p class="note">≈ ${Math.ceil(st.weeks/st.days.length)} ${plural(Math.ceil(st.weeks/st.days.length),"неделя","недели","недель")} по ${[...st.days].sort((x,y)=>((x+6)%7)-((y+6)%7)).map(d=>DN[d]).join(", ")}${st.time?" в "+st.time:""}. Оплата не обязательна заранее: можно записать и при нуле на балансе, а оплату внести после урока (по факту явки).${c&&bal.free>0?` На балансе ${bal.free} свободных ч — <a href="#" data-fit style="color:var(--acc)">поставить ровно ${bal.free}</a>.`:""}</p>`:""}
+    ${st.repeat?`<p class="note">≈ ${Math.ceil(st.weeks/st.days.length)} ${plural(Math.ceil(st.weeks/st.days.length),"неделя","недели","недель")} по ${[...st.days].sort((x,y)=>((x+6)%7)-((y+6)%7)).map(d=>DN[d]).join(", ")}${st.time?" в "+st.time:""}. Оплата не обязательна заранее: можно записать и при нуле на балансе, а оплату внести после урока (по факту явки).${c&&bal.free>0?` На балансе ${bal.free} свободных ч - <a href="#" data-fit style="color:var(--acc)">поставить ровно ${bal.free}</a>.`:""}</p>`:""}
     <div class="bk-bar"><button class="bk-go" data-ok2>${st.repeat?`Записать ${st.weeks} ${plural(st.weeks,"занятие","занятия","занятий")}`:"Записать"}</button></div>`;
     const okb=sh.querySelector("[data-ok]");okb.disabled=!(st.time&&(st.clientId||st.newName.trim().length>1));const ok2=sh.querySelector("[data-ok2]");if(ok2)ok2.disabled=okb.disabled;
     bind(sh);
@@ -612,11 +612,11 @@ function clientSheet(id){const c=client(id);if(!c)return;
     <button data-new-lesson-for="${id}"><span class="e">🗓</span>Записать</button>
     <button data-pay="${id}"><span class="e">💳</span>Оплата</button></div>
   <div class="bal"><div class="tile"><div class="k">Осталось</div><div class="v" style="color:${b.left<=0?"var(--red)":b.left<=2?"#d4a000":"var(--green)"}">${b.left}</div></div><div class="tile"><div class="k">Пройдено</div><div class="v">${b.used}</div></div><div class="tile"><div class="k">В плане</div><div class="v">${b.planned}</div></div></div>
-  ${b.paid?`<div class="bar"><i style="width:${pct}%"></i></div><p class="note" style="padding-left:2px">Использовано ${b.used} из ${b.paid} оплаченных часов${b.free<0?` · <b style="color:var(--red)">запланировано больше, чем оплачено на ${-b.free} ч</b>`:""}</p>`:`<p class="note">Нет оплат — нажмите «Оплата», чтобы добавить пакет.</p>`}
-  <div class="sec">Контакты</div><div class="list"><div class="row"><div class="main"><div class="st">Телефон</div><div class="ti">${esc(phoneFmt(c.phone))||"—"}</div></div></div>${c.tg?`<div class="row"><div class="main"><div class="st">Telegram</div><div class="ti">@${esc(c.tg.replace(/^@/,""))}</div></div></div>`:""}</div>
+  ${b.paid?`<div class="bar"><i style="width:${pct}%"></i></div><p class="note" style="padding-left:2px">Использовано ${b.used} из ${b.paid} оплаченных часов${b.free<0?` · <b style="color:var(--red)">запланировано больше, чем оплачено на ${-b.free} ч</b>`:""}</p>`:`<p class="note">Нет оплат - нажмите «Оплата», чтобы добавить пакет.</p>`}
+  <div class="sec">Контакты</div><div class="list"><div class="row"><div class="main"><div class="st">Телефон</div><div class="ti">${esc(phoneFmt(c.phone))||"-"}</div></div></div>${c.tg?`<div class="row"><div class="main"><div class="st">Telegram</div><div class="ti">@${esc(c.tg.replace(/^@/,""))}</div></div></div>`:""}</div>
   <div class="sec">Гитара</div><div class="list">${c.rental&&!c.rental.returned?`<div class="row"><div class="main"><div class="ti">🎸 ${esc(c.rental.guitar)}</div><div class="st">с ${fdate(c.rental.from)} до ${fdate(c.rental.to)}</div></div><button class="ibtn" data-return="${id}">Вернул</button></div>`
     :`<div class="row"><div class="main"><div class="ti">${c.hasGuitar?"Своя гитара":"Без своей гитары"}</div></div><button class="ibtn" data-rent="${id}">Выдать на месяц</button></div>`}</div>
-  <div class="sec">Песни ученика<button data-add-song="${id}">Добавить</button></div><div class="list">${(c.songs||[]).map((s,i)=>`<div class="row song tap ${s.done?"done":""}" data-song="${id}|${i}"><span class="chk ${s.done?"on":""}">${s.done?"✓":""}</span><div class="main"><div class="ti">${esc(s.t)}</div></div><button class="rt" data-del-song="${id}|${i}">✕</button></div>`).join("")||`<div class="empty">Список песен — маршрут обучения от простой к сложной</div>`}</div>
+  <div class="sec">Песни ученика<button data-add-song="${id}">Добавить</button></div><div class="list">${(c.songs||[]).map((s,i)=>`<div class="row song tap ${s.done?"done":""}" data-song="${id}|${i}"><span class="chk ${s.done?"on":""}">${s.done?"✓":""}</span><div class="main"><div class="ti">${esc(s.t)}</div></div><button class="rt" data-del-song="${id}|${i}">✕</button></div>`).join("")||`<div class="empty">Список песен - маршрут обучения от простой к сложной</div>`}</div>
   <div class="sec">Ближайшие<button data-series="${id}">Постоянное расписание</button></div><div class="list">${up.map(l=>lessonRow(l,{date:true})).join("")||`<div class="empty">Нет записей</div>`}</div>
   ${past.length?`<div class="sec">История</div><div class="list">${past.slice(0,15).map(l=>lessonRow(l,{date:true})).join("")}</div>`:""}
   <div class="sec">Оплаты</div><div class="list">${pays.map(p=>`<div class="row"><div class="main"><div class="ti">${hrs(p.hours)} · ${money(p.amount)}</div><div class="st">${fdate(p.date)}${p.note?" · "+esc(p.note):""}</div></div><button class="rt" data-del-pay="${p.id}">✕</button></div>`).join("")||`<div class="empty">Нет оплат</div>`}</div>
@@ -695,7 +695,7 @@ function settingsSheet(){const s=S();
   <div class="sec">Сайт</div><div class="list"><div class="f"><label>Свободных мест</label><input type="number" id="ssp" min="0" value="${s.spots}"></div>
   <div class="f"><label>На месяц</label><select id="ssm"><option value="">авто</option>${["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"].map((m,i)=>`<option value="${i}" ${s.spotsMonth===i?"selected":""}>${m}</option>`).join("")}</select></div>
   <div class="f"><label>Пробный урок</label><input type="number" id="stp" value="${s.trialPrice}"></div></div>
-  <p class="note">«🔥 Осталось N мест» на сайте берётся отсюда. 0 — плашка скрывается.</p>
+  <p class="note">«🔥 Осталось N мест» на сайте берётся отсюда. 0 - плашка скрывается.</p>
   <div class="sec">Пакеты (часы:сумма, через запятую)</div><div class="list"><div class="f"><input id="spk" style="text-align:left" value="${s.packages.map(p=>p.hours+":"+p.amount).join(", ")}"></div></div>
   <div class="sec">Слоты расписания</div><div class="list"><div class="f"><input id="ssl" style="text-align:left" value="${s.slots.join(", ")}"></div></div>
   <div class="sec">Гитары для выдачи</div><div class="list"><div class="f"><input id="sg" style="text-align:left" value="${esc(s.guitars.join(", "))}"></div></div>
@@ -720,7 +720,7 @@ document.addEventListener("click",e=>{
   if(el=g("[data-remind]")){e.stopPropagation();remind(DB.lessons.find(x=>x.id===el.dataset.remind));return}
   if(el=g("[data-del-song]")){e.stopPropagation();const [id,i]=el.dataset.delSong.split("|");client(id).songs.splice(+i,1);commit();clientSheet(id);return}
   if(el=g("[data-song]")){const [id,i]=el.dataset.song.split("|");const s=client(id).songs[+i];s.done=!s.done;commit();clientSheet(id);return}
-  if(el=g("[data-add-song]")){const id=el.dataset.addSong;const v=prompt("Название песни (исполнитель — песня)");if(v&&v.trim()){client(id).songs.push({t:v.trim(),done:false});commit();clientSheet(id)}return}
+  if(el=g("[data-add-song]")){const id=el.dataset.addSong;const v=prompt("Название песни (исполнитель - песня)");if(v&&v.trim()){client(id).songs.push({t:v.trim(),done:false});commit();clientSheet(id)}return}
   if(el=g("[data-lesson]")){lessonSheet(el.dataset.lesson);return}
   if(el=g("[data-client]")){clientSheet(el.dataset.client);return}
   if(el=g("[data-lead]")){leadSheet(el.dataset.lead);return}
