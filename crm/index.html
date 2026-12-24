@@ -502,6 +502,15 @@ function vMore(){
     <div class="tile"><div class="k">Оплаты в этом месяце</div><div class="v">${money(m0.pay)}</div><div class="k" style="margin-top:4px">прошлый: ${money(m1.pay)}</div></div>
     <div class="tile"><div class="k">Уроки в этом месяце</div><div class="v">${m0.done} <small>проведено</small></div><div class="k" style="margin-top:4px">ещё запланировано: ${m0.planned}</div></div></div>`;
   if(debt.length)h+=`<div class="sec">Долги (часы без оплаты)</div><div class="list">${debt.map(({c,b})=>`<button class="row" data-client="${c.id}"><div class="main"><div class="ti">${esc(c.name)}</div></div><span class="pill r">${-b.left} ч · ${money(-b.left*s.price)}</span></button>`).join("")}</div>`;
+  const totals=new Map();
+  for(const pay of DB.payments){
+    const channel=client(pay.clientId)?.source||"Не указан";
+    if(!totals.has(channel))totals.set(channel,{amount:0,clients:new Set()});
+    const entry=totals.get(channel);
+    entry.amount+=Number(pay.amount)||0;
+    if(Number(pay.amount)>0)entry.clients.add(pay.clientId);
+  }
+  if(totals.size) h+=`<div class="sec">Оплаты по источникам за всё время</div><div class="list">${[...totals].sort((a,b)=>b[1].amount-a[1].amount).map(([source,v])=>`<div class="row"><div class="main"><div class="ti">${esc(source)}</div><div class="st">Плативших учеников: ${v.clients.size}</div></div><span class="rt">${money(v.amount)}</span></div>`).join("")}</div>`;
   h+=`<div class="sec">Последние оплаты</div><div class="list">${DB.payments.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).map(p=>`<button class="row" data-client="${p.clientId}"><div class="main"><div class="ti">${esc(client(p.clientId)?.name||"-")}</div><div class="st">${fdate(p.date)} · ${hrs(p.hours)}${p.note?" · "+esc(p.note):""}</div></div><span class="rt">${money(p.amount)}</span></button>`).join("")||`<div class="empty">Пока нет</div>`}</div>`;
   h+=`<div class="sec">Помощь</div><div class="list"><a class="row" href="help.html" style="text-decoration:none;color:inherit"><div class="main"><div class="ti">📖 Инструкция по CRM</div><div class="st">Пошагово, с анимацией</div></div><span class="chev">›</span></a></div>
     <div class="sec">Настройки</div><div class="list">
@@ -673,7 +682,7 @@ function leadSheet(id){const l=LEADS.find(x=>x.id===id);if(!l)return;
   <div class="ccard"><div class="av" style="background:var(--acc)">${initials(l.name)}</div><h2>${esc(l.name)}</h2><div class="st">${esc(phoneFmt(l.phone))}</div></div>
   <div class="acts4"><a href="tel:${esc(l.phone)}"><span class="e">📞</span>Позвонить</a><a href="${esc(tgLink(l))}" target="_blank" rel="noopener"><span class="e">✈️</span>Telegram</a>
   <button data-lead-status="contacted"><span class="e">💬</span>Связались</button><button data-lead-status="lost"><span class="e">🚫</span>Отказ</button></div>
-  <div class="list">${[["Хочет",l.goal],["Уровень",l.level],["Формат",l.format],["Пакет",l.plan],["Источник",l.source]].filter(x=>x[1]).map(([k,v])=>`<div class="row"><div class="main"><div class="st">${k}</div><div class="ti" style="white-space:normal">${esc(v)}</div></div></div>`).join("")}</div>
+  <div class="list">${[["Хочет",l.goal],["Уровень",l.level],["Формат",l.format],["Пакет",l.plan],["Источник",leadSource(l)]].filter(x=>x[1]).map(([k,v])=>`<div class="row"><div class="main"><div class="st">${k}</div><div class="ti" style="white-space:normal">${esc(v)}</div></div></div>`).join("")}</div>
   <div class="sec">Заметка</div><div class="list"><div class="f col"><textarea id="lno" placeholder="О чём договорились">${esc(l.note||"")}</textarea></div></div>
   <button class="big-btn" data-convert>Сделать учеником и записать</button>
   <button class="big-btn danger" data-del-lead>Удалить заявку</button>`,sh=>{
@@ -683,7 +692,7 @@ function leadSheet(id){const l=LEADS.find(x=>x.id===id);if(!l)return;
     sh.querySelectorAll("[data-lead-status]").forEach(b=>b.onclick=async()=>{await upd({status:b.dataset.leadStatus});closeSheet();toast("Статус обновлён")});
     sh.querySelector("[data-del-lead]").onclick=async()=>{if(!confirm("Удалить заявку?"))return;await upd({delete:true});closeSheet()};
     sh.querySelector("[data-convert]").onclick=async()=>{
-      const c={id:uid(),name:l.name,phone:l.phone,tg:"",age:"",level:(l.level||"").replace(/^\p{Extended_Pictographic}\s*/u,""),goal:(l.goal||"").replace(/^\p{Extended_Pictographic}\s*/u,""),songs:[],notes:[l.format,l.plan?("Интересовался пакетом: "+l.plan):"",l.note].filter(Boolean).join("\n"),status:"active",hasGuitar:true,rental:null,createdAt:today(),source:"Сайт"};
+      const c={id:uid(),name:l.name,phone:l.phone,tg:"",age:"",level:(l.level||"").replace(/^\p{Extended_Pictographic}\s*/u,""),goal:(l.goal||"").replace(/^\p{Extended_Pictographic}\s*/u,""),songs:[],notes:[l.format,l.plan?("Интересовался пакетом: "+l.plan):"",l.note].filter(Boolean).join("\n"),status:"active",hasGuitar:true,rental:null,createdAt:today(),source:leadSource(l)};
       DB.clients.push(c);commit();await upd({status:"converted",clientId:c.id});bookSheet({clientId:c.id})};
   })}
 
@@ -765,6 +774,11 @@ $("#lform").onsubmit=async e=>{e.preventDefault();let j;try{j=await api("login",
   catch(e){ if(!/gitar\.uz$/.test(location.hostname)){DEMO=true;$("#demoBanner").classList.remove("hidden");const j=await api("me");if(j.auth)return enter();showLogin()}
     else{$("#lerr").textContent="Сервер недоступен";showLogin()}}
 })();
+</script>
+<script>
+function leadSource(lead){
+  return String(lead.plan||"").match(/\[src: ([^|\]]+) \| /)?.[1] || lead.source || "Сайт";
+}
 </script>
 </body>
 </html>

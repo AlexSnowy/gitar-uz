@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gitar.uz/</loc><lastmod>2026-12-17</lastmod><priority>1.0</priority></url>
-  <url><loc>https://gitar.uz/uz/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://gitar.uz/en/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://gitar.uz/</loc><lastmod>2026-12-24</lastmod><priority>1.0</priority></url>
+  <url><loc>https://gitar.uz/uz/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gitar.uz/en/</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://gitar.uz/blog/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://gitar.uz/blog/podarok-podrostku-na-novyy-god/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://gitar.uz/blog/nachat-igrat-na-gitare-posle-30/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
@@ -27,4 +27,25 @@
   <url><loc>https://gitar.uz/uz/blog/kak-vybrat-pervuyu-gitaru/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://gitar.uz/uz/blog/skolko-vremeni-nuzhno-chtoby-nauchitsya-igrat-na-gitare/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://gitar.uz/uz/blog/podarok-sertifikat-na-uroki-gitary/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://gitar.uz/podarki/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/uroki-gitary/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/elektrogitara/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/gitara-dlya-detey/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/gitara-dlya-vzroslyh/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/gitara-s-nulya/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/repetitor-gitary/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/akusticheskaya-gitara/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/sertifikat/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/uz/gitara-kurslari/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/uz/elektr-gitara/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/uz/bolalar-uchun-gitara/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/uz/kattalar-uchun-gitara/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/uz/gitara-chalishni-organish/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/uz/gitara-oqituvchisi/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/uz/akustik-gitara/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/uz/sovga-sertifikati/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/blog/pervyy-urok/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/blog/desyat-urokov/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/blog/bez-svoey-gitary/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://gitar.uz/blog/istorii-uchenikov/</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>

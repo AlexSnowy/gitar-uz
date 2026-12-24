@@ -512,8 +512,11 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
 .gift-choice:last-child:before{content:"";position:absolute;right:-44px;top:32%;width:28%;aspect-ratio:1;border:12px double #ffb764;border-radius:50%;box-shadow:0 0 0 14px #ffd298,0 0 0 18px #ffb764;z-index:-1;opacity:.55}
 @media(max-width:800px){.gift-list{grid-template-columns:1fr}.gift-choice p{max-width:85%}.gift-choice:first-child:after{background:linear-gradient(90deg,#031009f5,#031009b8 68%,#03100921)}}
 @media(min-width:901px) and (max-width:1080px){.nav ul{gap:14px;font-size:13px}}
+.lesson-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.lesson-links a{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;font-size:18px;font-weight:600}
+.lesson-links a:hover,.lesson-links a:focus-visible{border-color:var(--acc);color:#ad4400}
 </style>
-</head>
+<script defer src="/visit.js"></script></head>
 <body>
 
 <!-- NAV -->
@@ -783,6 +786,7 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
 </section>
 
 <!-- PRICING -->
+<section id="lessons" style="padding:54px 0"><div class="wrap"><h2>Dars turini tanlang</h2><div class="lesson-links"><a href="/uz/gitara-kurslari/">Gitara kurslari →</a><a href="/uz/elektr-gitara/">Elektr gitara darslari →</a><a href="/uz/bolalar-uchun-gitara/">Bolalar uchun gitara darslari →</a><a href="/uz/kattalar-uchun-gitara/">Kattalar uchun gitara darslari →</a><a href="/uz/gitara-chalishni-organish/">Gitara chalishni noldan oʻrganish →</a><a href="/uz/gitara-oqituvchisi/">Gitara oʻqituvchisi →</a><a href="/uz/akustik-gitara/">Akustik gitara darslari →</a><a href="/uz/sovga-sertifikati/">Gitara darslari uchun sovgʻa sertifikati →</a></div></div></section>
 <section class="pricing" id="prices">
   <div class="wrap">
     <div class="center rv">
@@ -1394,19 +1398,35 @@ form.addEventListener("submit",async e=>{e.preventDefault();
   const name=form.name.value.trim(),phone=ph.value.replace(/\D/g,"");
   if(name.length<2){form.name.focus();form.name.style.borderColor="#ff453a";return}
   if(phone.length!==12){ph.focus();ph.style.borderColor="#ff453a";return}
-  const data={name,phone:"+"+phone,goal:ans.goal||"",level:ans.level||"",format:form.format.value,plan:form.plan.value,lang:document.documentElement.lang,website:form.website.value,page:location.href,ref:document.referrer};
-  const btn=$("#sendBtn");btn.disabled=true;btn.textContent="Yuborilmoqda…";
+  const data={name,phone:"+"+phone,goal:ans.goal||"",level:ans.level||"",format:form.format.value,plan:[form.plan.value,window.gitarFirst ? "[src: "+window.gitarFirst.source+" | "+window.gitarFirst.landing+"]" : ""].filter(Boolean).join(" "),lang:document.documentElement.lang,website:form.website.value,page:location.origin+location.pathname,ref:window.gitarFirst?.source||"",source:window.gitarFirst?.source||"direct",landing:window.gitarFirst?.landing||location.pathname};
+  const btn=$("#sendBtn");
+  if(btn.disabled)return;
+  const original=btn.textContent;
+  document.getElementById("deliveryError")?.remove();
+  btn.disabled=true;btn.textContent="Yuborilmoqda…";
   let ok=false;
-  try{const r=API_URL?await fetch(API_URL,{method:"POST",body:JSON.stringify({action:"lead",...data})}):await fetch("../api.php?action=lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const j=await r.json();ok=!!j.ok}catch(_){}
-  if(!ok){ // запасной канал: Telegram
-    try{localStorage.setItem("gitar_lead_backup",JSON.stringify(data))}catch(_){}
-    if(CONTACT.telegram){const t=`Assalomu alaykum! Gitara darsiga yozilmoqchiman.\nIsm: ${name}\nTelefon: +${phone}\nMaqsad: ${data.goal}\nDaraja: ${data.level}\nFormat: ${data.format}${data.plan?"\nPaket: "+data.plan:""}`;
-      window.open("https://t.me/"+CONTACT.telegram+"?text="+encodeURIComponent(t),"_blank")}}
-  form.style.display="none";$(".qbar").style.display="none";$("#okmsg").style.display="block";track("lead");
+  try{const r=API_URL?await fetch(API_URL,{method:"POST",signal:typeof AbortSignal!=="undefined" && AbortSignal.timeout ? AbortSignal.timeout(25000) : undefined,body:JSON.stringify({action:"lead",...data})}):await fetch("../api.php?action=lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const j=await r.json();ok=r.ok && j.ok===true}catch(_){}
+  if(!ok){
+    btn.disabled=false;
+    btn.textContent=original;
+    const warning=document.createElement("p");
+    warning.id="deliveryError";
+    warning.setAttribute("role","alert");
+    warning.textContent="Arizangiz qabul qilinganini tasdiqlay olmadik. Qayta urinib koʻring yoki Telegram orqali yozing. ";
+    const link=document.createElement("a");
+    link.href="https://t.me/Serj_Kos";
+    link.textContent="Telegram →";
+    link.style.textDecoration="underline";
+    warning.append(link);
+    btn.after(warning);
+    track("lead_error");
+    return;
+  }
+  form.style.display="none";$(".qbar").style.display="none";$("#okmsg").style.display="block";track("generate_lead");
 });
 
 /* analytics hook (подключим GA4 / Яндекс.Метрику) */
-function track(ev){try{window.gtag&&gtag("event",ev);window.ym&&window.YM_ID&&ym(window.YM_ID,"reachGoal",ev)}catch(_){}}
+function track(ev){window.gitarEvent?.(ev.startsWith("plan_")?"plan_select":ev)}
 $$("[data-goal]").forEach(a=>a.addEventListener("click",()=>track(a.dataset.goal)));
 </script>
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".yt");if(!b||b.querySelector("iframe"))return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0"+(b.dataset.list?"&list="+b.dataset.list:"");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label");b.appendChild(f);b.parentNode.classList.add("on");});</script>

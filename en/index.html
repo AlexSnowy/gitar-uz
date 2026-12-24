@@ -513,7 +513,7 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
 @media(max-width:800px){.gift-list{grid-template-columns:1fr}.gift-choice p{max-width:85%}.gift-choice:first-child:after{background:linear-gradient(90deg,#031009f5,#031009b8 68%,#03100921)}}
 @media(min-width:901px) and (max-width:1080px){.nav ul{gap:14px;font-size:13px}}
 </style>
-</head>
+<script defer src="/visit.js"></script></head>
 <body>
 
 <!-- NAV -->
@@ -1385,19 +1385,35 @@ form.addEventListener("submit",async e=>{e.preventDefault();
   const name=form.name.value.trim(),phone=ph.value.replace(/\D/g,"");
   if(name.length<2){form.name.focus();form.name.style.borderColor="#ff453a";return}
   if(phone.length!==12){ph.focus();ph.style.borderColor="#ff453a";return}
-  const data={name,phone:"+"+phone,goal:ans.goal||"",level:ans.level||"",format:form.format.value,plan:form.plan.value,lang:document.documentElement.lang,website:form.website.value,page:location.href,ref:document.referrer};
-  const btn=$("#sendBtn");btn.disabled=true;btn.textContent="Sending…";
+  const data={name,phone:"+"+phone,goal:ans.goal||"",level:ans.level||"",format:form.format.value,plan:[form.plan.value,window.gitarFirst ? "[src: "+window.gitarFirst.source+" | "+window.gitarFirst.landing+"]" : ""].filter(Boolean).join(" "),lang:document.documentElement.lang,website:form.website.value,page:location.origin+location.pathname,ref:window.gitarFirst?.source||"",source:window.gitarFirst?.source||"direct",landing:window.gitarFirst?.landing||location.pathname};
+  const btn=$("#sendBtn");
+  if(btn.disabled)return;
+  const original=btn.textContent;
+  document.getElementById("deliveryError")?.remove();
+  btn.disabled=true;btn.textContent="Sending…";
   let ok=false;
-  try{const r=API_URL?await fetch(API_URL,{method:"POST",body:JSON.stringify({action:"lead",...data})}):await fetch("../api.php?action=lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const j=await r.json();ok=!!j.ok}catch(_){}
-  if(!ok){ // запасной канал: Telegram
-    try{localStorage.setItem("gitar_lead_backup",JSON.stringify(data))}catch(_){}
-    if(CONTACT.telegram){const t=`Hello! I'd like to book a guitar lesson.\nName: ${name}\nPhone: +${phone}\nGoal: ${data.goal}\nLevel: ${data.level}\nFormat: ${data.format}${data.plan?"\nPackage: "+data.plan:""}`;
-      window.open("https://t.me/"+CONTACT.telegram+"?text="+encodeURIComponent(t),"_blank")}}
-  form.style.display="none";$(".qbar").style.display="none";$("#okmsg").style.display="block";track("lead");
+  try{const r=API_URL?await fetch(API_URL,{method:"POST",signal:typeof AbortSignal!=="undefined" && AbortSignal.timeout ? AbortSignal.timeout(25000) : undefined,body:JSON.stringify({action:"lead",...data})}):await fetch("../api.php?action=lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const j=await r.json();ok=r.ok && j.ok===true}catch(_){}
+  if(!ok){
+    btn.disabled=false;
+    btn.textContent=original;
+    const warning=document.createElement("p");
+    warning.id="deliveryError";
+    warning.setAttribute("role","alert");
+    warning.textContent="Delivery could not be confirmed. Try again or message us on Telegram. ";
+    const link=document.createElement("a");
+    link.href="https://t.me/Serj_Kos";
+    link.textContent="Telegram →";
+    link.style.textDecoration="underline";
+    warning.append(link);
+    btn.after(warning);
+    track("lead_error");
+    return;
+  }
+  form.style.display="none";$(".qbar").style.display="none";$("#okmsg").style.display="block";track("generate_lead");
 });
 
 /* analytics hook (подключим GA4 / Яндекс.Метрику) */
-function track(ev){try{window.gtag&&gtag("event",ev);window.ym&&window.YM_ID&&ym(window.YM_ID,"reachGoal",ev)}catch(_){}}
+function track(ev){window.gitarEvent?.(ev.startsWith("plan_")?"plan_select":ev)}
 $$("[data-goal]").forEach(a=>a.addEventListener("click",()=>track(a.dataset.goal)));
 </script>
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".yt");if(!b||b.querySelector("iframe"))return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0"+(b.dataset.list?"&list="+b.dataset.list:"");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label");b.appendChild(f);b.parentNode.classList.add("on");});</script>
