@@ -79,9 +79,15 @@
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href]');
     if(!a) return;
-    const product=a.closest?.('#gift')||/sertifikat|sovga-sertifikati/.test(location.pathname)?'certificate':location.pathname.includes('/podarki/')?'instrument':'lesson';
+    const product=a.closest?.('#gift,[data-gift]')||/sertifikat|sovga-sertifikati/.test(location.pathname)?'certificate':location.pathname.includes('/podarki/')?'instrument':'lesson';
     const placement=a.closest?.('.contact-bar,.sticky')?'sticky':a.closest?.('header,.hero,nav')?'hero':a.closest?.('footer')?'footer':'body';
     const detail={product,placement,language:document.documentElement?.lang||'ru'};
+    const item=a.closest?.('[id^="p"]')?.id;
+    if(product==='instrument'&&/^p\d+$/.test(item))detail.model_id=item;
+    if(product==='certificate'){
+      const qty=document.querySelector?.('.gopt.on')?.dataset.cert?.match(/\b(1|10|30)\b/)?.[1];
+      if(qty)detail.lessons=qty;
+    }
     if(a.protocol==='tel:') window.gitarEvent('phone_click',detail);
     else if(a.hostname==='t.me') window.gitarEvent('telegram_click',detail);
     else if(a.hash==='#signup'||a.hash==='#callback') window.gitarEvent('booking_click',detail);

@@ -6,12 +6,68 @@
  const event=(name)=>window.gitarEvent?.(name,{product:'lesson',placement:'callback',language:lang});
  if(bar){
    const anchor=document.querySelector('[data-contact-top]')||document.querySelector('header,main');
-   const update=()=>bar.hidden=!anchor||anchor.getBoundingClientRect().bottom>0||
-     document.activeElement?.matches('input,textarea,select')||!!document.querySelector('dialog[open]');
-   for(const key of ['scroll','resize','focusin','focusout','pageshow']) window.addEventListener(key,()=>requestAnimationFrame(update),{passive:true});
+   const gift=document.querySelector('#gift'),certificate=document.querySelector('#certBtn');
+   const chat=bar.querySelector('a:last-child'),original=chat.href;
+   const update=()=>{
+     bar.hidden=!anchor||anchor.getBoundingClientRect().bottom>70||
+       document.activeElement?.matches('input,textarea,select')||!!document.querySelector('dialog[open]');
+     if(!gift||!certificate||bar.hidden)return;
+     const bounds=gift.getBoundingClientRect(),mid=window.innerHeight/2;
+     const active=bounds.top<mid&&bounds.bottom>mid;
+     const next=active?certificate.href:original;
+     if(chat.href!==next)chat.href=next;
+     if(active)bar.dataset.gift='true';else delete bar.dataset.gift;
+   };
+   for(const key of ['scroll','resize','focusin','focusout','pageshow','click']) window.addEventListener(key,()=>requestAnimationFrame(update),{passive:true});
    update();
  }
+ const phoneLink=document.querySelector('.trial nav a[href^="tel:"]');
+ if(phoneLink&&navigator.clipboard&&window.matchMedia('(min-width: 900px)').matches){
+   const button=document.createElement('button');
+   button.type='button';button.textContent='Скопировать номер';
+   button.style.cssText='background:transparent;color:inherit;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;font:inherit';
+   button.onclick=async()=>{
+     try{
+       await navigator.clipboard.writeText(phoneLink.innerText.trim());
+       button.textContent='Номер скопирован';window.gitarEvent?.('phone_copy',{product:'lesson',placement:'hero',language:lang});
+     }catch{button.textContent='Выделите номер слева'}
+   };
+   phoneLink.after(button);
+ }
  if(!form)return;
+ // Only accept times explicitly released by the teacher. Never expose CRM schedules.
+ const chatLink=form.parentElement?.querySelector('a[href^="https://t.me/"]');
+ if(chatLink){
+   const slots=document.createElement('div');
+   slots.style.cssText='display:flex;flex-wrap:wrap;gap:12px';
+   let publicTimes=[];
+   const render=()=>{
+     slots.replaceChildren();
+     const now=Date.now();
+     const available=[...new Set(publicTimes)].filter(v=>/^\d{4}-\d\d-\d\dT(?:1[1-9]|20):[0-5]\d:00\+05:00$/.test(v)&&Date.parse(v)>now+1800000&&Date.parse(v)<now+7*86400000).sort().slice(0,3);
+     for(const value of available){
+       const label=new Intl.DateTimeFormat(lang==='uz'?'uz-UZ':lang==='en'?'en-GB':'ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tashkent'}).format(new Date(value));
+       const a=document.createElement('a');
+       a.textContent=label+' ↗';
+       a.href='https://t.me/Serj_Kos?text='+encodeURIComponent(t('Здравствуйте, Сергей! Можно на пробный урок ','Salom, Sergey! Sinov darsi uchun shu vaqt boʻshmi ','Hi Sergey! Can I book a trial lesson on ')+label+'?');
+       a.onclick=()=>event('slot_inquiry');
+       slots.append(a);
+     }
+     if(available.length)form.before(slots);
+   };
+   const useTimes=info=>{
+     publicTimes=info?.ok===true&&Array.isArray(info.publicTimes)?info.publicTimes.filter(v=>typeof v==='string'):[];
+     render();
+   };
+   if(document.querySelector('#leadForm')){
+     window.addEventListener('gitar-times',e=>useTimes(e.detail));
+     if(window.gitarPublicTimes)useTimes(window.gitarPublicTimes);
+   }else{
+     fetch(form.dataset.endpoint,{method:'POST',body:JSON.stringify({action:'info'})})
+       .then(r=>r.ok?r.json():null).then(useTimes).catch(()=>{});
+   }
+   window.setInterval(()=>{if(publicTimes.length)render()},60000);
+ }
  const field=form.elements.phone, output=form.querySelector('output'),btn=form.querySelector('button');
  btn.disabled=false;
  form.addEventListener('input',()=>event('lead_form_start'),{once:true});

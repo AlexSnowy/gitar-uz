@@ -513,7 +513,7 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
 @media(max-width:800px){.gift-list{grid-template-columns:1fr}.gift-choice p{max-width:85%}.gift-choice:first-child:after{background:linear-gradient(90deg,#031009f5,#031009b8 68%,#03100921)}}
 @media(min-width:901px) and (max-width:1080px){.nav ul{gap:14px;font-size:13px}}
 </style>
-<script defer src="/visit.js?v=27b"></script><link rel="stylesheet" href="/contact.css?v=27b"><script defer src="/contact.js?v=27b"></script></head>
+<script defer src="/visit.js?v=27c"></script><link rel="stylesheet" href="/contact.css?v=27b"><script defer src="/contact.js?v=27c"></script></head>
 <body>
 
 <!-- NAV -->
@@ -1373,7 +1373,7 @@ $$(".rcard").forEach(c=>c.onclick=()=>{$$(".rcard").forEach(x=>x.classList.remov
 const MONTHS={ru:["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"],uz:["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
 function setSpots(n,m){if(n!=null)$$("[data-spots]").forEach(e=>e.textContent=n);$$("[data-month]").forEach(e=>e.textContent=MONTHS[document.documentElement.lang][m])}
 (function(){const d=new Date();setSpots(null,d.getDate()>=20?(d.getMonth()+1)%12:d.getMonth());
-  if(API_URL)fetch(API_URL,{method:"POST",body:JSON.stringify({action:"info"})}).then(r=>r.json()).then(j=>{if(j.ok&&Number.isInteger(+j.spots)&&+j.spots>0&&Number.isInteger(j.month)&&j.month>=0&&j.month<12){setSpots(j.spots,j.month);$$(".spots").forEach(e=>e.style.display="")}else if(j.ok&&!(j.spots>0))$$(".spots").forEach(e=>e.style.display="none")}).catch(()=>{})})();
+  if(API_URL)fetch(API_URL,{method:"POST",body:JSON.stringify({action:"info"})}).then(r=>r.json()).then(j=>{if(j.ok&&Array.isArray(j.publicTimes)){window.gitarPublicTimes={ok:true,publicTimes:j.publicTimes};window.dispatchEvent(new CustomEvent("gitar-times",{detail:window.gitarPublicTimes}))}if(j.ok&&Number.isInteger(+j.spots)&&+j.spots>0&&Number.isInteger(j.month)&&j.month>=0&&j.month<12){setSpots(j.spots,j.month);$$(".spots").forEach(e=>e.style.display="")}else if(j.ok&&!(j.spots>0))$$(".spots").forEach(e=>e.style.display="none")}).catch(()=>{})})();
 $$(".gopt").forEach(b=>b.onclick=()=>{$$(".gopt").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#certBtn").href="https://t.me/Serj_Kos?text="+encodeURIComponent("Hi Sergey, I would like to order a gift. "+b.dataset.cert+". Can I get a digital or printed copy?");$("#certN").textContent=b.querySelector("span").firstChild.textContent.trim()+""});
 
 /* plan buttons → prefill */
