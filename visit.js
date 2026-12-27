@@ -14,6 +14,22 @@
     else localStorage.setItem(key,JSON.stringify(first));
   } catch {}
   window.gitarFirst=first;
+  const campaignKey='gitar.campaign.v1';
+  let campaign;
+  const tagged=tag('utm_source')||params.has('gclid')||params.has('yclid');
+  if(tagged) campaign={...visit,content:tag('utm_content')};
+  try {
+    if(tagged) localStorage.setItem(campaignKey,JSON.stringify(campaign));
+    else {
+      const prev=JSON.parse(localStorage.getItem(campaignKey));
+      if(prev?.at>Date.now()-30*86400000 && typeof prev.source==='string' && typeof prev.landing==='string') campaign=prev;
+    }
+  } catch {}
+  window.gitarAttribution=()=>{
+    const last=campaign||first;
+    return {ref:first.source,firstLanding:first.landing,source:last.source,landing:last.landing,
+      content:last.content||'',page:location.origin+location.pathname,lang:document.documentElement?.lang||'ru'};
+  };
   document.querySelectorAll?.('input,textarea,select').forEach(field=>{
     field.classList.add('ym-disable-keys','ym-hide-content');
   });
@@ -52,10 +68,10 @@
   };
 
   setupAnalytics('G-BRMFBPVWKV',115578587,true);
-  window.gitarEvent = name => {
+  window.gitarEvent = (name,detail={}) => {
     if(!/^[a-z][a-z0-9_]{0,39}$/.test(name)) return;
-    try { window.gtag?.('event',name); } catch {}
-    try { if(window.YM_ID) window.ym?.(window.YM_ID,'reachGoal',name); } catch {}
+    try { window.gtag?.('event',name,detail); } catch {}
+    try { if(window.YM_ID) window.ym?.(window.YM_ID,'reachGoal',name,detail); } catch {}
   };
   document.getElementById?.('leadForm')?.addEventListener('focusin',()=>{
     window.gitarEvent('lead_form_start');
@@ -63,9 +79,12 @@
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href]');
     if(!a) return;
-    if(a.protocol==='tel:') window.gitarEvent('phone_click');
-    else if(a.hostname==='t.me') window.gitarEvent('telegram_click');
-    else if(a.hash==='#signup') window.gitarEvent('booking_click');
+    const product=a.closest?.('#gift')||/sertifikat|sovga-sertifikati/.test(location.pathname)?'certificate':location.pathname.includes('/podarki/')?'instrument':'lesson';
+    const placement=a.closest?.('.contact-bar,.sticky')?'sticky':a.closest?.('header,.hero,nav')?'hero':a.closest?.('footer')?'footer':'body';
+    const detail={product,placement,language:document.documentElement?.lang||'ru'};
+    if(a.protocol==='tel:') window.gitarEvent('phone_click',detail);
+    else if(a.hostname==='t.me') window.gitarEvent('telegram_click',detail);
+    else if(a.hash==='#signup'||a.hash==='#callback') window.gitarEvent('booking_click',detail);
     else if(a.href.includes('/maps/')) window.gitarEvent('map_click');
   },true);
 })();
