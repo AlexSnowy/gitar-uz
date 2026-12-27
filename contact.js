@@ -155,6 +155,15 @@
      if(picker){picker.hidden=true;nameField.value=''}
      field.value='';
      output.textContent=slot?chosenLabel(slot)+' · '+t('Заявка принята. Дождитесь звонка Сергея для подтверждения урока.','Soʻrov qabul qilindi. Darsni tasdiqlash uchun Sergey qoʻngʻiroq qiladi.','Request received. Please wait for Sergey to call and confirm.'):t('Заявка принята. Сергей свяжется с вами, чтобы согласовать время.','Soʻrov qabul qilindi. Vaqtni kelishish uchun Sergey sizga qoʻngʻiroq qiladi.','Request received. Sergey will call you to arrange a time.');
+     if(slot&&result.bot==='gitar_robot'&&/^gz_[a-f0-9]{12}_[a-f0-9]{32}$/.test(result.start)){
+       output.textContent=chosenLabel(slot)+' · '+t('Заявка принята. Чтобы получить ответ Сергея в Telegram, откройте бота и нажмите «Старт». Без этого дождитесь звонка.','Soʻrov qabul qilindi. Sergey javobini Telegram orqali olish uchun botni ochib, «Start» tugmasini bosing. Aks holda qoʻngʻiroqni kuting.','Request received. Open the bot and tap Start to get Sergey’s reply on Telegram. Otherwise, please wait for a call.');
+       const notify=document.createElement('button');
+       notify.type='button';
+       notify.className='ym-hide-content';
+       notify.textContent=t('Получить ответ в Telegram','Javobni Telegramda olish','Get a reply on Telegram');
+       notify.onclick=()=>window.open('https://t.me/gitar_robot?start='+result.start,'_blank','noopener,noreferrer');
+       output.after(notify);
+     }
      if(slot)event('trial_requested');
      event('generate_lead');
    }catch{

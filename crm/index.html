@@ -729,14 +729,14 @@ function leadSheet(id){const l=LEADS.find(x=>x.id===id);if(!l)return;
           return
         }
         if(!dirty&&!saving){DB=j.db;DB.settings=Object.assign(defaultSettings(),DB.settings||{})}
-        LEADS=j.leads;closeSheet();render();toast("Урок добавлен. Подтвердите время клиенту.");
+        LEADS=j.leads;closeSheet();render();toast(j.delivery==="sent"?"Урок добавлен. Ответ отправлен в Telegram.":"Урок добавлен. Подтвердите время клиенту.");
       }catch{toast("Проверьте расписание и обновите заявки")}
       finally{approve.disabled=false;approve.textContent="Подтвердить выбранный час"}
     };
     const upd=async p=>{
       const j=await api("lead_update",{id,...p});
       if(!j.ok){toast("Обновите заявки и проверьте статус");return false}
-      LEADS=j.leads;render();return true
+      LEADS=j.leads;render();return j.delivery||true
     };
     sh.querySelector("#lno").onchange=e=>upd({note:e.target.value});
     sh.querySelectorAll("[data-lead-status]").forEach(b=>{
@@ -744,7 +744,7 @@ function leadSheet(id){const l=LEADS.find(x=>x.id===id);if(!l)return;
       b.onclick=async()=>{
         const latest=LEADS.find(x=>x.id===id);
         if(!latest||latest.lessonId||latest.status!==l.status){closeSheet();toast("Статус уже изменился. Откройте заявку заново.");return}
-        if(await upd({status:b.dataset.leadStatus})){closeSheet();toast("Статус обновлён")}
+        const delivery=await upd({status:b.dataset.leadStatus});if(delivery){closeSheet();toast(delivery==="sent"?"Ответ отправлен в Telegram":delivery===true?"Статус обновлён":"Свяжитесь с клиентом лично")}
       }
     });
     sh.querySelector("[data-del-lead]").onclick=async()=>{if(!confirm("Удалить заявку?"))return;await upd({delete:true});closeSheet()};
