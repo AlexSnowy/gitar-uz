@@ -733,9 +733,20 @@ function leadSheet(id){const l=LEADS.find(x=>x.id===id);if(!l)return;
       }catch{toast("Проверьте расписание и обновите заявки")}
       finally{approve.disabled=false;approve.textContent="Подтвердить выбранный час"}
     };
-    const upd=async p=>{const j=await api("lead_update",{id,...p});if(j.ok)LEADS=j.leads;render()};
+    const upd=async p=>{
+      const j=await api("lead_update",{id,...p});
+      if(!j.ok){toast("Обновите заявки и проверьте статус");return false}
+      LEADS=j.leads;render();return true
+    };
     sh.querySelector("#lno").onchange=e=>upd({note:e.target.value});
-    sh.querySelectorAll("[data-lead-status]").forEach(b=>b.onclick=async()=>{await upd({status:b.dataset.leadStatus});closeSheet();toast("Статус обновлён")});
+    sh.querySelectorAll("[data-lead-status]").forEach(b=>{
+      b.disabled=!!l.lessonId;
+      b.onclick=async()=>{
+        const latest=LEADS.find(x=>x.id===id);
+        if(!latest||latest.lessonId||latest.status!==l.status){closeSheet();toast("Статус уже изменился. Откройте заявку заново.");return}
+        if(await upd({status:b.dataset.leadStatus})){closeSheet();toast("Статус обновлён")}
+      }
+    });
     sh.querySelector("[data-del-lead]").onclick=async()=>{if(!confirm("Удалить заявку?"))return;await upd({delete:true});closeSheet()};
     sh.querySelector("[data-convert]").onclick=async()=>{
       const c={id:uid(),name:l.name,phone:l.phone,tg:"",age:"",level:(l.level||"").replace(/^\p{Extended_Pictographic}\s*/u,""),goal:(l.goal||"").replace(/^\p{Extended_Pictographic}\s*/u,""),songs:[],notes:[l.format,l.plan?("Интересовался пакетом: "+l.plan):"",l.note].filter(Boolean).join("\n"),status:"active",hasGuitar:true,rental:null,createdAt:today(),source:leadSource(l)};
@@ -813,7 +824,13 @@ $("#fab").onclick=()=>bookSheet();
 
 /* ================= boot ================= */
 async function reload(manual){const j=await api("load");if(!j.ok){if(j.status===401)return showLogin();toast("Ошибка загрузки");return}
-  if(!dirty)DB=j.db;LEADS=j.leads||[];DB.settings=Object.assign(defaultSettings(),DB.settings||{});render();if(manual)toast("Обновлено")}
+  if(dirty||saving||Number(j.db.version)<Number(DB?.version||0))return;
+  DB=j.db;LEADS=j.leads||[];DB.settings=Object.assign(defaultSettings(),DB.settings||{});render();if(manual)toast("Обновлено")}
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible"&&DB&&!dirty&&!saving&&$("#login").classList.contains("hidden")){
+    reload().catch(()=>toast("Нет связи. Расписание обновится при подключении."))
+  }
+});
 function showLogin(){$("#login").classList.remove("hidden");$("#app").classList.add("hidden");$("#tabbar").style.visibility="hidden";$("#fab").style.visibility="hidden";$("#pw").focus()}
 function openRequestedLead(){
   const id=location.hash.match(/^#request-([a-z0-9]{12})$/i)?.[1];
