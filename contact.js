@@ -54,7 +54,9 @@
      if(!available.length)return;
      slots.append(heading);
      for(const value of available){
-       const label=new Intl.DateTimeFormat(lang==='uz'?'uz-UZ':lang==='en'?'en-GB':'ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tashkent'}).format(new Date(value));
+       const label=lang==='uz'
+         ? Number(value.slice(8,10))+'-'+['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'][Number(value.slice(5,7))-1]+', '+value.slice(11,16)
+         : new Intl.DateTimeFormat(lang==='en'?'en-GB':'ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tashkent'}).format(new Date(value));
        const a=document.createElement('a');
        a.textContent=label+' ↗';
        a.href='https://t.me/Serj_Kos?text='+encodeURIComponent(t('Здравствуйте, Сергей! Можно на пробный урок ','Salom, Sergey! Sinov darsi uchun shu vaqt boʻshmi ','Hi Sergey! Can I book a trial lesson on ')+label+'?');
