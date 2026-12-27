@@ -9,7 +9,9 @@
    const gift=document.querySelector('#gift'),certificate=document.querySelector('#certBtn');
    const chat=bar.querySelector('a:last-child'),original=chat.href;
    const update=()=>{
+     const area=form?.getBoundingClientRect?.();
      bar.hidden=!anchor||anchor.getBoundingClientRect().bottom>70||
+       (area&&area.top<window.innerHeight&&area.bottom>0)||
        document.activeElement?.matches('input,textarea,select')||!!document.querySelector('dialog[open]');
      if(!gift||!certificate||bar.hidden)return;
      const bounds=gift.getBoundingClientRect(),mid=window.innerHeight/2;
@@ -35,7 +37,7 @@
    phoneLink.after(button);
  }
  if(!form)return;
-const field=form.elements.phone, output=form.querySelector('output'),btn=form.querySelector('button');
+ const field=form.elements.phone, output=form.querySelector('output'),btn=form.querySelector('button[type="submit"]');
  const picker=document.querySelector('#trial-picker');
  const callLabel=btn.textContent;
  const nameField=form.elements.student;
