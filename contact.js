@@ -35,16 +35,24 @@
    phoneLink.after(button);
  }
  if(!form)return;
- // Only accept times explicitly released by the teacher. Never expose CRM schedules.
+ // Only consume the server's public shortlist. Never request a private CRM schedule.
  const chatLink=form.parentElement?.querySelector('a[href^="https://t.me/"]');
  if(chatLink){
    const slots=document.createElement('div');
-   slots.style.cssText='display:flex;flex-wrap:wrap;gap:12px';
-   let publicTimes=[];
+   slots.className='free-times';
+   const heading=document.createElement('strong'),notice=document.createElement('small');
+   heading.textContent=t('Свободные часы · Ташкент','Boʻsh vaqtlar · Toshkent','Available times · Tashkent');
+   notice.textContent=t('Выберите время и отправьте запрос в Telegram. Запись подтвердит Сергей.','Vaqtni tanlang va Telegramda soʻrov yuboring. Sergey tasdiqlaydi.','Choose a time and send a Telegram request. Sergey will confirm your lesson.');
+   let publicTimes=[],shown='',lastCheck=Date.now(),pending=false;
    const render=()=>{
-     slots.replaceChildren();
      const now=Date.now();
-     const available=[...new Set(publicTimes)].filter(v=>/^\d{4}-\d\d-\d\dT(?:1[1-9]|20):[0-5]\d:00\+05:00$/.test(v)&&Date.parse(v)>now+1800000&&Date.parse(v)<now+7*86400000).sort().slice(0,3);
+     const available=[...new Set(publicTimes)].filter(v=>/^\d{4}-\d\d-\d\dT(?:1[1-9]:[0-5]\d|20:00):00\+05:00$/.test(v)&&Date.parse(v)>now+1800000&&Date.parse(v)<now+7*86400000).sort().slice(0,3);
+     if(shown===available.join())return;
+     shown=available.join();
+     slots.replaceChildren();
+     slots.hidden=!available.length;
+     if(!available.length)return;
+     slots.append(heading);
      for(const value of available){
        const label=new Intl.DateTimeFormat(lang==='uz'?'uz-UZ':lang==='en'?'en-GB':'ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tashkent'}).format(new Date(value));
        const a=document.createElement('a');
@@ -53,20 +61,37 @@
        a.onclick=()=>event('slot_inquiry');
        slots.append(a);
      }
-     if(available.length)form.before(slots);
+     slots.append(notice);
+     form.before(slots);
    };
    const useTimes=info=>{
      publicTimes=info?.ok===true&&Array.isArray(info.publicTimes)?info.publicTimes.filter(v=>typeof v==='string'):[];
      render();
    };
+   const refresh=async()=>{
+     if(pending||document.hidden)return;
+     lastCheck=Date.now();
+     pending=true;
+     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+     try{
+       const response=await fetch(form.dataset.endpoint,{method:'POST',signal:controller.signal,body:JSON.stringify({action:'info'})});
+       useTimes(response.ok?await response.json():null);
+     }catch{useTimes(null)}
+     finally{clearTimeout(timer);pending=false}
+   };
+   const check=()=>{
+     if(document.hidden)return;
+     if(Date.now()-lastCheck>=60000){useTimes(null);refresh()}
+     else render();
+   };
    if(document.querySelector('#leadForm')){
-     window.addEventListener('gitar-times',e=>useTimes(e.detail));
+     const initial=lastCheck;
+     window.addEventListener('gitar-times',e=>{if(initial===lastCheck)useTimes(e.detail)});
      if(window.gitarPublicTimes)useTimes(window.gitarPublicTimes);
-   }else{
-     fetch(form.dataset.endpoint,{method:'POST',body:JSON.stringify({action:'info'})})
-       .then(r=>r.ok?r.json():null).then(useTimes).catch(()=>{});
-   }
-   window.setInterval(()=>{if(publicTimes.length)render()},60000);
+   }else refresh();
+   window.addEventListener('pageshow',check);
+   document.addEventListener('visibilitychange',check);
+   window.setInterval(()=>{if(!document.hidden&&Date.now()-lastCheck>=60000)refresh();else render()},10000);
  }
  const field=form.elements.phone, output=form.querySelector('output'),btn=form.querySelector('button');
  btn.disabled=false;

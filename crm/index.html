@@ -729,7 +729,9 @@ function settingsSheet(){const s=S();
   <div class="sec">Сайт</div><div class="list"><div class="f"><label>Свободных мест</label><input type="number" id="ssp" min="0" value="${s.spots}"></div>
   <div class="f"><label>На месяц</label><select id="ssm"><option value="">авто</option>${["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"].map((m,i)=>`<option value="${i}" ${s.spotsMonth===i?"selected":""}>${m}</option>`).join("")}</select></div>
   <div class="f"><label>Пробный урок</label><input type="number" id="stp" value="${s.trialPrice}"></div></div>
-  <p class="note">«🔥 Осталось N мест» на сайте берётся отсюда. 0 - плашка скрывается.</p>
+  <p class="note">При нуле мест сайт скрывает и плашку, и свободные часы. Для пробного урока видны три ближайших свободных часа в студии с 11 до 21 по Ташкенту. Учитываются все занятия, кроме отменённых.</p>
+  <div class="sec">Выходные для записи с сайта</div><div class="list"><div class="f col"><label for="closed-days">Даты через запятую, ГГГГ-ММ-ДД</label><textarea id="closed-days" placeholder="2027-01-01, 2027-01-02">${esc((s.closedDates||[]).join(", "))}</textarea></div></div>
+  <p class="note">Эти дни не появятся в предложениях на сайте. Записанные уроки останутся в расписании.</p>
   <div class="sec">Пакеты (часы:сумма, через запятую)</div><div class="list"><div class="f"><input id="spk" style="text-align:left" value="${s.packages.map(p=>p.hours+":"+p.amount).join(", ")}"></div></div>
   <div class="sec">Слоты расписания</div><div class="list"><div class="f"><input id="ssl" style="text-align:left" value="${s.slots.join(", ")}"></div></div>
   <div class="sec">Гитары для выдачи</div><div class="list"><div class="f"><input id="sg" style="text-align:left" value="${esc(s.guitars.join(", "))}"></div></div>
@@ -739,7 +741,9 @@ function settingsSheet(){const s=S();
     sh.querySelector("[data-ok]").onclick=()=>{
       const pk=sh.querySelector("#spk").value.split(",").map(x=>x.trim().split(":").map(Number)).filter(x=>x[0]>0&&x[1]>0).map(([hours,amount])=>({hours,amount}));
       const sl=sh.querySelector("#ssl").value.split(",").map(x=>x.trim()).filter(x=>/^\d{1,2}:\d{2}$/.test(x)).map(x=>x.padStart(5,"0")).sort();
-      DB.settings=Object.assign(s,{price:+sh.querySelector("#sp").value||s.price,eveningMultiplier:+sh.querySelector("#se").value||1.5,noshowCharged:ns,packages:pk.length?pk:s.packages,slots:sl.length?sl:s.slots,
+      const closedDates=[...new Set(sh.querySelector("#closed-days").value.split(/[,\s]+/).filter(Boolean))].sort();
+      if(closedDates.some(v=>!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v)){toast("Проверьте даты выходных, нужен формат ГГГГ-ММ-ДД");sh.querySelector("#closed-days").focus();return}
+      DB.settings=Object.assign(s,{closedDates,price:+sh.querySelector("#sp").value||s.price,eveningMultiplier:+sh.querySelector("#se").value||1.5,noshowCharged:ns,packages:pk.length?pk:s.packages,slots:sl.length?sl:s.slots,
         spots:Math.max(0,+sh.querySelector("#ssp").value||0),spotsMonth:sh.querySelector("#ssm").value===""?null:+sh.querySelector("#ssm").value,trialPrice:+sh.querySelector("#stp").value||200000,guitars:sh.querySelector("#sg").value.split(",").map(x=>x.trim()).filter(Boolean),reminder:sh.querySelector("#srm").value});commit();closeSheet();toast("Сохранено")};
   })}
 
