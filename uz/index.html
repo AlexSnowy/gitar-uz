@@ -516,7 +516,7 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
 .lesson-links a{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;font-size:18px;font-weight:600}
 .lesson-links a:hover,.lesson-links a:focus-visible{border-color:var(--acc);color:#ad4400}
 </style>
-<script defer src="/visit.js"></script></head>
+<script defer src="/visit.js?v=27b"></script><link rel="stylesheet" href="/contact.css?v=27b"><script defer src="/contact.js?v=27b"></script></head>
 <body>
 
 <!-- NAV -->
@@ -533,23 +533,24 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
       <li><a href="blog/">Blog</a></li>
     </ul>
     <div class="navr"><div class="lang"><a href="../">RU</a><a class="on" href="./">UZ</a><a href="../en/">EN</a></div>
-    <a href="#signup" class="btn btn-acc" data-goal="nav_cta">Yozilish</a></div>
+    <a href="#callback" class="btn btn-acc" data-goal="nav_cta">Yozilish</a></div>
   </div>
 </nav>
 
 <!-- HERO -->
-<header class="hero" id="top">
+<header data-contact-top class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="pill"><span class="dot"></span><span class="pt">Toshkentda gitara darslari · 🔥 <span data-month>yanvar</span> oyiga <b data-spots>7</b> ta joy qoldi</span></span>
+      <span class="pill"><span class="dot"></span><span class="pt">Gitara darslari · Yunusobod · 12+</span></span>
       <h1>Ilk kuy -<br><span class="grad">birinchi darsdayoq.</span></h1>
       <p class="lead">Yakka tartibdagi darslar: butun bir soat faqat siz va ustozingiz. Xonada gitara bor, oʻzingizniki boʻlmasa, uyga bir oyga beramiz. Zerikarli gammalar oʻrniga sevimli qoʻshiqlaringizni oʻrganamiz.</p>
-      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:16px 0 0;font-size:16px;line-height:1.65;color:#ffbd73">Ustoz Sergey <a href="tel:+998946331458" style="white-space:nowrap;font-weight:700;text-decoration:underline">+998 94 633 14 58</a> <a href="https://t.me/Serj_Kos" style="text-decoration:underline">Telegram</a></div>
-      <a class="gift-jump" href="#gifts" data-goal="gifts_hero">Sovgʻalar: gitaralar va sertifikatlar ↓</a>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:16px 0 0;font-size:16px;line-height:1.65;color:#ffbd73">Ustoz Sergey <a href="tel:+998946331458" style="white-space:nowrap;font-weight:700;text-decoration:underline">+998 94 633 14 58</a> <a href="https://t.me/Serj_Kos?text=Salom%2C%20Sergey%21%20Yunusoboddagi%20200%20000%20so%CA%BBmlik%20sinov%20darsiga%20qachon%20kelsam%20bo%CA%BBladi%3F" style="text-decoration:underline">Telegram</a></div>
+
       <div class="hero-cta">
-        <a href="#signup" class="btn btn-acc" data-goal="hero_cta" data-plan="Sinov darsi">Sinov darsi - 200 000 soʻm</a>
+        <a href="#callback" class="btn btn-acc" data-goal="hero_cta" data-plan="Sinov darsi">Sinov darsi - 200 000 soʻm</a>
         <a href="#play" class="btn btn-ghost">Hoziroq chalib koʻrish ↓</a>
       </div>
+      <a class="gift-jump" href="#gifts" data-goal="gifts_hero">Sovgʻalar: gitaralar va sertifikatlar ↓</a>
       <div class="chips">
         <span class="chip"><b>12–70+</b> yosh</span>
         <span class="chip"><b>Har qanday</b> janr, hatto metal</span>
@@ -571,7 +572,13 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
 </header>
 
 <!-- STATS -->
-<div class="stats">
+<div class="quick" id="callback"><h2>Qachon kela olasiz?</h2>
+ Boʻsh vaqtni Sergeydan soʻrang <a href="https://t.me/Serj_Kos?text=Salom%2C%20Sergey%21%20Yunusoboddagi%20200%20000%20so%CA%BBmlik%20sinov%20darsiga%20qachon%20kelsam%20bo%CA%BBladi%3F">Telegram</a> yoki raqamingizni qoldiring.
+ <form class="ym-hide-content" data-endpoint="https://script.google.com/macros/s/AKfycbxhVEJUINcXr6M3rVPDdVmJBQ0_jjOw45M9SLagyTTzQu9C8r7zqSmUE1SuZwE7U6J9/exec" novalidate method="post">
+ <fieldset><label>Telefon raqamingiz<input name="phone" class="ym-disable-keys ym-hide-content" type="tel" inputmode="tel" required autocomplete="tel" placeholder="+998 90 123 45 67" aria-describedby="callback-state"></label>
+ <input class="ym-disable-keys ym-hide-content" name="website" hidden autocomplete="off" tabindex="-1"><button disabled type="submit">Menga qoʻngʻiroq qiling</button></fieldset>
+ <output id="callback-state" aria-live="polite"></output></form>
+ <small>Raqamni yuborib, dars yuzasidan bogʻlanish uchun undan foydalanishga rozilik berasiz.</small></div><div class="stats">
   <div class="wrap">
     <div class="grid rv">
       <div class="stat"><div class="n grad">3 + 1</div><p>kuy va romans - birinchi darsning oʻrtacha natijasi*</p></div>
@@ -583,304 +590,18 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
   </div>
 </div>
 
-<section id="gifts" aria-labelledby="gifts-title">
-  <div class="wrap">
-    <h2 id="gifts-title">Sovgʻalar</h2>
-    <div class="gift-list">
-      <a class="gift-choice" href="../podarki/" data-goal="gifts_catalog">
-        <img src="../podarki/24.jpg" alt="" width="800" height="1000" loading="lazy">
-        <h3>Gitara sovgʻa qiling</h3>
-        <p>Oq Rockdale elektrogitarasi bilan birga zaxira torlar va mediator beriladi.</p>
-        <strong>1 500 000 soʻm</strong>
-        <span class="btn">Gitaralar katalogi (RU) →</span>
-      </a>
-      <a class="gift-choice" href="#gift" data-goal="gifts_lessons">
-        <h3>Darslar uchun sertifikat</h3>
-        <p>1, 10 yoki 30 ta dars uchun. 6 oy amal qiladi. Telegram orqali yuboramiz yoki chop etamiz.</p>
-        <strong>400 000 soʻmdan</strong>
-        <span class="btn btn-dark">Sertifikat tanlash →</span>
-      </a>
-    </div>
-  </div>
-</section>
+
 
 <!-- INTERACTIVE -->
-<section class="play" id="play">
-  <div class="wrap">
-    <div class="eyebrow">Hoziroq sinab koʻring</div>
-    <h2>Birinchi kuyingizni<br>30 soniyada chaling.</h2>
-    <p class="lead">Grifdagi yashil nuqtani bosing - bu Betxovenning «Shodlik qasidasi». Birinchi dars ham xuddi shunday, qadamma-qadam oʻtadi. Faqat haqiqiy gitarada va jonli ovoz bilan.</p>
 
-    <div class="tabs" role="tablist">
-      <button class="on" data-mode="melody">🎵 Birinchi kuy</button>
-      <button data-mode="chords">🎸 Akkordlar</button>
-    </div>
-
-    <div class="board-wrap">
-      <div class="board" id="board"></div>
-      <div class="fretnums"><span>ochiq</span><span>1-lad</span><span>2-lad</span><span>3-lad</span><span>4-lad</span><span>5-lad</span></div>
-    </div>
-
-    <div class="ctrl" id="ctrlMelody">
-      <button class="btn btn-ghost" id="demoBtn" style="height:48px">▶ Tinglash</button>
-      <button class="btn btn-ghost" id="resetBtn" style="height:48px">↺ Qaytadan</button>
-      <div class="progress"><i id="prog"></i></div>
-      <span id="progTxt" style="color:rgba(255,255,255,.6);font-size:14px">0 / 0</span>
-    </div>
-    <div class="ctrl" id="ctrlChords" style="display:none"></div>
-
-    <div class="done-card" id="doneCard">
-      <div>
-        <h3>🎉 Barakalla! Bu sizning birinchi kuyingiz.</h3>
-        <p>Birinchi darsda yana uchtasini haqiqiy gitarada oʻrganamiz - ularni barmoqlaringizda uyga olib ketasiz.</p>
-      </div>
-      <a href="#signup" class="btn btn-acc" data-goal="game_done_cta">Haqiqiy gitarada xohlayman</a>
-    </div>
-    <p class="small">Ovoz brauzerning oʻzida yaratiladi. Telefoningizda ovozni yoqing 🔊</p>
-  </div>
-</section>
 
 <!-- WHY -->
-<section id="why">
-  <div class="wrap">
-    <div class="center rv">
-      <div class="eyebrow">Nega aynan shu yerda</div>
-      <h2>Bir oydan keyin<br>tashlab ketmasligingiz uchun.</h2>
-      <p class="lead">Koʻpchilik gitarani zerikish, barmoq ogʻrigʻi va noqulay cholgʻu sababli tashlab ketadi. Biz bu uchala sababni ham bartaraf etdik.</p>
-    </div>
-    <div class="bento">
-      <div class="b acc w4 rv">
-        <span class="tag">Gitarangiz yoʻqmi? Muammo emas</span>
-        <h3 style="font-size:30px">Uyga bir oyga gitara - bepul</h3>
-        <p>10 ta va undan ortiq darsdan iborat paketga toʻlov qilsangiz, cholgʻuni uyga butun bir oyga beramiz. Bu sizniki ekaniga ishonch hosil qilmaguningizcha hech narsa sotib olish shart emas. Darsga ham hech narsa olib kelish kerak emas: xonada 2 ta elektrogitara, klassik va akustik gitara bor.</p>
-      </div>
-      <div class="b dark rv">
-        <span class="tag">Sizning pleylistingiz</span>
-        <h3>Oʻzingiz tanlagan qoʻshiqlar</h3>
-        <p>Nima chalishni xohlashingizni yozasiz - oddiydan murakkabga qarab oʻquv yoʻlini tuzamiz.</p>
-      </div>
-      <div class="b rv">
-        <span class="ico">📞</span>
-        <h3>Darslar orasida aloqada</h3>
-        <p>Biror narsa chiqmasa, 11:00 dan 21:00 gacha qoʻngʻiroq yoki video orqali tushuntiramiz. Bir hafta kutish shart emas.</p>
-      </div>
-      <div class="b rv">
-        <span class="ico">🔧</span>
-        <h3>Mukammal cholgʻu</h3>
-        <p>Hech qanday ortiqcha jiringlash yoʻq, barcha ladlarda aniq sozlangan. Taʼmirlash, sozlash va tor almashtirishni vaqtingizni olmasdan oʻzimiz hal qilamiz.</p>
-      </div>
-      <div class="b rv">
-        <span class="ico">🎁</span>
-        <h3>Sarf materiallari - bepul</h3>
-        <p>Tasma, kapodastr, mediatorlar bepul. Torlarni oʻz hisobimizdan almashtiramiz.</p>
-      </div>
-      <div class="b w3 rv">
-        <span class="ico">🔊</span>
-        <h3>Sekin ham, «qizitib» ham chalsa boʻladi</h3>
-        <p>Xonadagi apparatura katta kafe uchun moʻljallangan, xonaning oʻlchami esa 3×4 metr. Elektrogitara qanday jaranglashi kerak boʻlsa, xuddi shunday jaranglaydi. Yoki akustikada yumshoq shugʻullanamiz.</p>
-      </div>
-      <div class="b dark w3 rv">
-        <span class="tag">Boshqalarda yoʻq narsa</span>
-        <h3>Sahna va ovoz yozish studiyasi</h3>
-        <p>Xohlasangiz, ustoz bilan birga ochiq mikrofonda chiqish qilasiz. Oʻz qoʻshigʻingizni yozmoqchi boʻlsangiz, ishonchli ovoz rejissyorlari bilan yozib olishga va hatto partiyalarini tuzishga yordam beramiz.</p>
-      </div>
-      <div class="b w3 rv">
-        <span class="ico">🛒</span>
-        <h3>Gitarani ortiqcha toʻlovsiz sotib olish</h3>
-        <p>Toʻgʻridan-toʻgʻri yetkazib beruvchimiz bor: usta qoʻlida tayyorlangan yangi cholgʻular. Tanlashga yordam beramiz - akustikadan elektrogitaraning toʻliq jihozlarigacha - va hammasini sozlab beramiz.</p>
-      </div>
-      <div class="b w3 rv">
-        <span class="ico">✍️</span>
-        <h3>Birinchi akkorddan oʻz qoʻshigʻingizgacha</h3>
-        <p>Keyingi bosqichlarda oʻz kuy va musiqangizni yaratishni oʻrgatamiz. Cholgʻu sotib olishdan tortib oʻz qoʻshigʻingizni yozib olishgacha toʻliq hamrohlik qilamiz.</p>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- PATH -->
-<section class="path" id="path">
-  <div class="wrap">
-    <div class="rv">
-      <div class="eyebrow">Kurs dasturi</div>
-      <h2>Maksimal amaliyot.<br>Nazariya - faqat keraklisi.</h2>
-      <p class="lead">Shunchalik oddiy tushuntiramizki, oʻsmirlar ham, 30 yoshdan oshganlar ham, 60 yoshdan kattalar ham bemalol tushunadi.</p>
-    </div>
-    <div class="steps">
-      <div class="step rv"><div class="k">1-dars</div><h3>Birinchi kuy</h3><p>Uyga biror narsa chala olib ketasiz. Oʻrtacha - 3 ta kuy va romans.</p></div>
-      <div class="step rv"><div class="k">1–5-darslar</div><h3>Poydevor</h3><p>Barcha keyingi koʻnikmalar tayanadigan poydevor va asosiy texnikalar.</p></div>
-      <div class="step rv"><div class="k">6-darsdan</div><h3>Sizning qoʻshiqlaringiz</h3><p>Butun taʼlim sizning roʻyxatingiz atrofida quriladi - oddiydan murakkabga.</p></div>
-      <div class="step rv"><div class="k">Keyin</div><h3>Oʻz musiqangiz</h3><p>Kuy va oʻz qoʻshiqlarimizni yaratishni oʻrganamiz.</p></div>
-      <div class="step rv"><div class="k">Bonus</div><h3>Sahna</h3><p>Xohishga koʻra - ustoz bilan birga chiqish va studiyada yozib olish.</p></div>
-    </div>
-  </div>
-</section>
+
 
 <!-- RHYTHM -->
-<section id="rhythm">
-  <div class="wrap">
-    <div class="center rv">
-      <div class="eyebrow">Hayotingizga mos sur'at</div>
-      <h2>Haftasiga necha marta?</h2>
-      <p class="lead">Rejimni tanlang - paket qancha vaqtga yetishini hisoblaymiz.</p>
-    </div>
-    <div class="rhythm">
-      <div class="rcard rv" data-r="1">
-        <span class="badge grey">Juda band odamlar uchun</span>
-        <div class="x">1<small>× haftada</small></div>
-        <h3>Sokin va barqaror</h3>
-        <p>Rivojlanish sekinlashmasligi uchun darslar oraligʻida koʻproq amaliy vazifa beramiz.</p>
-      </div>
-      <div class="rcard rv on" data-r="2">
-        <span class="badge">Eng maqbul</span>
-        <div class="x">2<small>× haftada</small></div>
-        <h3>Eng yaxshi muvozanat</h3>
-        <p>Mavzuni mustahkamlashga yetarli vaqt boʻladi va ortiqcha charchab qolmaysiz.</p>
-      </div>
-      <div class="rcard rv" data-r="3">
-        <span class="badge grey">Maksimal tezlik</span>
-        <div class="x">3<small>× haftada</small></div>
-        <h3>Tez rivojlanish</h3>
-        <p>Oʻsmirlar va boʻsh vaqti koʻp boʻlganlar uchun mos.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- OFFERS -->
-<section class="offers" id="offers">
-  <div class="wrap">
-    <div class="center rv">
-      <div class="eyebrow">Xavfsiz</div>
-      <h2>Sinab koʻring va qarorni oʻzingiz qabul qiling.</h2>
-      <p class="lead">Birinchi darsimizga shunchalik ishonamizki, barcha xavfni oʻz zimmamizga olamiz.</p>
-    </div>
-    <div class="ogrid">
-      <div class="of hot rv">
-        <span class="ico">🛡</span>
-        <h3>Birinchi kuy kafolati</h3>
-        <p>Birinchi darsda kuy chala olmasangiz, dars bepul boʻladi va toʻlovni ortiqcha savolsiz qaytaramiz.</p>
-      </div>
-      <div class="of rv">
-        <span class="ico">🎯</span>
-        <h3>Sinov darsi - 200 000 soʻm</h3>
-        <p>Birinchi dars - yarim narxda. Toʻliq bir soat, gitara bizdan, ilk kuy esa sizdan.</p>
-        <a href="#signup" class="lnk" data-plan="Sinov darsi">Sinov darsiga yozilish →</a>
-      </div>
-      <div class="of rv">
-        <span class="ico">🤝</span>
-        <h3>Doʻstingizni olib keling</h3>
-        <p>Doʻstingiz 10 ta va undan ortiq darslik paket uchun toʻlov qilsa, ikkalangiz ham ikkitadan bepul darsga ega boʻlasiz.</p>
-      </div>
-      <div class="of rv">
-        <span class="ico">💳</span>
-        <h3>Ortiqcha toʻlovsiz boʻlib toʻlash</h3>
-        <p>Paketni 2 yoki 3 qismga boʻlib toʻlash mumkin. Narx oʻzgarmaydi, foiz esa nol.</p>
-      </div>
-    </div>
-    <div class="spots rv">
-      <div><b>🔥 <span data-month>yanvar</span> oyiga yangi oʻquvchilar uchun <span data-spots>7</span> ta joy qoldi.</b>
-      <span>Darslar yakka tartibda oʻtiladi, shuning uchun ustoz qabul qila oladigan oʻquvchilar soni cheklangan.</span></div>
-      <a href="#signup" class="btn btn-acc" data-plan="Sinov darsi">Joyni band qilish</a>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section id="lessons" style="padding:54px 0"><div class="wrap"><h2>Dars turini tanlang</h2><div class="lesson-links"><a href="/uz/gitara-kurslari/">Gitara kurslari →</a><a href="/uz/elektr-gitara/">Elektr gitara darslari →</a><a href="/uz/bolalar-uchun-gitara/">Bolalar uchun gitara darslari →</a><a href="/uz/kattalar-uchun-gitara/">Kattalar uchun gitara darslari →</a><a href="/uz/gitara-chalishni-organish/">Gitara chalishni noldan oʻrganish →</a><a href="/uz/gitara-oqituvchisi/">Gitara oʻqituvchisi →</a><a href="/uz/akustik-gitara/">Akustik gitara darslari →</a><a href="/uz/sovga-sertifikati/">Gitara darslari uchun sovgʻa sertifikati →</a></div></div></section>
-<section class="pricing" id="prices">
-  <div class="wrap">
-    <div class="center rv">
-      <div class="eyebrow">Narxlar</div>
-      <h2>Paket qanchalik katta boʻlsa -<br>dars shunchalik arzon.</h2>
-      <p class="lead">10 yoki 30 ta darslik kurs bir martalik darslardan koʻra foydaliroq. Dars davomiyligi 60 daqiqa, yakka tartibda. Cholgʻu va sarf materiallari narxga kiritilgan.</p>
-    </div>
-    <div class="plans">
-      <div class="plan rv">
-        <h3>1 dars</h3>
-        <div class="per">400 000 <small>soʻm</small></div>
-        <div class="total">60 daqiqa uchun</div>
-        <ul>
-          <li><b>Birinchi dars - sinov, 200 000 soʻm</b></li>
-          <li>Kafolat: chala olmasangiz - dars bepul</li>
-          <li>Gitara xonada - hech narsa kerak emas</li>
-                    <li>Sinab koʻrish uchun mos</li>
-        </ul>
-        <a href="#signup" class="btn btn-light" data-plan="1 dars">Yozilish</a>
-      </div>
-      <div class="plan hit rv">
-        <span class="ribbon">XIT · −20%</span>
-        <h3>10 dars</h3>
-        <div class="per">320 000 <small>soʻm / dars</small></div>
-        <div class="total">paket uchun 3 200 000 soʻm <span class="old">4 000 000</span></div>
-        <span class="save">800 000 soʻm tejaysiz</span>
-        <ul>
-          <li><b>Uyga bir oyga bepul gitara</b></li>
-          <li>Tasma, kapodastr, mediatorlar - bepul</li>
-          <li>Poydevor + ilk qoʻshiqlaringiz</li>
-          <li>Darslar orasida video orqali yordam</li>
-          <li>Boʻlib toʻlash: 2 × 1 600 000</li>
-        </ul>
-        <a href="#signup" class="btn btn-acc" data-plan="10 dars">Paketni tanlash</a>
-        <div class="dur" data-dur="10"></div>
-      </div>
-      <div class="plan rv">
-        <span class="ribbon" style="background:#30d158;color:#00230b">MAKS. FOYDA · −33%</span>
-        <h3>30 dars</h3>
-        <div class="per">266 700 <small>soʻm / dars</small></div>
-        <div class="total">paket uchun 8 000 000 soʻm <span class="old">12 000 000</span></div>
-        <span class="save">4 000 000 soʻm tejaysiz</span>
-        <ul>
-          <li>10 darslik paketdagi hammasi</li>
-          <li>Noldan oʻz qoʻshigʻingizgacha</li>
-          <li>Ustoz bilan birga sahnada chiqish</li>
-          <li>Gitara sotib olish va yozib olishda yordam</li>
-          <li>Boʻlib toʻlash: 3 × 2 666 700 yoki 2 × 4 000 000</li>
-        </ul>
-        <a href="#signup" class="btn btn-light" data-plan="30 dars">Paketni tanlash</a>
-        <div class="dur" data-dur="30"></div>
-      </div>
-    </div>
-    <div class="extra">
-      <div class="ex rv">
-        <h4>🌅 Ertalab uyga borish - qoʻshimcha toʻlovsiz</h4>
-        <p>8:30–9:30 va 9:30–10:30. Butun Yunusobod (Oloy bozorigacha), Maksim Gorkiy va Mirobod tumani.</p>
-      </div>
-      <div class="ex rv">
-        <h4>🌙 Kechki tashrif 21:20–22:20</h4>
-        <p>Yunusobod va Maksim Gorkiy boʻylab, narx ×1,5. Kuniga bitta vaqt - oldindan band qiling.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- GIFT -->
-<section class="gift" id="gift">
-  <div class="wrap">
-    <div class="grid">
-      <div class="rv">
-        <div class="cert" id="cert">
-          <div class="t">SOVGʻA SERTIFIKATI · GITAR.UZ</div>
-          <div><div class="n" id="certN">10 ta gitara darsi</div><div style="color:rgba(255,255,255,.7);margin-top:8px">Birinchi kuy - birinchi darsdayoq</div></div>
-          <div class="f"><span>Kostyuk Sergey</span><span>6 oy amal qiladi</span></div>
-        </div>
-      </div>
-      <div class="rv">
-        <div class="eyebrow">🎁 Yangi yil sovgʻasi</div>
-        <h2>Oddiy buyum emas,<br>haqiqiy orzu sovgʻa qiling.</h2>
-        <p class="lead">Gitara darslariga sertifikat - unutilmas sovgʻa. Chiroyli koʻrinishda rasmiylashtirib, Telegramga yuboramiz yoki chop etib beramiz.</p>
-        <div class="gopts" id="gopts">
-          <button class="gopt" data-cert="Sertifikat: 1 dars"><span>1 dars<small>Sinab koʻrish va sevib qolish</small></span><span class="pr">400 000 soʻm</span></button>
-          <button class="gopt on" data-cert="Sertifikat: 10 dars"><span>10 dars<small>Uyga bir oyga gitara bilan birga</small></span><span class="pr">3 200 000 soʻm</span></button>
-          <button class="gopt" data-cert="Sertifikat: 30 dars"><span>30 dars<small>Noldan oʻz qoʻshigʻingizgacha</small></span><span class="pr">8 000 000 soʻm</span></button>
-        </div>
-        <a href="#signup" class="btn btn-acc" id="certBtn" data-plan="Sertifikat: 10 dars">Sertifikat buyurtma qilish</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TEACHER -->
 <section class="teacher" id="teacher">
   <div class="wrap">
     <div class="grid">
@@ -902,7 +623,7 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
         <div class="eyebrow">Ustoz - Kostyuk Sergey</div>
         <h2>Sahnada yashaydigan<br>ijodkor oʻrgatadi.</h2>
         <p class="lead">STARiy bardagi ochiq mikrofon va kvartirniklar rezidenti hamda doimiy boshlovchisi. Toshkentning eng yaxshi sahnalarida koʻp marta chiqish qilgan.</p>
-        <div class="stage">
+        <p class="lead">Birinchi darsda Sergey gitara tanlash, qoʻllarni toʻgʻri tutish va kuy chalishga yordam beradi.</p><div class="stage">
           <span>STARiy bar</span><span>VM</span><span>Oliver Pub</span><span>Nori karaoke</span><span>Ponaexali</span><span>«Zabyli rifmu»</span>
         </div>
         <div class="vid">
@@ -995,7 +716,362 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
       </div>
     </div>
   </div>
+</section><section class="path" id="path">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Kurs dasturi</div>
+      <h2>Maksimal amaliyot.<br>Nazariya - faqat keraklisi.</h2>
+      <p class="lead">Shunchalik oddiy tushuntiramizki, oʻsmirlar ham, 30 yoshdan oshganlar ham, 60 yoshdan kattalar ham bemalol tushunadi.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="k">1-dars</div><h3>Birinchi kuy</h3><p>Uyga biror narsa chala olib ketasiz. Oʻrtacha - 3 ta kuy va romans.</p></div>
+      <div class="step rv"><div class="k">1–5-darslar</div><h3>Poydevor</h3><p>Barcha keyingi koʻnikmalar tayanadigan poydevor va asosiy texnikalar.</p></div>
+      <div class="step rv"><div class="k">6-darsdan</div><h3>Sizning qoʻshiqlaringiz</h3><p>Butun taʼlim sizning roʻyxatingiz atrofida quriladi - oddiydan murakkabga.</p></div>
+      <div class="step rv"><div class="k">Keyin</div><h3>Oʻz musiqangiz</h3><p>Kuy va oʻz qoʻshiqlarimizni yaratishni oʻrganamiz.</p></div>
+      <div class="step rv"><div class="k">Bonus</div><h3>Sahna</h3><p>Xohishga koʻra - ustoz bilan birga chiqish va studiyada yozib olish.</p></div>
+    </div>
+  </div>
+</section><section id="why">
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">Nega aynan shu yerda</div>
+      <h2>Bir oydan keyin<br>tashlab ketmasligingiz uchun.</h2>
+      <p class="lead">Koʻpchilik gitarani zerikish, barmoq ogʻrigʻi va noqulay cholgʻu sababli tashlab ketadi. Biz bu uchala sababni ham bartaraf etdik.</p>
+    </div>
+    <div class="bento">
+      <div class="b acc w4 rv">
+        <span class="tag">Gitarangiz yoʻqmi? Muammo emas</span>
+        <h3 style="font-size:30px">Uyga bir oyga gitara - bepul</h3>
+        <p>10 ta va undan ortiq darsdan iborat paketga toʻlov qilsangiz, cholgʻuni uyga butun bir oyga beramiz. Bu sizniki ekaniga ishonch hosil qilmaguningizcha hech narsa sotib olish shart emas. Darsga ham hech narsa olib kelish kerak emas: xonada 2 ta elektrogitara, klassik va akustik gitara bor.</p>
+      </div>
+      <div class="b dark rv">
+        <span class="tag">Sizning pleylistingiz</span>
+        <h3>Oʻzingiz tanlagan qoʻshiqlar</h3>
+        <p>Nima chalishni xohlashingizni yozasiz - oddiydan murakkabga qarab oʻquv yoʻlini tuzamiz.</p>
+      </div>
+      <div class="b rv">
+        <span class="ico">📞</span>
+        <h3>Darslar orasida aloqada</h3>
+        <p>Biror narsa chiqmasa, 11:00 dan 21:00 gacha qoʻngʻiroq yoki video orqali tushuntiramiz. Bir hafta kutish shart emas.</p>
+      </div>
+      <div class="b rv">
+        <span class="ico">🔧</span>
+        <h3>Mukammal cholgʻu</h3>
+        <p>Hech qanday ortiqcha jiringlash yoʻq, barcha ladlarda aniq sozlangan. Taʼmirlash, sozlash va tor almashtirishni vaqtingizni olmasdan oʻzimiz hal qilamiz.</p>
+      </div>
+      <div class="b rv">
+        <span class="ico">🎁</span>
+        <h3>Sarf materiallari - bepul</h3>
+        <p>Tasma, kapodastr, mediatorlar bepul. Torlarni oʻz hisobimizdan almashtiramiz.</p>
+      </div>
+      <div class="b w3 rv">
+        <span class="ico">🔊</span>
+        <h3>Sekin ham, «qizitib» ham chalsa boʻladi</h3>
+        <p>Xonadagi apparatura katta kafe uchun moʻljallangan, xonaning oʻlchami esa 3×4 metr. Elektrogitara qanday jaranglashi kerak boʻlsa, xuddi shunday jaranglaydi. Yoki akustikada yumshoq shugʻullanamiz.</p>
+      </div>
+      <div class="b dark w3 rv">
+        <span class="tag">Boshqalarda yoʻq narsa</span>
+        <h3>Sahna va ovoz yozish studiyasi</h3>
+        <p>Xohlasangiz, ustoz bilan birga ochiq mikrofonda chiqish qilasiz. Oʻz qoʻshigʻingizni yozmoqchi boʻlsangiz, ishonchli ovoz rejissyorlari bilan yozib olishga va hatto partiyalarini tuzishga yordam beramiz.</p>
+      </div>
+      <div class="b w3 rv">
+        <span class="ico">🛒</span>
+        <h3>Gitarani ortiqcha toʻlovsiz sotib olish</h3>
+        <p>Toʻgʻridan-toʻgʻri yetkazib beruvchimiz bor: usta qoʻlida tayyorlangan yangi cholgʻular. Tanlashga yordam beramiz - akustikadan elektrogitaraning toʻliq jihozlarigacha - va hammasini sozlab beramiz.</p>
+      </div>
+      <div class="b w3 rv">
+        <span class="ico">✍️</span>
+        <h3>Birinchi akkorddan oʻz qoʻshigʻingizgacha</h3>
+        <p>Keyingi bosqichlarda oʻz kuy va musiqangizni yaratishni oʻrgatamiz. Cholgʻu sotib olishdan tortib oʻz qoʻshigʻingizni yozib olishgacha toʻliq hamrohlik qilamiz.</p>
+      </div>
+    </div>
+  </div>
+</section><section class="pricing" id="prices">
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">Narxlar</div>
+      <h2>Paket qanchalik katta boʻlsa -<br>dars shunchalik arzon.</h2>
+      <p class="lead">10 yoki 30 ta darslik kurs bir martalik darslardan koʻra foydaliroq. Dars davomiyligi 60 daqiqa, yakka tartibda. Cholgʻu va sarf materiallari narxga kiritilgan.</p>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <h3>1 dars</h3>
+        <div class="per">400 000 <small>soʻm</small></div>
+        <div class="total">60 daqiqa uchun</div>
+        <ul>
+          <li><b>Birinchi dars - sinov, 200 000 soʻm</b></li>
+          <li>Kafolat: chala olmasangiz - dars bepul</li>
+          <li>Gitara xonada - hech narsa kerak emas</li>
+                    <li>Sinab koʻrish uchun mos</li>
+        </ul>
+        <a href="#signup" class="btn btn-light" data-plan="1 dars">Yozilish</a>
+      </div>
+      <div class="plan hit rv">
+        <span class="ribbon">XIT · −20%</span>
+        <h3>10 dars</h3>
+        <div class="per">320 000 <small>soʻm / dars</small></div>
+        <div class="total">paket uchun 3 200 000 soʻm <span class="old">4 000 000</span></div>
+        <span class="save">800 000 soʻm tejaysiz</span>
+        <ul>
+          <li><b>Uyga bir oyga bepul gitara</b></li>
+          <li>Tasma, kapodastr, mediatorlar - bepul</li>
+          <li>Poydevor + ilk qoʻshiqlaringiz</li>
+          <li>Darslar orasida video orqali yordam</li>
+          <li>Boʻlib toʻlash: 2 × 1 600 000</li>
+        </ul>
+        <a href="#signup" class="btn btn-acc" data-plan="10 dars">Paketni tanlash</a>
+        <div class="dur" data-dur="10"></div>
+      </div>
+      <div class="plan rv">
+        <span class="ribbon" style="background:#30d158;color:#00230b">MAKS. FOYDA · −33%</span>
+        <h3>30 dars</h3>
+        <div class="per">266 700 <small>soʻm / dars</small></div>
+        <div class="total">paket uchun 8 000 000 soʻm <span class="old">12 000 000</span></div>
+        <span class="save">4 000 000 soʻm tejaysiz</span>
+        <ul>
+          <li>10 darslik paketdagi hammasi</li>
+          <li>Noldan oʻz qoʻshigʻingizgacha</li>
+          <li>Ustoz bilan birga sahnada chiqish</li>
+          <li>Gitara sotib olish va yozib olishda yordam</li>
+          <li>Boʻlib toʻlash: 3 × 2 666 700 yoki 2 × 4 000 000</li>
+        </ul>
+        <a href="#signup" class="btn btn-light" data-plan="30 dars">Paketni tanlash</a>
+        <div class="dur" data-dur="30"></div>
+      </div>
+    </div>
+    <div class="extra">
+      <div class="ex rv">
+        <h4>🌅 Ertalab uyga borish - qoʻshimcha toʻlovsiz</h4>
+        <p>8:30–9:30 va 9:30–10:30. Butun Yunusobod (Oloy bozorigacha), Maksim Gorkiy va Mirobod tumani.</p>
+      </div>
+      <div class="ex rv">
+        <h4>🌙 Kechki tashrif 21:20–22:20</h4>
+        <p>Yunusobod va Maksim Gorkiy boʻylab, narx ×1,5. Kuniga bitta vaqt - oldindan band qiling.</p>
+      </div>
+    </div>
+  </div>
+</section><div class="wrap studio-contact"><a href="https://yandex.uz/maps/org/gitar_uz/71192872661/">Yunusobod, 14-mavze, 61-uy ↗</a> · 11:00–21:00 · <a href="tel:+998946331458">+998 94 633 14 58</a></div><section class="signup" id="signup">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rv">
+        <div class="eyebrow">Darsga yozilish</div>
+        <h2>3 ta savolga javob bering -<br>sizga mos yoʻlni tuzamiz.</h2>
+        <p class="lead">Atigi 20 soniya vaqt oladi. Biz bogʻlanamiz, sizga qulay vaqtni belgilaymiz va qaysi qoʻshiqlardan boshlashni aytamiz.</p>
+        <div class="perks">
+          <div>Birinchi kuy birinchi darsdayoq</div>
+          <div>Gitara bor - hech narsa sotib olish shart emas</div>
+          <div>Studiya 11:00–21:00 yoki uyingizga boramiz</div>
+          <div>Dam olish kunlarisiz va bayramlarda ham ishlaymiz</div>
+        </div>
+        <div class="direct">
+          <p>Yoki toʻgʻridan-toʻgʻri yozing:</p>
+          <a href="https://t.me/Serj_Kos?text=Salom%2C%20Sergey%21%20Yunusoboddagi%20200%20000%20so%CA%BBmlik%20sinov%20darsiga%20qachon%20kelsam%20bo%CA%BBladi%3F" target="_blank" rel="noopener" class="btn btn-ghost" style="height:48px">✈️ Telegram @Serj_Kos</a>
+          <a href="tel:+998946331458" class="btn btn-ghost" style="height:48px">📞 +998 94 633 14 58</a>
+          <p class="addr">📍 Yunusobod, 14-mavze, 61-uy · moʻljal: 34-son madaniyat markazi, Xonsaroy, Sayram</p>
+        </div>
+      </div>
+      <div class="quiz rv" id="quiz">
+        <div class="qbar"><i class="on"></i><i></i><i></i></div>
+        <form id="leadForm" novalidate>
+          <div class="qstep on" data-step="1">
+            <h3>Nima chalishni xohlaysiz?</h3>
+            <div class="opts" data-name="goal">
+              <button type="button" class="opt"><span class="e">🔥</span>Gulxan atrofida va doʻstlar uchun qoʻshiqlar</button>
+              <button type="button" class="opt"><span class="e">🤘</span>Elektrogitarada rok / metal</button>
+              <button type="button" class="opt"><span class="e">🎻</span>Klassika va romanslar</button>
+              <button type="button" class="opt"><span class="e">✍️</span>Oʻz qoʻshiq va musiqamni</button>
+            </div>
+          </div>
+          <div class="qstep" data-step="2">
+            <h3>Darajangiz?</h3>
+            <div class="opts" data-name="level">
+              <button type="button" class="opt"><span class="e">🌱</span>Hech qachon gitara ushlamaganman</button>
+              <button type="button" class="opt"><span class="e">🎸</span>Bir-ikkita akkord bilaman</button>
+              <button type="button" class="opt"><span class="e">🚀</span>Chalaman, yangi darajaga chiqmoqchiman</button>
+            </div>
+            <div class="qnav"><button type="button" class="back" data-back>← Orqaga</button></div>
+          </div>
+          <div class="qstep" data-step="3">
+            <h3>Sizga qayerga yozaylik?</h3>
+            <label class="field"><span>Ism</span><input class="ym-disable-keys ym-hide-content" name="name" autocomplete="given-name" placeholder="Sizga qanday murojaat qilaylik" required></label>
+            <label class="field"><span>Telefon</span><input class="ym-disable-keys ym-hide-content" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" required></label>
+            <label class="field"><span>Format</span>
+              <select class="ym-disable-keys ym-hide-content" name="format">
+                <option>Studiyada (11:00–21:00)</option>
+                <option>Ertalab uyga (qoʻshimcha toʻlovsiz)</option>
+                <option>Kechqurun uyga (×1,5)</option>
+              </select>
+            </label>
+            <input class="ym-disable-keys ym-hide-content" type="hidden" name="plan" value="">
+            <input class="ym-disable-keys ym-hide-content" type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+            <div class="qnav">
+              <button type="button" class="back" data-back>← Orqaga</button>
+              <button type="submit" class="btn btn-acc" id="sendBtn">Yozilish</button>
+            </div>
+            <p class="legal">Tugmani bosish orqali siz bilan bogʻlanish maqsadida shaxsiy aloqa maʼlumotlaringizga ishlov berilishiga rozilik bildirasiz.</p>
+          </div>
+        </form>
+        <div class="okmsg" id="okmsg" style="display:none">
+          <div class="e">🎸</div>
+          <h3>Ariza qabul qilindi!</h3>
+          <p>Tez orada bogʻlanib, qulay vaqtni kelishamiz. Hozircha chalishni orzu qilgan 5 ta sevimli qoʻshigʻingiz roʻyxatini tuzib turing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><section class="play" id="play">
+  <div class="wrap">
+    <div class="eyebrow">Hoziroq sinab koʻring</div>
+    <h2>Birinchi kuyingizni<br>30 soniyada chaling.</h2>
+    <p class="lead">Grifdagi yashil nuqtani bosing - bu Betxovenning «Shodlik qasidasi». Birinchi dars ham xuddi shunday, qadamma-qadam oʻtadi. Faqat haqiqiy gitarada va jonli ovoz bilan.</p>
+
+    <div class="tabs" role="tablist">
+      <button class="on" data-mode="melody">🎵 Birinchi kuy</button>
+      <button data-mode="chords">🎸 Akkordlar</button>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board" id="board"></div>
+      <div class="fretnums"><span>ochiq</span><span>1-lad</span><span>2-lad</span><span>3-lad</span><span>4-lad</span><span>5-lad</span></div>
+    </div>
+
+    <div class="ctrl" id="ctrlMelody">
+      <button class="btn btn-ghost" id="demoBtn" style="height:48px">▶ Tinglash</button>
+      <button class="btn btn-ghost" id="resetBtn" style="height:48px">↺ Qaytadan</button>
+      <div class="progress"><i id="prog"></i></div>
+      <span id="progTxt" style="color:rgba(255,255,255,.6);font-size:14px">0 / 0</span>
+    </div>
+    <div class="ctrl" id="ctrlChords" style="display:none"></div>
+
+    <div class="done-card" id="doneCard">
+      <div>
+        <h3>🎉 Barakalla! Bu sizning birinchi kuyingiz.</h3>
+        <p>Birinchi darsda yana uchtasini haqiqiy gitarada oʻrganamiz - ularni barmoqlaringizda uyga olib ketasiz.</p>
+      </div>
+      <a href="#callback" class="btn btn-acc" data-goal="game_done_cta">Haqiqiy gitarada xohlayman</a>
+    </div>
+    <p class="small">Ovoz brauzerning oʻzida yaratiladi. Telefoningizda ovozni yoqing 🔊</p>
+  </div>
+</section><section id="gifts" aria-labelledby="gifts-title">
+  <div class="wrap">
+    <h2 id="gifts-title">Sovgʻalar</h2>
+    <div class="gift-list">
+      <a class="gift-choice" href="../podarki/" data-goal="gifts_catalog">
+        <img src="../podarki/24.jpg" alt="" width="800" height="1000" loading="lazy">
+        <h3>Gitara sovgʻa qiling</h3>
+        <p>Oq Rockdale elektrogitarasi bilan birga zaxira torlar va mediator beriladi.</p>
+        <strong>1 500 000 soʻm</strong>
+        <span class="btn">Gitaralar katalogi (RU) →</span>
+      </a>
+      <a class="gift-choice" href="#gift" data-goal="gifts_lessons">
+        <h3>Darslar uchun sertifikat</h3>
+        <p>1, 10 yoki 30 ta dars uchun. 6 oy amal qiladi. Telegram orqali yuboramiz yoki chop etamiz.</p>
+        <strong>400 000 soʻmdan</strong>
+        <span class="btn btn-dark">Sertifikat tanlash →</span>
+      </a>
+    </div>
+  </div>
+</section><section class="gift" id="gift">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rv">
+        <div class="cert" id="cert">
+          <div class="t">SOVGʻA SERTIFIKATI · GITAR.UZ</div>
+          <div><div class="n" id="certN">1 dars</div><div style="color:rgba(255,255,255,.7);margin-top:8px">Birinchi kuy - birinchi darsdayoq</div></div>
+          <div class="f"><span>Kostyuk Sergey</span><span>6 oy amal qiladi</span></div>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="eyebrow">🎁 Yangi yil sovgʻasi</div>
+        <h2>Oddiy buyum emas,<br>haqiqiy orzu sovgʻa qiling.</h2>
+        <p class="lead">Gitara darslariga sertifikat - unutilmas sovgʻa. Chiroyli koʻrinishda rasmiylashtirib, Telegramga yuboramiz yoki chop etib beramiz.</p>
+        <div class="gopts" id="gopts">
+          <button class="gopt on" data-cert="Sertifikat: 1 dars"><span>1 dars<small>Sinab koʻrish va sevib qolish</small></span><span class="pr">400 000 soʻm</span></button>
+          <button class="gopt" data-cert="Sertifikat: 10 dars"><span>10 dars<small>Uyga bir oyga gitara bilan birga</small></span><span class="pr">3 200 000 soʻm</span></button>
+          <button class="gopt" data-cert="Sertifikat: 30 dars"><span>30 dars<small>Noldan oʻz qoʻshigʻingizgacha</small></span><span class="pr">8 000 000 soʻm</span></button>
+        </div>
+        <a href="https://t.me/Serj_Kos?text=Salom%2C%20Sergey%21%20Sovg%CA%BBa%20buyurtma%20qilmoqchiman.%20Sertifikat%3A%201%20dars.%20Telegram%20yoki%20qog%CA%BBozda%20olsam%20bo%CA%BBladimi%3F" class="btn btn-acc" id="certBtn">Sertifikat buyurtma qilish</a>
+      </div>
+    </div>
+  </div>
+</section><section class="offers" id="offers">
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">Xavfsiz</div>
+      <h2>Sinab koʻring va qarorni oʻzingiz qabul qiling.</h2>
+      <p class="lead">Birinchi darsimizga shunchalik ishonamizki, barcha xavfni oʻz zimmamizga olamiz.</p>
+    </div>
+    <div class="ogrid">
+      <div class="of hot rv">
+        <span class="ico">🛡</span>
+        <h3>Birinchi kuy kafolati</h3>
+        <p>Birinchi darsda kuy chala olmasangiz, dars bepul boʻladi va toʻlovni ortiqcha savolsiz qaytaramiz.</p>
+      </div>
+      <div class="of rv">
+        <span class="ico">🎯</span>
+        <h3>Sinov darsi - 200 000 soʻm</h3>
+        <p>Birinchi dars - yarim narxda. Toʻliq bir soat, gitara bizdan, ilk kuy esa sizdan.</p>
+        <a href="#signup" class="lnk" data-plan="Sinov darsi">Sinov darsiga yozilish →</a>
+      </div>
+      <div class="of rv">
+        <span class="ico">🤝</span>
+        <h3>Doʻstingizni olib keling</h3>
+        <p>Doʻstingiz 10 ta va undan ortiq darslik paket uchun toʻlov qilsa, ikkalangiz ham ikkitadan bepul darsga ega boʻlasiz.</p>
+      </div>
+      <div class="of rv">
+        <span class="ico">💳</span>
+        <h3>Ortiqcha toʻlovsiz boʻlib toʻlash</h3>
+        <p>Paketni 2 yoki 3 qismga boʻlib toʻlash mumkin. Narx oʻzgarmaydi, foiz esa nol.</p>
+      </div>
+    </div>
+    <div class="spots rv" style="display:none">
+      <div><b>🔥 <span data-month>yanvar</span> oyiga yangi oʻquvchilar uchun <span data-spots></span> ta joy qoldi.</b>
+      <span>Darslar yakka tartibda oʻtiladi, shuning uchun ustoz qabul qila oladigan oʻquvchilar soni cheklangan.</span></div>
+      <a href="#signup" class="btn btn-acc" data-plan="Sinov darsi">Joyni band qilish</a>
+    </div>
+  </div>
+</section><section id="rhythm">
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">Hayotingizga mos sur'at</div>
+      <h2>Haftasiga necha marta?</h2>
+      <p class="lead">Rejimni tanlang - paket qancha vaqtga yetishini hisoblaymiz.</p>
+    </div>
+    <div class="rhythm">
+      <div class="rcard rv" data-r="1">
+        <span class="badge grey">Juda band odamlar uchun</span>
+        <div class="x">1<small>× haftada</small></div>
+        <h3>Sokin va barqaror</h3>
+        <p>Rivojlanish sekinlashmasligi uchun darslar oraligʻida koʻproq amaliy vazifa beramiz.</p>
+      </div>
+      <div class="rcard rv on" data-r="2">
+        <span class="badge">Eng maqbul</span>
+        <div class="x">2<small>× haftada</small></div>
+        <h3>Eng yaxshi muvozanat</h3>
+        <p>Mavzuni mustahkamlashga yetarli vaqt boʻladi va ortiqcha charchab qolmaysiz.</p>
+      </div>
+      <div class="rcard rv" data-r="3">
+        <span class="badge grey">Maksimal tezlik</span>
+        <div class="x">3<small>× haftada</small></div>
+        <h3>Tez rivojlanish</h3>
+        <p>Oʻsmirlar va boʻsh vaqti koʻp boʻlganlar uchun mos.</p>
+      </div>
+    </div>
+  </div>
 </section>
+
+<!-- OFFERS -->
+
+
+<!-- PRICING -->
+<section id="lessons" style="padding:54px 0"><div class="wrap"><h2>Dars turini tanlang</h2><div class="lesson-links"><a href="/uz/gitara-kurslari/">Gitara kurslari →</a><a href="/uz/elektr-gitara/">Elektr gitara darslari →</a><a href="/uz/bolalar-uchun-gitara/">Bolalar uchun gitara darslari →</a><a href="/uz/kattalar-uchun-gitara/">Kattalar uchun gitara darslari →</a><a href="/uz/gitara-chalishni-organish/">Gitara chalishni noldan oʻrganish →</a><a href="/uz/gitara-oqituvchisi/">Gitara oʻqituvchisi →</a><a href="/uz/akustik-gitara/">Akustik gitara darslari →</a><a href="/uz/sovga-sertifikati/">Gitara darslari uchun sovgʻa sertifikati →</a></div></div></section>
+
+
+<!-- GIFT -->
+
+
+<!-- TEACHER -->
+
 
 <!-- STAGE -->
 <section class="gig" id="stage">
@@ -1085,76 +1161,7 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
 </section>
 
 <!-- SIGNUP / QUIZ -->
-<section class="signup" id="signup">
-  <div class="wrap">
-    <div class="grid">
-      <div class="rv">
-        <div class="eyebrow">Darsga yozilish</div>
-        <h2>3 ta savolga javob bering -<br>sizga mos yoʻlni tuzamiz.</h2>
-        <p class="lead">Atigi 20 soniya vaqt oladi. Biz bogʻlanamiz, sizga qulay vaqtni belgilaymiz va qaysi qoʻshiqlardan boshlashni aytamiz.</p>
-        <div class="perks">
-          <div>Birinchi kuy birinchi darsdayoq</div>
-          <div>Gitara bor - hech narsa sotib olish shart emas</div>
-          <div>Studiya 11:00–21:00 yoki uyingizga boramiz</div>
-          <div>Dam olish kunlarisiz va bayramlarda ham ishlaymiz</div>
-        </div>
-        <div class="direct">
-          <p>Yoki toʻgʻridan-toʻgʻri yozing:</p>
-          <a href="https://t.me/Serj_Kos" target="_blank" rel="noopener" class="btn btn-ghost" style="height:48px">✈️ Telegram @Serj_Kos</a>
-          <a href="tel:+998946331458" class="btn btn-ghost" style="height:48px">📞 +998 94 633 14 58</a>
-          <p class="addr">📍 Yunusobod, 14-mavze, 61-uy · moʻljal: 34-son madaniyat markazi, Xonsaroy, Sayram</p>
-        </div>
-      </div>
-      <div class="quiz rv" id="quiz">
-        <div class="qbar"><i class="on"></i><i></i><i></i></div>
-        <form id="leadForm" novalidate>
-          <div class="qstep on" data-step="1">
-            <h3>Nima chalishni xohlaysiz?</h3>
-            <div class="opts" data-name="goal">
-              <button type="button" class="opt"><span class="e">🔥</span>Gulxan atrofida va doʻstlar uchun qoʻshiqlar</button>
-              <button type="button" class="opt"><span class="e">🤘</span>Elektrogitarada rok / metal</button>
-              <button type="button" class="opt"><span class="e">🎻</span>Klassika va romanslar</button>
-              <button type="button" class="opt"><span class="e">✍️</span>Oʻz qoʻshiq va musiqamni</button>
-            </div>
-          </div>
-          <div class="qstep" data-step="2">
-            <h3>Darajangiz?</h3>
-            <div class="opts" data-name="level">
-              <button type="button" class="opt"><span class="e">🌱</span>Hech qachon gitara ushlamaganman</button>
-              <button type="button" class="opt"><span class="e">🎸</span>Bir-ikkita akkord bilaman</button>
-              <button type="button" class="opt"><span class="e">🚀</span>Chalaman, yangi darajaga chiqmoqchiman</button>
-            </div>
-            <div class="qnav"><button type="button" class="back" data-back>← Orqaga</button></div>
-          </div>
-          <div class="qstep" data-step="3">
-            <h3>Sizga qayerga yozaylik?</h3>
-            <label class="field"><span>Ism</span><input class="ym-disable-keys ym-hide-content" name="name" autocomplete="given-name" placeholder="Sizga qanday murojaat qilaylik" required></label>
-            <label class="field"><span>Telefon</span><input class="ym-disable-keys ym-hide-content" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" required></label>
-            <label class="field"><span>Format</span>
-              <select class="ym-disable-keys ym-hide-content" name="format">
-                <option>Studiyada (11:00–21:00)</option>
-                <option>Ertalab uyga (qoʻshimcha toʻlovsiz)</option>
-                <option>Kechqurun uyga (×1,5)</option>
-              </select>
-            </label>
-            <input class="ym-disable-keys ym-hide-content" type="hidden" name="plan" value="">
-            <input class="ym-disable-keys ym-hide-content" type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-            <div class="qnav">
-              <button type="button" class="back" data-back>← Orqaga</button>
-              <button type="submit" class="btn btn-acc" id="sendBtn">Yozilish</button>
-            </div>
-            <p class="legal">Tugmani bosish orqali siz bilan bogʻlanish maqsadida shaxsiy aloqa maʼlumotlaringizga ishlov berilishiga rozilik bildirasiz.</p>
-          </div>
-        </form>
-        <div class="okmsg" id="okmsg" style="display:none">
-          <div class="e">🎸</div>
-          <h3>Ariza qabul qilindi!</h3>
-          <p>Tez orada bogʻlanib, qulay vaqtni kelishamiz. Hozircha chalishni orzu qilgan 5 ta sevimli qoʻshigʻingiz roʻyxatini tuzib turing.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 
 <section id="journal" class="journal">
@@ -1210,7 +1217,7 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
       <div>
         <h4>Aloqa</h4>
         <p><a href="tel:+998946331458" id="fPhone">+998 94 633 14 58</a></p>
-        <p><a href="https://t.me/Serj_Kos" id="fTg" target="_blank" rel="noopener">Telegram @Serj_Kos</a></p>
+        <p><a href="https://t.me/Serj_Kos?text=Salom%2C%20Sergey%21%20Yunusoboddagi%20200%20000%20so%CA%BBmlik%20sinov%20darsiga%20qachon%20kelsam%20bo%CA%BBladi%3F" id="fTg" target="_blank" rel="noopener">Telegram @Serj_Kos</a></p>
         <p><a href="https://instagram.com/gitara_serj" target="_blank" rel="noopener">Instagram @gitara_serj</a></p>
         <p><a href="mailto:gitaruz.studio@gmail.com">gitaruz.studio@gmail.com</a></p>
         <p><a href="blog/">Blog: gitara haqida maqolalar (rus tilida)</a></p>
@@ -1233,7 +1240,7 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
 
 <div class="mbar" id="mbar">
   <a href="#signup" class="btn btn-acc" data-goal="mbar_cta">Darsga yozilish</a>
-  <a href="https://t.me/Serj_Kos" class="btn tg" id="mTg" aria-label="Telegram" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M9.8 15.6l-.4 4.3c.6 0 .8-.3 1.1-.6l2.7-2.5 5.5 4c1 .6 1.7.3 2-.9L24 3.6c.3-1.5-.5-2.1-1.5-1.7L1 10.2c-1.4.6-1.4 1.4-.2 1.8l5.5 1.7L19 5.8c.6-.4 1.1-.2.7.2"/></svg></a>
+  <a href="https://t.me/Serj_Kos?text=Salom%2C%20Sergey%21%20Yunusoboddagi%20200%20000%20so%CA%BBmlik%20sinov%20darsiga%20qachon%20kelsam%20bo%CA%BBladi%3F" class="btn tg" id="mTg" aria-label="Telegram" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M9.8 15.6l-.4 4.3c.6 0 .8-.3 1.1-.6l2.7-2.5 5.5 4c1 .6 1.7.3 2-.9L24 3.6c.3-1.5-.5-2.1-1.5-1.7L1 10.2c-1.4.6-1.4 1.4-.2 1.8l5.5 1.7L19 5.8c.6-.4 1.1-.2.7.2"/></svg></a>
 </div>
 
 <script>
@@ -1379,8 +1386,8 @@ $$(".rcard").forEach(c=>c.onclick=()=>{$$(".rcard").forEach(x=>x.classList.remov
 const MONTHS={ru:["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"],uz:["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
 function setSpots(n,m){if(n!=null)$$("[data-spots]").forEach(e=>e.textContent=n);$$("[data-month]").forEach(e=>e.textContent=MONTHS[document.documentElement.lang][m])}
 (function(){const d=new Date();setSpots(null,d.getDate()>=20?(d.getMonth()+1)%12:d.getMonth());
-  if(API_URL)fetch(API_URL,{method:"POST",body:JSON.stringify({action:"info"})}).then(r=>r.json()).then(j=>{if(j.ok&&j.spots>0)setSpots(j.spots,j.month??new Date().getMonth());else if(j.ok&&!(j.spots>0))$$(".spots").forEach(e=>e.style.display="none")}).catch(()=>{})})();
-$$(".gopt").forEach(b=>b.onclick=()=>{$$(".gopt").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#certBtn").dataset.plan=b.dataset.cert;$("#certN").textContent=b.querySelector("span").firstChild.textContent.trim()+""});
+  if(API_URL)fetch(API_URL,{method:"POST",body:JSON.stringify({action:"info"})}).then(r=>r.json()).then(j=>{if(j.ok&&Number.isInteger(+j.spots)&&+j.spots>0&&Number.isInteger(j.month)&&j.month>=0&&j.month<12){setSpots(j.spots,j.month);$$(".spots").forEach(e=>e.style.display="")}else if(j.ok&&!(j.spots>0))$$(".spots").forEach(e=>e.style.display="none")}).catch(()=>{})})();
+$$(".gopt").forEach(b=>b.onclick=()=>{$$(".gopt").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#certBtn").href="https://t.me/Serj_Kos?text="+encodeURIComponent("Salom, Sergey! Sovgʻa buyurtma qilmoqchiman. "+b.dataset.cert+". Telegram yoki qogʻozda olsam boʻladimi?");$("#certN").textContent=b.querySelector("span").firstChild.textContent.trim()+""});
 
 /* plan buttons → prefill */
 $$("[data-plan]").forEach(b=>b.addEventListener("click",()=>{$("#leadForm [name=plan]").value=b.dataset.plan;track("plan_"+b.dataset.plan)}));
@@ -1397,9 +1404,11 @@ ph.addEventListener("input",()=>{let d=ph.value.replace(/\D/g,"");if(!d.startsWi
   const p=[d.slice(0,3),d.slice(3,5),d.slice(5,8),d.slice(8,10),d.slice(10,12)].filter(Boolean);ph.value="+"+p.join(" ")});
 form.addEventListener("submit",async e=>{e.preventDefault();
   const name=form.name.value.trim(),phone=ph.value.replace(/\D/g,"");
-  if(name.length<2){form.name.focus();form.name.style.borderColor="#ff453a";return}
-  if(phone.length!==12){ph.focus();ph.style.borderColor="#ff453a";return}
-  const data={name,phone:"+"+phone,goal:ans.goal||"",level:ans.level||"",format:form.format.value,plan:[form.plan.value,window.gitarFirst ? "[src: "+window.gitarFirst.source+" | "+window.gitarFirst.landing+"]" : ""].filter(Boolean).join(" "),lang:document.documentElement.lang,website:form.website.value,page:location.origin+location.pathname,ref:window.gitarFirst?.source||"",source:window.gitarFirst?.source||"direct",landing:window.gitarFirst?.landing||location.pathname};
+  const warn=(el,msg)=>{let p=document.getElementById("input-warning");if(!p){p=document.createElement("p");p.id="input-warning";p.setAttribute("role","alert")}p.textContent=msg;el.after(p);track("quiz_invalid")};
+  document.getElementById("input-warning")?.remove();
+  if(name.length<2){warn(form.name,"Ismingizni kiriting, kamida ikki harf.");form.name.focus();form.name.style.borderColor="#ff453a";return}
+  if(phone.length!==12){warn(ph,"+998 dan keyin 9 raqam kiriting.");ph.focus();ph.style.borderColor="#ff453a";return}
+  const data={name,phone:"+"+phone,goal:ans.goal||"",level:ans.level||"",format:form.format.value,plan:[form.plan.value,window.gitarAttribution ? "[src: "+window.gitarAttribution().source+" | "+window.gitarAttribution().landing+"] "+window.gitarAttribution().content : ""].filter(Boolean).join(" "),lang:document.documentElement.lang,website:form.website.value,page:location.origin+location.pathname,ref:window.gitarFirst?.source||"",source:window.gitarFirst?.source||"direct",landing:window.gitarFirst?.landing||location.pathname,...window.gitarAttribution?.()};
   const btn=$("#sendBtn");
   if(btn.disabled)return;
   const original=btn.textContent;
@@ -1415,7 +1424,7 @@ form.addEventListener("submit",async e=>{e.preventDefault();
     warning.setAttribute("role","alert");
     warning.textContent="Arizangiz qabul qilinganini tasdiqlay olmadik. Qayta urinib koʻring yoki Telegram orqali yozing. ";
     const link=document.createElement("a");
-    link.href="https://t.me/Serj_Kos";
+    link.href="https://t.me/Serj_Kos?text=Salom%2C%20Sergey%21%20Yunusoboddagi%20200%20000%20so%CA%BBmlik%20sinov%20darsiga%20qachon%20kelsam%20bo%CA%BBladi%3F";
     link.textContent="Telegram →";
     link.style.textDecoration="underline";
     warning.append(link);
@@ -1433,5 +1442,5 @@ $$("[data-goal]").forEach(a=>a.addEventListener("click",()=>track(a.dataset.goal
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".yt");if(!b||b.querySelector("iframe"))return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0"+(b.dataset.list?"&list="+b.dataset.list:"");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label");b.appendChild(f);b.parentNode.classList.add("on");});</script>
 <script>(function(){var r=document.querySelector(".revs");if(!r)return;var tr=r.querySelector(".rtrack"),ds=r.querySelector(".rdots"),cs=[].slice.call(tr.children);cs.forEach(function(c,i){var d=document.createElement("i");ds.appendChild(d);var p=c.querySelector("p");if(p&&p.scrollHeight>p.clientHeight+4)c.classList.add("long");var m=c.querySelector(".more");if(m)m.addEventListener("click",function(){c.classList.toggle("open")})});function cur(){var w=tr.clientWidth+14;return Math.round(tr.scrollLeft/w)}function upd(){var k=cur();[].forEach.call(ds.children,function(d,i){d.classList.toggle("on",i===k)})}tr.addEventListener("scroll",function(){clearTimeout(tr._t);tr._t=setTimeout(upd,60)},{passive:true});upd();[].forEach.call(ds.children,function(d,i){d.addEventListener("click",function(){tr.scrollTo({left:i*(tr.clientWidth+14),behavior:"smooth"})})});r.querySelectorAll(".ar button").forEach(function(b){b.addEventListener("click",function(){var k=cur()+(+b.dataset.d);k=(k+cs.length)%cs.length;tr.scrollTo({left:k*(tr.clientWidth+14),behavior:"smooth"})})});window.addEventListener("resize",function(){cs.forEach(function(c){var p=c.querySelector("p");if(p&&!c.classList.contains("open"))c.classList.toggle("long",p.scrollHeight>p.clientHeight+4)})})})();</script>
 <script>document.querySelectorAll(".gig .ar button").forEach(function(b){b.addEventListener("click",function(){var st=b.closest(".gh").nextElementSibling;st.scrollBy({left:+b.dataset.d*st.clientWidth*.8,behavior:"smooth"})})});</script>
-</body>
+<div class="contact-bar" hidden><a href="tel:+998946331458">Qoʻngʻiroq</a><a href="https://t.me/Serj_Kos?text=Salom%2C%20Sergey%21%20Yunusoboddagi%20200%20000%20so%CA%BBmlik%20sinov%20darsiga%20qachon%20kelsam%20bo%CA%BBladi%3F">Telegram</a></div></body>
 </html>

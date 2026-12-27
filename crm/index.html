@@ -483,11 +483,34 @@ function vClients(){
 
 function leadRow(l){const st={new:'<span class="pill o">Новая</span>',contacted:'<span class="pill b">Связались</span>',converted:'<span class="pill g">Ученик</span>',lost:'<span class="pill">Отказ</span>'}[l.status]||"";
   const d=new Date(l.createdAt);return`<button class="row ind" data-lead="${l.id}"><div class="av" style="background:${l.status==="new"?"var(--acc)":"#8e8e93"}">${initials(l.name)}</div><div class="main"><div class="ti">${esc(l.name)} · ${esc(phoneFmt(l.phone))}</div><div class="st">${esc([l.goal,l.plan,l.format].filter(Boolean).join(" · "))}</div><div class="st">${d.getDate()} ${MNS[d.getMonth()]}, ${pad(d.getHours())}:${pad(d.getMinutes())}</div></div>${st}</button>`}
+function channelSummary(db,leads){
+  const rows=new Map();
+  const get=src=>{
+    if(!rows.has(src))rows.set(src,{forms:0,booked:0,attended:0,paid:0,again:0,amount:0});
+    return rows.get(src);
+  };
+  for(const lead of leads)get(leadSource(lead)).forms++;
+  for(const c of db.clients){
+    const lessons=db.lessons.filter(x=>x.clientId===c.id);
+    const payments=db.payments.filter(x=>x.clientId===c.id && +x.amount>0);
+    const row=get(c.source||"Не указан");
+    if(lessons.some(x=>["planned","done","noshow"].includes(x.status)))row.booked++;
+    if(lessons.some(x=>x.status==="done"))row.attended++;
+    if(payments.length)row.paid++;
+    if(payments.length>1)row.again++;
+    row.amount+=payments.reduce((a,p)=>a+Number(p.amount),0);
+  }
+  return rows;
+}
 function vLeads(){
   const groups=[["new","Новые"],["contacted","В работе"],["converted","Стали учениками"],["lost","Отказ"]];
   let h=topBar("Заявки",`<button class="ibtn" data-refresh>↻ Обновить</button>`);
   h+=`<div class="sub">Приходят с сайта gitar.uz автоматически</div>`;
   const any=LEADS.length;
+  const channels=channelSummary(DB,LEADS);
+  if(channels.size)h+='<details><summary class="sec" style="cursor:pointer">Записи и оплаты по источникам · за всё время</summary><p class="note">Заявки считаются по формам, остальные показатели по ученикам, включая добавленных вручную. Повторная оплата может быть частью пакета.</p><div class="list">'+[...channels].map(([source,v])=>
+    '<div class="row"><div class="main"><div class="ti">'+esc(source)+' · '+money(v.amount)+'</div><div class="st">Заявки '+v.forms+' · Записаны '+v.booked+' · Посетили '+v.attended+'</div><div class="st">Оплатили '+v.paid+' · Платили повторно '+v.again+'</div></div></div>'
+  ).join('')+'</div></details>';
   groups.forEach(([k,t])=>{const ls=LEADS.filter(l=>(l.status||"new")===k).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));if(ls.length)h+=`<div class="sec">${t} · ${ls.length}</div><div class="list">${ls.map(leadRow).join("")}</div>`});
   if(!any)h+=`<div class="list"><div class="empty">Пока нет заявок. Как только кто-то запишется на сайте - он появится здесь.</div></div>`;
   return h;
@@ -640,6 +663,7 @@ function clientEdit(id){const isNew=!id;const c=isNew?{id:uid(),name:"",phone:""
   <div class="f"><label>Возраст</label><input id="ca" type="number" value="${esc(c.age)}"></div>
   <div class="f"><label>Уровень</label><input id="cl" value="${esc(c.level)}" placeholder="С нуля"></div>
   <div class="f"><label>Цель</label><input id="cg" value="${esc(c.goal)}" placeholder="Что хочет играть"></div>
+  <div class="f"><label>Источник</label><input id="channel" maxlength="160" value="${esc(c.source||"")}" placeholder="Например, Google или Telegram"></div>
   <div class="f"><label>Привёл</label><input id="cref" value="${esc(c.ref||"")}" placeholder="Кто порекомендовал (акция «Приведи друга»)"></div>
   <div class="f tap" id="chg"><label>Своя гитара</label><span class="sw ${c.hasGuitar?"on":""}"></span></div>
   <div class="f tap" id="carc"><label>В архиве</label><span class="sw ${c.status==="archive"?"on":""}"></span></div></div>
@@ -650,6 +674,7 @@ function clientEdit(id){const isNew=!id;const c=isNew?{id:uid(),name:"",phone:""
     sh.querySelector("#carc").onclick=e=>{arc=!arc;e.currentTarget.querySelector(".sw").classList.toggle("on",arc)};
     sh.querySelector("[data-ok]").onclick=()=>{const n=sh.querySelector("#cn").value.trim();if(n.length<2){sh.querySelector("#cn").focus();return}
       Object.assign(c,{name:n,phone:sh.querySelector("#cp").value.trim(),tg:tgNorm(sh.querySelector("#ct").value),age:sh.querySelector("#ca").value,level:sh.querySelector("#cl").value.trim(),goal:sh.querySelector("#cg").value.trim(),ref:sh.querySelector("#cref").value.trim(),hasGuitar:hg,status:arc?"archive":"active",notes:sh.querySelector("#cno").value.trim()});
+      c.source=sh.querySelector("#channel").value.trim();
       if(isNew)DB.clients.push(c);commit();clientSheet(c.id)};
   })}
 function paySheet(id){const c=client(id),s=S();let note="",hours=10,amount=3200000,rent=!c.hasGuitar&&!(c.rental&&!c.rental.returned);
