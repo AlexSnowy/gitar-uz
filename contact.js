@@ -35,67 +35,79 @@
    phoneLink.after(button);
  }
  if(!form)return;
- // Only consume the server's public shortlist. Never request a private CRM schedule.
- const chatLink=form.parentElement?.querySelector('a[href^="https://t.me/"]');
- if(chatLink){
-   const slots=document.createElement('div');
-   slots.className='free-times';
-   const heading=document.createElement('strong'),notice=document.createElement('small');
-   heading.textContent=t('Свободные часы · Ташкент','Boʻsh vaqtlar · Toshkent','Available times · Tashkent');
-   notice.textContent=t('Выберите время и отправьте запрос в Telegram. Запись подтвердит Сергей.','Vaqtni tanlang va Telegramda soʻrov yuboring. Sergey tasdiqlaydi.','Choose a time and send a Telegram request. Sergey will confirm your lesson.');
-   let publicTimes=[],shown='',lastCheck=Date.now(),pending=false;
-   const render=()=>{
-     const now=Date.now();
-     const available=[...new Set(publicTimes)].filter(v=>/^\d{4}-\d\d-\d\dT(?:1[1-9]:[0-5]\d|20:00):00\+05:00$/.test(v)&&Date.parse(v)>now+1800000&&Date.parse(v)<now+7*86400000).sort().slice(0,3);
-     if(shown===available.join())return;
-     shown=available.join();
-     slots.replaceChildren();
-     slots.hidden=!available.length;
-     if(!available.length)return;
-     slots.append(heading);
-     for(const value of available){
-       const label=lang==='uz'
-         ? Number(value.slice(8,10))+'-'+['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'][Number(value.slice(5,7))-1]+', '+value.slice(11,16)
-         : new Intl.DateTimeFormat(lang==='en'?'en-GB':'ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tashkent'}).format(new Date(value));
-       const a=document.createElement('a');
-       a.textContent=label+' ↗';
-       a.href='https://t.me/Serj_Kos?text='+encodeURIComponent(t('Здравствуйте, Сергей! Можно на пробный урок ','Salom, Sergey! Sinov darsi uchun shu vaqt boʻshmi ','Hi Sergey! Can I book a trial lesson on ')+label+'?');
-       a.onclick=()=>event('slot_inquiry');
-       slots.append(a);
-     }
-     slots.append(notice);
-     form.before(slots);
-   };
-   const useTimes=info=>{
-     publicTimes=info?.ok===true&&Array.isArray(info.publicTimes)?info.publicTimes.filter(v=>typeof v==='string'):[];
-     render();
-   };
-   const refresh=async()=>{
-     if(pending||document.hidden)return;
-     lastCheck=Date.now();
-     pending=true;
-     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
-     try{
-       const response=await fetch(form.dataset.endpoint,{method:'POST',signal:controller.signal,body:JSON.stringify({action:'info'})});
-       useTimes(response.ok?await response.json():null);
-     }catch{useTimes(null)}
-     finally{clearTimeout(timer);pending=false}
-   };
-   const check=()=>{
-     if(document.hidden)return;
-     if(Date.now()-lastCheck>=60000){useTimes(null);refresh()}
-     else render();
-   };
+const field=form.elements.phone, output=form.querySelector('output'),btn=form.querySelector('button');
+ const picker=document.querySelector('#trial-picker');
+ const callLabel=btn.textContent;
+ const nameField=form.elements.student;
+ const day=picker?.querySelector('select'),grid=picker?.querySelector('.trial-hours'),summary=picker?.querySelector('p');
+ let selected='',options=[],shown='',lastCheck=Date.now(),pending=false,sending=false,done=false,needsTime=false;
+ const dateText=iso=>{
+   const d=new Date(iso);
+   if(lang==='uz')return ['Yak','Du','Se','Chor','Pay','Ju','Sha'][new Date(iso.slice(0,10)).getUTCDay()]+', '+Number(iso.slice(8,10))+'-'+['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'][Number(iso.slice(5,7))-1];
+   return new Intl.DateTimeFormat(lang==='en'?'en-GB':'ru-RU',{weekday:'short',day:'numeric',month:'short',timeZone:'Asia/Tashkent'}).format(d);
+ };
+ const chosenLabel=iso=>dateText(iso)+' · '+iso.slice(11,16);
+ const unavailable=t('Это время уже недоступно. Выберите другое.','Bu vaqt endi band. Boshqa vaqtni tanlang.','This time is no longer available. Please choose another.');
+ const choose=()=>{
+   btn.textContent=selected?t('Отправить заявку','Soʻrov yuborish','Request lesson'):callLabel;
+   if(!picker)return;
+   nameField.parentElement.hidden=!selected;
+   nameField.required=!!selected;
+   summary.textContent=selected?chosenLabel(selected)+' · '+t('Сергей подтвердит запись по телефону.','Sergey telefon orqali tasdiqlaydi.','Sergey will confirm by phone.'):t('Выберите час или просто закажите звонок.','Vaqtni tanlang yoki qoʻngʻiroq soʻrang.','Choose a time or just request a call.');
+   picker.querySelector('.trial-reset').hidden=!selected&&!needsTime;
+   for(const b of grid.children)b.setAttribute('aria-pressed',String(b.value===selected));
+   if(needsTime&&!selected)btn.textContent=t('Выберите время','Vaqtni tanlang','Choose a time');
+ };
+ function drawHours(){
+   grid.replaceChildren();
+   for(const iso of options.filter(v=>v.startsWith(day.value))){
+     const b=document.createElement('button');
+     b.type='button';b.value=iso;b.textContent=iso.slice(11,16);
+     b.onclick=()=>{if(sending)return;selected=iso;needsTime=true;output.textContent='';choose();event('slot_selected')};
+     grid.append(b);
+   }
+   choose();
+ }
+ function render(values){
+   if(done||sending||!picker)return;
+   const now=Date.now();
+   options=[...new Set(values)].filter(v=>typeof v==='string'&&/^\d{4}-\d\d-\d\dT(?:1[1-9]:[0-5]\d|20:00):00\+05:00$/.test(v)&&Date.parse(v)>now+1800000&&Date.parse(v)<now+604800000).sort();
+   if(shown===options.join()&&shown)return;
+   shown=options.join();
+   if(selected&&!options.includes(selected)){selected='';needsTime=true;output.textContent=unavailable}
+   const old=day.value;
+   day.replaceChildren();
+   const days=[...new Set(options.map(v=>v.slice(0,10)))];
+   for(const d of days)day.add(new Option(dateText(options.find(v=>v.startsWith(d))),d));
+   if(days.includes(old))day.value=old;
+   picker.hidden=!options.length&&!needsTime;
+   day.parentElement.hidden=!options.length;
+   drawHours();
+ }
+ const useTimes=info=>render(info?.ok===true&&Array.isArray(info.publicTimes)?info.publicTimes:[]);
+ async function refresh(){
+   if(pending||document.hidden||done||sending)return;
+   lastCheck=Date.now();pending=true;
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+   try{
+     const r=await fetch(form.dataset.endpoint,{method:'POST',signal:controller.signal,body:JSON.stringify({action:'info'})});
+     useTimes(r.ok?await r.json():null);
+   }catch{useTimes(null)}
+   finally{clearTimeout(timer);pending=false}
+ }
+ if(picker){
+   day.onchange=()=>{selected='';needsTime=true;output.textContent='';drawHours();event('day_selected')};
+   picker.querySelector('.trial-reset').onclick=()=>{needsTime=false;selected='';output.textContent='';choose();if(!options.length)picker.hidden=true};
    if(document.querySelector('#leadForm')){
      const initial=lastCheck;
      window.addEventListener('gitar-times',e=>{if(initial===lastCheck)useTimes(e.detail)});
      if(window.gitarPublicTimes)useTimes(window.gitarPublicTimes);
    }else refresh();
+   const check=()=>{if(document.hidden||done||sending)return;if(Date.now()-lastCheck>=60000)refresh();else render(options)};
    window.addEventListener('pageshow',check);
    document.addEventListener('visibilitychange',check);
-   window.setInterval(()=>{if(!document.hidden&&Date.now()-lastCheck>=60000)refresh();else render()},10000);
+   window.setInterval(check,10000);
  }
- const field=form.elements.phone, output=form.querySelector('output'),btn=form.querySelector('button');
  btn.disabled=false;
  form.addEventListener('input',()=>event('lead_form_start'),{once:true});
  if('IntersectionObserver' in window){
@@ -106,7 +118,14 @@
  }
  form.addEventListener('submit',async e=>{
    e.preventDefault();
-   if(btn.disabled||form.elements.website.value)return;
+   if(sending||done||btn.disabled||form.elements.website.value)return;
+   const slot=selected;
+   if(needsTime&&!slot){output.textContent=summary.textContent;grid.firstElementChild?.focus();return}
+   if(slot&&Date.parse(slot)<=Date.now()+1800000){render(options);refresh();return}
+   const student=nameField?.value.trim()||'';
+   if(slot&&(student.length<2||!/^\p{L}[\p{L}\p{M} .’'ʻʼ-]*$/u.test(student))){
+     output.textContent=t('Укажите имя, минимум две буквы.','Ismingizni kiriting, kamida ikki harf.','Please enter your name, at least two letters.');nameField.focus();return;
+   }
    let phone=field.value.replace(/\D/g,'');
    if(phone.length===9)phone='998'+phone;
    if(!/^998\d{9}$/.test(phone)||/[^\d\s()+-]/.test(field.value)){
@@ -114,23 +133,31 @@
      field.setAttribute('aria-invalid','true');field.focus();event('callback_invalid');return;
    }
    field.removeAttribute('aria-invalid');
-   btn.disabled=true;field.readOnly=true;
+   sending=true;btn.disabled=true;field.readOnly=true;
+   if(picker){picker.disabled=true;nameField.readOnly=true}
    output.textContent=t('Отправляем…','Yuborilmoqda…','Sending…');
    const info=window.gitarAttribution?.()||{source:'direct',landing:location.pathname,lang,page:location.origin+location.pathname};
-   const data={...info,action:'lead',name:'Обратный звонок',phone:'+'+phone,goal:'Перезвонить',level:'',website:'',
+   const data={...info,action:slot?'trial':'lead',slot:slot||undefined,name:slot?student:'Обратный звонок',phone:'+'+phone,goal:slot?'Пробный урок':'Перезвонить',level:'',website:'',
      format:'В студии (11:00–21:00)',plan:'Пробный урок [src: '+info.source+' | '+info.landing+']'+(info.content?' '+info.content:'')};
-   const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),25000);
+   const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),35000);
    try{
      const r=await fetch(form.dataset.endpoint,{method:'POST',body:JSON.stringify(data),signal:controller.signal});
-     if(!r.ok||(await r.json()).ok!==true)throw Error();
-     form.querySelector('fieldset').hidden=true;
+     const result=await r.json();
+     if(!r.ok||result.ok!==true){
+       if(result.error==='occupied'){
+         sending=false;selected='';shown='';useTimes({ok:true,publicTimes:result.publicTimes});output.textContent=unavailable;event('slot_unavailable');return;
+       }
+       throw Error();
+     }
+     done=true;form.querySelector('fieldset').hidden=true;
+     if(picker){picker.hidden=true;nameField.value=''}
      field.value='';
-     output.textContent=t('Заявка принята. Сергей свяжется с вами, чтобы согласовать время.','Soʻrov qabul qilindi. Vaqtni kelishish uchun Sergey sizga qoʻngʻiroq qiladi.','Request received. Sergey will call you to arrange a time.');
+     output.textContent=slot?chosenLabel(slot)+' · '+t('Заявка принята. Дождитесь звонка Сергея для подтверждения урока.','Soʻrov qabul qilindi. Darsni tasdiqlash uchun Sergey qoʻngʻiroq qiladi.','Request received. Please wait for Sergey to call and confirm.'):t('Заявка принята. Сергей свяжется с вами, чтобы согласовать время.','Soʻrov qabul qilindi. Vaqtni kelishish uchun Sergey sizga qoʻngʻiroq qiladi.','Request received. Sergey will call you to arrange a time.');
+     if(slot)event('trial_requested');
      event('generate_lead');
    }catch{
-     btn.disabled=false;field.readOnly=false;
      output.textContent=t('Отправка не подтверждена. Попробуйте ещё раз или напишите в Telegram.','Yuborish tasdiqlanmadi. Qayta urinib koʻring yoki Telegramga yozing.','Delivery unconfirmed. Retry or use Telegram.');
      event('lead_error');
-   }finally{clearTimeout(timer)}
+   }finally{clearTimeout(timer);sending=false;if(!done){btn.disabled=false;field.readOnly=false;if(picker){picker.disabled=false;nameField.readOnly=false}}}
  });
 })();

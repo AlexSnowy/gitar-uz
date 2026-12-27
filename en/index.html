@@ -513,7 +513,7 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
 @media(max-width:800px){.gift-list{grid-template-columns:1fr}.gift-choice p{max-width:85%}.gift-choice:first-child:after{background:linear-gradient(90deg,#031009f5,#031009b8 68%,#03100921)}}
 @media(min-width:901px) and (max-width:1080px){.nav ul{gap:14px;font-size:13px}}
 </style>
-<script defer src="/visit.js?v=27c"></script><link rel="stylesheet" href="/contact.css?v=27d"><script defer src="/contact.js?v=27d"></script></head>
+<script defer src="/visit.js?v=27c"></script><link rel="stylesheet" href="/contact.css?v=28a"><script defer src="/contact.js?v=28a"></script></head>
 <body>
 
 <!-- NAV -->
@@ -569,12 +569,18 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
 </header>
 
 <!-- STATS -->
-<div class="quick" id="callback"><h2>When can you come?</h2>
- Ask Sergey about availability on <a href="https://t.me/Serj_Kos?text=Hi%20Sergey%21%20When%20can%20I%20come%20for%20a%20trial%20guitar%20lesson%20for%20200%2C000%20UZS%3F">Telegram</a> or leave a number for a call back.
+<div class="quick" id="callback"><h2>Choose a day and time</h2>
+ <div class="trial-price">Trial lesson · 60 minutes · 200,000 UZS</div>
  <form class="ym-hide-content" data-endpoint="https://script.google.com/macros/s/AKfycbxhVEJUINcXr6M3rVPDdVmJBQ0_jjOw45M9SLagyTTzQu9C8r7zqSmUE1SuZwE7U6J9/exec" novalidate method="post">
- <fieldset><label>Phone number<input name="phone" class="ym-disable-keys ym-hide-content" type="tel" inputmode="tel" required autocomplete="tel" placeholder="+998 90 123 45 67" aria-describedby="callback-state"></label>
+ <fieldset id="trial-picker" hidden>
+ <label>Lesson date · Tashkent<select class="ym-disable-keys ym-hide-content"></select></label>
+ <div class="trial-hours"></div>
+ <p aria-live="polite"></p>
+ <button type="button" class="trial-reset" hidden>Just call me back</button></fieldset>
+ <fieldset class="trial-details"><label hidden>Your name<input type="text" class="ym-disable-keys ym-hide-content" name="student" autocomplete="given-name" maxlength="60"></label><label>Phone number<input name="phone" class="ym-disable-keys ym-hide-content" type="tel" inputmode="tel" required autocomplete="tel" placeholder="+998 90 123 45 67" aria-describedby="callback-state"></label>
  <input class="ym-disable-keys ym-hide-content" name="website" hidden autocomplete="off" tabindex="-1"><button disabled type="submit">Call me back</button></fieldset>
  <output id="callback-state" aria-live="polite"></output></form>
+ <div class="trial-chat"><a href="https://t.me/Serj_Kos?text=Hi%20Sergey%21%20When%20can%20I%20come%20for%20a%20trial%20guitar%20lesson%20for%20200%2C000%20UZS%3F">Ask on Telegram</a></div>
  <small>By submitting your number you agree to its use to arrange a lesson.</small></div><div class="stats">
   <div class="wrap">
     <div class="grid rv">

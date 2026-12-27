@@ -482,7 +482,7 @@ function vClients(){
 }
 
 function leadRow(l){const st={new:'<span class="pill o">Новая</span>',contacted:'<span class="pill b">Связались</span>',converted:'<span class="pill g">Ученик</span>',lost:'<span class="pill">Отказ</span>'}[l.status]||"";
-  const d=new Date(l.createdAt);return`<button class="row ind" data-lead="${l.id}"><div class="av" style="background:${l.status==="new"?"var(--acc)":"#8e8e93"}">${initials(l.name)}</div><div class="main"><div class="ti">${esc(l.name)} · ${esc(phoneFmt(l.phone))}</div><div class="st">${esc([l.goal,l.plan,l.format].filter(Boolean).join(" · "))}</div><div class="st">${d.getDate()} ${MNS[d.getMonth()]}, ${pad(d.getHours())}:${pad(d.getMinutes())}</div></div>${st}</button>`}
+  const d=new Date(l.createdAt);return`<button class="row ind" data-lead="${l.id}"><div class="av" style="background:${l.status==="new"?"var(--acc)":"#8e8e93"}">${initials(l.name)}</div><div class="main"><div class="ti">${esc(l.name)} · ${esc(phoneFmt(l.phone))}</div><div class="st">${esc([l.telegramFailed?"⚠ Telegram не доставлен":"",l.goal,l.plan,l.format].filter(Boolean).join(" · "))}</div><div class="st">${d.getDate()} ${MNS[d.getMonth()]}, ${pad(d.getHours())}:${pad(d.getMinutes())}</div></div>${st}</button>`}
 function channelSummary(db,leads){
   const rows=new Map();
   const get=src=>{
@@ -709,9 +709,30 @@ function leadSheet(id){const l=LEADS.find(x=>x.id===id);if(!l)return;
   <button data-lead-status="contacted"><span class="e">💬</span>Связались</button><button data-lead-status="lost"><span class="e">🚫</span>Отказ</button></div>
   <div class="list">${[["Хочет",l.goal],["Уровень",l.level],["Формат",l.format],["Пакет",l.plan],["Источник",leadSource(l)]].filter(x=>x[1]).map(([k,v])=>`<div class="row"><div class="main"><div class="st">${k}</div><div class="ti" style="white-space:normal">${esc(v)}</div></div></div>`).join("")}</div>
   <div class="sec">Заметка</div><div class="list"><div class="f col"><textarea id="lno" placeholder="О чём договорились">${esc(l.note||"")}</textarea></div></div>
-  <button class="big-btn" data-convert>Сделать учеником и записать</button>
+  ${l.telegramFailed?'<p class="note">Уведомление Telegram не доставлено. Свяжитесь с клиентом по телефону.</p>':''}
+  ${l.slot?'<p class="note">'+esc(l.goal)+' · '+((l.lessonId||l.status==="converted")?'Запись уже создана. Проверьте статус в расписании.':l.status==='lost'?'Заявка отклонена.':'Согласуйте время с клиентом. Подтверждение внесёт урок в расписание без списания оплаты.')+'</p>':''}
+  ${l.slot&&!l.lessonId&&!['lost','converted'].includes(l.status)?'<button type="button" class="big-btn" data-approve>Подтвердить выбранный час</button>':''}
+  <button class="big-btn" data-convert ${l.slot&&(l.lessonId||l.status==="converted")?'hidden style="display:none"':''}>${l.slot?'Согласовать другое время':'Сделать учеником и записать'}</button>
   <button class="big-btn danger" data-del-lead>Удалить заявку</button>`,sh=>{
     sh.querySelector("[data-ok]").remove();
+    const approve=sh.querySelector("[data-approve]");
+    if(approve)approve.onclick=async()=>{
+      if(approve.disabled)return;
+      if(dirty||saving){toast("Дождитесь сохранения изменений");return}
+      if(!confirm(l.goal+"\n"+l.name+" · "+phoneFmt(l.phone)+"\nВремя согласовано с клиентом?"))return;
+      approve.disabled=true;approve.textContent="Проверяем время…";
+      try{
+        const j=await api("approve_trial",{id});
+        if(!j.ok){
+          if(j.status===401){closeSheet();showLogin();return}
+          toast(j.error==="occupied"?"Время занято или уже прошло. Согласуйте другое.":"Не удалось подтвердить. Обновите заявки.");
+          return
+        }
+        if(!dirty&&!saving){DB=j.db;DB.settings=Object.assign(defaultSettings(),DB.settings||{})}
+        LEADS=j.leads;closeSheet();render();toast("Урок добавлен. Подтвердите время клиенту.");
+      }catch{toast("Проверьте расписание и обновите заявки")}
+      finally{approve.disabled=false;approve.textContent="Подтвердить выбранный час"}
+    };
     const upd=async p=>{const j=await api("lead_update",{id,...p});if(j.ok)LEADS=j.leads;render()};
     sh.querySelector("#lno").onchange=e=>upd({note:e.target.value});
     sh.querySelectorAll("[data-lead-status]").forEach(b=>b.onclick=async()=>{await upd({status:b.dataset.leadStatus});closeSheet();toast("Статус обновлён")});
@@ -729,7 +750,7 @@ function settingsSheet(){const s=S();
   <div class="sec">Сайт</div><div class="list"><div class="f"><label>Свободных мест</label><input type="number" id="ssp" min="0" value="${s.spots}"></div>
   <div class="f"><label>На месяц</label><select id="ssm"><option value="">авто</option>${["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"].map((m,i)=>`<option value="${i}" ${s.spotsMonth===i?"selected":""}>${m}</option>`).join("")}</select></div>
   <div class="f"><label>Пробный урок</label><input type="number" id="stp" value="${s.trialPrice}"></div></div>
-  <p class="note">При нуле мест сайт скрывает и плашку, и свободные часы. Для пробного урока видны три ближайших свободных часа в студии с 11 до 21 по Ташкенту. Учитываются все занятия, кроме отменённых.</p>
+  <p class="note">При нуле мест сайт скрывает и плашку, и свободные часы. Для пробного урока доступны свободные часы ближайших семи дней с 11 до 21 по Ташкенту. Заявка не занимает час до подтверждения.</p>
   <div class="sec">Выходные для записи с сайта</div><div class="list"><div class="f col"><label for="closed-days">Даты через запятую, ГГГГ-ММ-ДД</label><textarea id="closed-days" placeholder="2027-01-01, 2027-01-02">${esc((s.closedDates||[]).join(", "))}</textarea></div></div>
   <p class="note">Эти дни не появятся в предложениях на сайте. Записанные уроки останутся в расписании.</p>
   <div class="sec">Пакеты (часы:сумма, через запятую)</div><div class="list"><div class="f"><input id="spk" style="text-align:left" value="${s.packages.map(p=>p.hours+":"+p.amount).join(", ")}"></div></div>
@@ -794,7 +815,15 @@ $("#fab").onclick=()=>bookSheet();
 async function reload(manual){const j=await api("load");if(!j.ok){if(j.status===401)return showLogin();toast("Ошибка загрузки");return}
   if(!dirty)DB=j.db;LEADS=j.leads||[];DB.settings=Object.assign(defaultSettings(),DB.settings||{});render();if(manual)toast("Обновлено")}
 function showLogin(){$("#login").classList.remove("hidden");$("#app").classList.add("hidden");$("#tabbar").style.visibility="hidden";$("#fab").style.visibility="hidden";$("#pw").focus()}
-async function enter(){$("#login").classList.add("hidden");$("#app").classList.remove("hidden");$("#tabbar").style.visibility="";$("#fab").style.visibility="";await reload();
+function openRequestedLead(){
+  const id=location.hash.match(/^#request-([a-z0-9]{12})$/i)?.[1];
+  if(!id||!DB||dirty||saving)return;
+  history.replaceState(null,"",location.pathname+location.search);
+  view="leads";render();
+  if(LEADS.some(l=>l.id===id))leadSheet(id);else toast("Заявка не найдена");
+}
+window.addEventListener("hashchange",async()=>{if(DB&&!dirty&&!saving&&location.hash.startsWith("#request-")){await reload();openRequestedLead()}});
+async function enter(){$("#login").classList.add("hidden");$("#app").classList.remove("hidden");$("#tabbar").style.visibility="";$("#fab").style.visibility="";await reload();openRequestedLead();
   setInterval(()=>{if(!dirty&&!saving&&document.visibilityState==="visible")reload()},60000)} // заявки подтягиваются сами раз в минуту
 $("#lform").onsubmit=async e=>{e.preventDefault();let j;try{j=await api("login",{password:$("#pw").value})}catch(_){$("#lerr").textContent="Нет связи с сервером, попробуйте ещё раз";return}
   if(j.ok)return enter();$("#lerr").textContent=j.error==="locked"?"Слишком много попыток, подождите 10 минут":"Неверный пароль";const b=$(".lbox");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");$("#pw").select()};
