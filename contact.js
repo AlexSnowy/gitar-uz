@@ -55,7 +55,7 @@
    if(!picker)return;
    nameField.parentElement.hidden=!selected;
    nameField.required=!!selected;
-   summary.textContent=selected?chosenLabel(selected)+' · '+t('Сергей подтвердит запись по телефону.','Sergey telefon orqali tasdiqlaydi.','Sergey will confirm by phone.'):t('Выберите час или просто закажите звонок.','Vaqtni tanlang yoki qoʻngʻiroq soʻrang.','Choose a time or just request a call.');
+   summary.textContent=selected?chosenLabel(selected)+' · '+t('Укажите имя и телефон. После отправки можно подключить ответ в Telegram.','Ism va telefonni kiriting. Soʻng javobni Telegramda olish mumkin.','Enter your name and phone. You can opt into a Telegram reply after sending.'):t('Выберите час или просто закажите звонок.','Vaqtni tanlang yoki qoʻngʻiroq soʻrang.','Choose a time or just request a call.');
    picker.querySelector('.trial-reset').hidden=!selected&&!needsTime;
    for(const b of grid.children)b.setAttribute('aria-pressed',String(b.value===selected));
    if(needsTime&&!selected)btn.textContent=t('Выберите время','Vaqtni tanlang','Choose a time');
@@ -98,7 +98,7 @@
    finally{clearTimeout(timer);pending=false}
  }
  if(picker){
-   day.onchange=()=>{selected='';needsTime=true;output.textContent='';drawHours();event('day_selected')};
+   day.onchange=()=>{selected='';needsTime=false;output.textContent='';drawHours();event('day_selected')};
    picker.querySelector('.trial-reset').onclick=()=>{needsTime=false;selected='';output.textContent='';choose();if(!options.length)picker.hidden=true};
    if(document.querySelector('#leadForm')){
      const initial=lastCheck;
@@ -111,7 +111,11 @@
    window.setInterval(check,10000);
  }
  btn.disabled=false;
- form.addEventListener('input',()=>event('lead_form_start'),{once:true});
+ let entered=false;
+ form.addEventListener('input',({target})=>{
+   if(entered||(target!==field&&target!==nameField)||!target.value.trim()||target.value.trim()==='+998')return;
+   entered=true;event('lead_form_start');
+ });
  if('IntersectionObserver' in window){
    const observer=new IntersectionObserver(entries=>{
      if(entries.some(e=>e.isIntersecting)){event('callback_view');observer.disconnect()}
@@ -126,7 +130,7 @@
    if(slot&&Date.parse(slot)<=Date.now()+1800000){render(options);refresh();return}
    const student=nameField?.value.trim()||'';
    if(slot&&(student.length<2||!/^\p{L}[\p{L}\p{M} .’'ʻʼ-]*$/u.test(student))){
-     output.textContent=t('Укажите имя, минимум две буквы.','Ismingizni kiriting, kamida ikki harf.','Please enter your name, at least two letters.');nameField.focus();return;
+     output.textContent=t('Укажите имя, минимум две буквы.','Ismingizni kiriting, kamida ikki harf.','Please enter your name, at least two letters.');event('callback_invalid');nameField.focus();return;
    }
    let phone=field.value.replace(/\D/g,'');
    if(phone.length===9)phone='998'+phone;
@@ -135,7 +139,7 @@
      field.setAttribute('aria-invalid','true');field.focus();event('callback_invalid');return;
    }
    field.removeAttribute('aria-invalid');
-   sending=true;btn.disabled=true;field.readOnly=true;
+   event('lead_submit_attempt');sending=true;btn.disabled=true;field.readOnly=true;
    if(picker){picker.disabled=true;nameField.readOnly=true}
    output.textContent=t('Отправляем…','Yuborilmoqda…','Sending…');
    const info=window.gitarAttribution?.()||{source:'direct',landing:location.pathname,lang,page:location.origin+location.pathname};
@@ -161,7 +165,7 @@
        notify.type='button';
        notify.className='ym-hide-content';
        notify.textContent=t('Получить ответ в Telegram','Javobni Telegramda olish','Get a reply on Telegram');
-       notify.onclick=()=>window.open('https://t.me/gitar_robot?start='+result.start,'_blank','noopener,noreferrer');
+       notify.onclick=()=>{event('trial_notify_open');window.open('https://t.me/gitar_robot?start='+result.start,'_blank','noopener,noreferrer')};
        output.after(notify);
      }
      if(slot)event('trial_requested');

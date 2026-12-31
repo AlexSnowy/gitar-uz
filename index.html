@@ -517,7 +517,7 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
 .lesson-links a{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;font-size:18px;font-weight:600}
 .lesson-links a:hover,.lesson-links a:focus-visible{border-color:var(--acc);color:#ad4400}
 </style>
-<script defer src="/visit.js?v=27c"></script><link rel="stylesheet" href="/contact.css?v=28a"><script defer src="/contact.js?v=28c"></script></head>
+<script defer src="/visit.js?v=31d"></script><link rel="stylesheet" href="/contact.css?v=28a"><script defer src="/contact.js?v=31d"></script></head>
 <body>
 
 <!-- NAV -->
@@ -577,7 +577,7 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
  <form class="ym-hide-content" data-endpoint="https://script.google.com/macros/s/AKfycbxhVEJUINcXr6M3rVPDdVmJBQ0_jjOw45M9SLagyTTzQu9C8r7zqSmUE1SuZwE7U6J9/exec" novalidate method="post">
  <fieldset id="trial-picker" hidden>
  <label>День занятия · Ташкент<select class="ym-disable-keys ym-hide-content"></select></label>
- <div class="trial-hours"></div>
+ <div class="trial-hours"></div><div style="margin:12px 0;font:500 15px/1.6 system-ui;color:#422614">Не нашли удобное время? <a style="color:#804000;text-decoration:underline" href="https://t.me/Serj_Kos">Напишите Сергею</a> · <a style="color:#632e00;white-space:nowrap" href="tel:+998946331458">+998 94 633 14 58</a></div>
  <p aria-live="polite"></p>
  <button type="button" class="trial-reset" hidden>Только обратный звонок</button></fieldset>
  <fieldset class="trial-details"><label hidden>Ваше имя<input type="text" class="ym-disable-keys ym-hide-content" name="student" autocomplete="given-name" maxlength="60"></label><label>Ваш телефон<input name="phone" class="ym-disable-keys ym-hide-content" type="tel" inputmode="tel" required autocomplete="tel" placeholder="+998 90 123 45 67" aria-describedby="callback-state"></label>
@@ -1095,7 +1095,7 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
       <p class="lead">Квартирники, открытые микрофоны, живые вечера. Ученики выходят на сцену рядом с Сергеем: с гитарой, голосом или перкуссией. Первое выступление - когда будете готовы, без давления.</p>
       <div class="tagl"><span>🎤 Квартирники «Забыли рифму»</span><span>🎸 Открытые микрофоны</span><span>🥁 Совместные джемы</span></div>
     </div>
-    <div class="gh rv"><h3>С учениками</h3><div class="ar"><button type="button" data-d="-1" aria-label="Назад">‹</button><button type="button" data-d="1" aria-label="Вперёд">›</button></div></div>
+    <figure style="margin:24px 0;max-width:780px"><img loading="lazy" src="/live-2026/3394.jpg" width="1280" height="853" alt="Амир на электрогитаре, Сергей с акустической гитарой у микрофона. Квартирник «Забыли рифму», 26 декабря 2026 года." style="width:100%;height:auto;border-radius:20px"><figcaption style="line-height:1.6;margin-top:10px">Амир на электрогитаре, Сергей с акустической гитарой у микрофона. Квартирник «Забыли рифму», 26 декабря 2026 года. <a href="/blog/istorii-uchenikov/#amir" style="color:inherit;text-decoration:underline">Фотоотчёт →</a></figcaption></figure><div class="gh rv"><h3>С учениками</h3><div class="ar"><button type="button" data-d="-1" aria-label="Назад">‹</button><button type="button" data-d="1" aria-label="Вперёд">›</button></div></div>
     <div class="strip">
       <a href="img/gig/g01.jpg" target="_blank" rel="noopener"><img src="img/gig/g01.jpg" alt="Костюк Сергей выступает вместе с учениками" loading="lazy" width="1000" height="554"></a>
       <a href="img/gig/g02.jpg" target="_blank" rel="noopener"><img src="img/gig/g02.jpg" alt="Совместное выступление с учениками на квартирнике" loading="lazy" width="1000" height="905"></a>
@@ -1188,7 +1188,7 @@ footer .seo .seo{margin:0;padding:0;border:0;display:block;flex-basis:100%;max-w
 <!--/BLOG-->
 
 <!-- FAQ -->
-<section id="faq">
+<div class="wrap" style="padding-block:20px;line-height:1.6">Уже занимались с Сергеем? Расскажите, что помогло и что можно улучшить. <a href="https://yandex.uz/maps/org/gitar_uz/71192872661/reviews/" style="color:inherit;text-decoration:underline">Оставить отзыв на Яндекс Картах</a></div><section id="faq">
   <div class="wrap">
     <div class="center rv">
       <div class="eyebrow">Вопросы</div>
@@ -1424,6 +1424,7 @@ form.addEventListener("submit",async e=>{e.preventDefault();
   const data={name,phone:"+"+phone,goal:ans.goal||"",level:ans.level||"",format:form.format.value,plan:[form.plan.value,window.gitarAttribution ? "[src: "+window.gitarAttribution().source+" | "+window.gitarAttribution().landing+"] "+window.gitarAttribution().content : ""].filter(Boolean).join(" "),lang:document.documentElement.lang,website:form.website.value,page:location.origin+location.pathname,ref:window.gitarFirst?.source||"",source:window.gitarFirst?.source||"direct",landing:window.gitarFirst?.landing||location.pathname,...window.gitarAttribution?.()};
   const btn=$("#sendBtn");
   if(btn.disabled)return;
+  track("lead_submit_attempt");
   const original=btn.textContent;
   document.getElementById("deliveryError")?.remove();
   btn.disabled=true;btn.textContent="Отправляем…";

@@ -73,9 +73,13 @@
     try { window.gtag?.('event',name,detail); } catch {}
     try { if(window.YM_ID) window.ym?.(window.YM_ID,'reachGoal',name,detail); } catch {}
   };
-  document.getElementById?.('leadForm')?.addEventListener('focusin',()=>{
-    window.gitarEvent('lead_form_start');
-  },{once:true});
+  const quiz=document.getElementById?.('leadForm');
+  let started=false;
+  quiz?.addEventListener('input',({target})=>{
+    if(started||!['name','phone'].includes(target.name)||!target.value.trim()||target.value.trim()==='+998')return;
+    started=true;
+    window.gitarEvent('lead_form_start',{placement:'quiz'});
+  });
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href]');
     if(!a) return;
