@@ -2,6 +2,26 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const source = params.get('utm_source') || '';
+  let from = '';
+  try { from = new URL(document.referrer).hostname; } catch {}
+  const instagram = /^(ig|instagram)$/i.test(source) ||
+    (!source && (/(^|\.)instagram\.com$/i.test(from) || /\bInstagram\b/i.test(navigator.userAgent)));
+  if (!instagram) return;
+  const dest = new URL('/uroki-gitary/', location.origin);
+  dest.searchParams.set('utm_source', 'ig');
+  dest.searchParams.set('utm_medium', 'social');
+  dest.searchParams.set('utm_content', 'link_in_bio');
+  for (const key of ['utm_medium','utm_campaign','utm_content','utm_term','utm_id']) {
+    const value = params.get(key);
+    if (value && /^[a-z0-9_.-]{1,80}$/i.test(value)) dest.searchParams.set(key, value);
+  }
+  location.replace(dest.href);
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Костюк Сергей · уроки гитары в Ташкенте - все ссылки</title>
 <meta name="description" content="Костюк Сергей - гитарист и преподаватель гитары в Ташкенте. Запись на пробный урок, Telegram, Instagram, YouTube, видео учеников и адрес студии на Юнусабаде.">
