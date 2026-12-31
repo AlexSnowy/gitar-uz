@@ -3,7 +3,7 @@
  const bar=document.querySelector('.contact-bar');
  const lang=document.documentElement.lang;
  const t=(ru,uz,en)=>lang==='uz'?uz:lang==='en'?en:ru;
- const event=(name)=>window.gitarEvent?.(name,{product:'lesson',placement:'callback',language:lang});
+ const event=(name)=>!(typeof location!=='undefined'&&location.search==='?trial_test=1')&&window.gitarEvent?.(name,{product:'lesson',placement:'callback',language:lang});
  if(bar){
    const anchor=document.querySelector('[data-contact-top]')||document.querySelector('header,main');
    const gift=document.querySelector('#gift'),certificate=document.querySelector('#certBtn');
@@ -40,7 +40,11 @@
  const field=form.elements.phone, output=form.querySelector('output'),btn=form.querySelector('button[type="submit"]');
  const picker=document.querySelector('#trial-picker');
  const callLabel=btn.textContent;
- const nameField=form.elements.student;
+ const panel=picker?.closest?.('details');
+ panel?.addEventListener('toggle',()=>{if(panel.open)event('schedule_open')});
+ const caption=panel?.querySelector('summary');
+ const original=caption?.textContent;
+ const testLead=typeof location!=='undefined'&&location.search==='?trial_test=1';
  const day=picker?.querySelector('select'),grid=picker?.querySelector('.trial-hours'),summary=picker?.querySelector('p');
  let selected='',options=[],shown='',lastCheck=Date.now(),pending=false,sending=false,done=false,needsTime=false;
  const dateText=iso=>{
@@ -51,11 +55,10 @@
  const chosenLabel=iso=>dateText(iso)+' · '+iso.slice(11,16);
  const unavailable=t('Это время уже недоступно. Выберите другое.','Bu vaqt endi band. Boshqa vaqtni tanlang.','This time is no longer available. Please choose another.');
  const choose=()=>{
-   btn.textContent=selected?t('Отправить заявку','Soʻrov yuborish','Request lesson'):callLabel;
+   btn.textContent=callLabel;
    if(!picker)return;
-   nameField.parentElement.hidden=!selected;
-   nameField.required=!!selected;
-   summary.textContent=selected?chosenLabel(selected)+' · '+t('Укажите имя и телефон. После отправки можно подключить ответ в Telegram.','Ism va telefonni kiriting. Soʻng javobni Telegramda olish mumkin.','Enter your name and phone. You can opt into a Telegram reply after sending.'):t('Выберите час или просто закажите звонок.','Vaqtni tanlang yoki qoʻngʻiroq soʻrang.','Choose a time or just request a call.');
+   if(panel){panel.hidden=picker.hidden;caption.textContent=selected?chosenLabel(selected):original}
+   summary.textContent=selected?chosenLabel(selected):t('Можно оставить только телефон.','Faqat telefon raqamini qoldirish mumkin.','A phone number is enough.');
    picker.querySelector('.trial-reset').hidden=!selected&&!needsTime;
    for(const b of grid.children)b.setAttribute('aria-pressed',String(b.value===selected));
    if(needsTime&&!selected)btn.textContent=t('Выберите время','Vaqtni tanlang','Choose a time');
@@ -99,7 +102,7 @@
  }
  if(picker){
    day.onchange=()=>{selected='';needsTime=false;output.textContent='';drawHours();event('day_selected')};
-   picker.querySelector('.trial-reset').onclick=()=>{needsTime=false;selected='';output.textContent='';choose();if(!options.length)picker.hidden=true};
+   picker.querySelector('.trial-reset').onclick=()=>{needsTime=false;selected='';output.textContent='';if(!options.length)picker.hidden=true;choose()};
    if(document.querySelector('#leadForm')){
      const initial=lastCheck;
      window.addEventListener('gitar-times',e=>{if(initial===lastCheck)useTimes(e.detail)});
@@ -113,8 +116,9 @@
  btn.disabled=false;
  let entered=false;
  form.addEventListener('input',({target})=>{
-   if(entered||(target!==field&&target!==nameField)||!target.value.trim()||target.value.trim()==='+998')return;
-   entered=true;event('lead_form_start');
+   if(target===field)field.removeAttribute('aria-invalid');
+   if(entered||target!==field||!target.value.trim()||target.value.trim()==='+998')return;
+   entered=true;event('lead_form_start');event('phone_started');
  });
  if('IntersectionObserver' in window){
    const observer=new IntersectionObserver(entries=>{
@@ -126,24 +130,21 @@
    e.preventDefault();
    if(sending||done||btn.disabled||form.elements.website.value)return;
    const slot=selected;
-   if(needsTime&&!slot){output.textContent=summary.textContent;grid.firstElementChild?.focus();return}
+   if(needsTime&&!slot){if(panel)panel.open=true;output.textContent=unavailable;grid.firstElementChild?.focus();return}
    if(slot&&Date.parse(slot)<=Date.now()+1800000){render(options);refresh();return}
-   const student=nameField?.value.trim()||'';
-   if(slot&&(student.length<2||!/^\p{L}[\p{L}\p{M} .’'ʻʼ-]*$/u.test(student))){
-     output.textContent=t('Укажите имя, минимум две буквы.','Ismingizni kiriting, kamida ikki harf.','Please enter your name, at least two letters.');event('callback_invalid');nameField.focus();return;
-   }
    let phone=field.value.replace(/\D/g,'');
    if(phone.length===9)phone='998'+phone;
    if(!/^998\d{9}$/.test(phone)||/[^\d\s()+-]/.test(field.value)){
      output.textContent=t('Введите 9 цифр после +998.','+998 dan keyin 9 ta raqam kiriting.','Enter 9 digits after +998.');
-     field.setAttribute('aria-invalid','true');field.focus();event('callback_invalid');return;
+     field.setAttribute('aria-invalid','true');field.focus();event('callback_invalid');event('phone_invalid');return;
    }
    field.removeAttribute('aria-invalid');
    event('lead_submit_attempt');sending=true;btn.disabled=true;field.readOnly=true;
-   if(picker){picker.disabled=true;nameField.readOnly=true}
+   if(picker){picker.disabled=true;}
    output.textContent=t('Отправляем…','Yuborilmoqda…','Sending…');
    const info=window.gitarAttribution?.()||{source:'direct',landing:location.pathname,lang,page:location.origin+location.pathname};
-   const data={...info,action:slot?'trial':'lead',slot:slot||undefined,name:slot?student:'Обратный звонок',phone:'+'+phone,goal:slot?'Пробный урок':'Перезвонить',level:'',website:'',
+   if(testLead){info.source='test';info.content='qa31';info.landing=location.pathname}
+   const data={...info,action:slot?'trial':'lead',slot:slot||undefined,name:testLead?'ТЕСТ — не звонить и не подтверждать':slot?'Пробный урок':'Обратный звонок',phone:'+'+phone,goal:slot?'Пробный урок':'Перезвонить',level:'',website:'',
      format:'В студии (11:00–21:00)',plan:'Пробный урок [src: '+info.source+' | '+info.landing+']'+(info.content?' '+info.content:'')};
    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),35000);
    try{
@@ -155,8 +156,8 @@
        }
        throw Error();
      }
-     done=true;form.querySelector('fieldset').hidden=true;
-     if(picker){picker.hidden=true;nameField.value=''}
+     done=true;form.querySelector('.trial-details, fieldset:not(#trial-picker)').hidden=true;
+     if(picker){picker.hidden=true;if(panel)panel.hidden=true}
      field.value='';
      output.textContent=slot?chosenLabel(slot)+' · '+t('Заявка принята. Дождитесь звонка Сергея для подтверждения урока.','Soʻrov qabul qilindi. Darsni tasdiqlash uchun Sergey qoʻngʻiroq qiladi.','Request received. Please wait for Sergey to call and confirm.'):t('Заявка принята. Сергей свяжется с вами, чтобы согласовать время.','Soʻrov qabul qilindi. Vaqtni kelishish uchun Sergey sizga qoʻngʻiroq qiladi.','Request received. Sergey will call you to arrange a time.');
      if(slot&&result.bot==='gitar_robot'&&/^gz_[a-f0-9]{12}_[a-f0-9]{32}$/.test(result.start)){
@@ -168,11 +169,11 @@
        notify.onclick=()=>{event('trial_notify_open');window.open('https://t.me/gitar_robot?start='+result.start,'_blank','noopener,noreferrer')};
        output.after(notify);
      }
-     if(slot)event('trial_requested');
+     if(slot)event('trial_requested');else event('callback_requested');
      event('generate_lead');
    }catch{
      output.textContent=t('Отправка не подтверждена. Попробуйте ещё раз или напишите в Telegram.','Yuborish tasdiqlanmadi. Qayta urinib koʻring yoki Telegramga yozing.','Delivery unconfirmed. Retry or use Telegram.');
      event('lead_error');
-   }finally{clearTimeout(timer);sending=false;if(!done){btn.disabled=false;field.readOnly=false;if(picker){picker.disabled=false;nameField.readOnly=false}}}
+   }finally{clearTimeout(timer);sending=false;if(!done){btn.disabled=false;field.readOnly=false;if(picker){picker.disabled=false;}}}
  });
 })();
